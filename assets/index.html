@@ -3224,6 +3224,16 @@ html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
     <div class="setting-row"><span>🧸 Mod Ringkas (Ikon Besar)</span><button type="button" class="btn btn-sm" id="set-kidmode">Mati</button></div>
     <div class="setting-row"><span>🐢 Kurangkan Animasi</span><button type="button" class="btn btn-sm" id="set-rm">Mati</button></div>
     <div class="setting-row"><span>⏭️ Auto ke Peringkat Seterusnya</span><button type="button" class="btn btn-sm btn-green" id="set-auto">Hidup</button></div>
+    <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.1.0)</small></span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
+          <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
+        </div>
+      </div>
+      <div id="ota-status-msg" style="font-size:.78rem;color:var(--muted);line-height:1.35">Automatik menyemak kemaskini apabila ada Internet.</div>
+    </div>
     <button type="button" class="btn btn-red btn-sm" id="btn-reset-all" style="margin-top:6px">🗑️ Set Semula Bintang &amp; Kemajuan</button>
   </div>
 </div>
@@ -3282,6 +3292,42 @@ function playTone(freq, dur, type='sine', vol=0.14, force=false){
 }
 function playPop(){ playTone(540, 0.08, 'sine', 0.12); }
 function playSuccess(){ playTone(523, 0.12); setTimeout(()=>playTone(659, 0.14), 90); setTimeout(()=>playTone(784, 0.2), 180); }
+let animalAudioEl = null;
+let animalAudioTimer = null;
+function stopAnimalAudio(){
+  clearTimeout(animalAudioTimer);
+  try{ if(window.AndroidAudio && typeof window.AndroidAudio.stop === 'function') window.AndroidAudio.stop(); }catch(e){}
+  try{
+    if(animalAudioEl){
+      animalAudioEl.pause();
+      animalAudioEl.currentTime = 0;
+    }
+  }catch(e){}
+}
+function playRealAnimalAudio(id, fallbackText){
+  if(!id) return false;
+  if(!state.sfx && !state.tts) return false;
+  stopAnimalAudio();
+  stopSpeech();
+  try{
+    if(window.AndroidAudio && typeof window.AndroidAudio.play === 'function'){
+      if(window.AndroidAudio.play(String(id))) return true;
+    }
+  }catch(e){}
+  try{
+    if(!animalAudioEl) animalAudioEl = new Audio();
+    animalAudioEl.src = 'sounds/' + encodeURIComponent(id) + '.mp3';
+    animalAudioEl.volume = 0.92;
+    const p = animalAudioEl.play();
+    if(p && typeof p.catch === 'function'){
+      p.catch(() => { if(fallbackText) speakText(fallbackText); });
+    }
+    return true;
+  }catch(e){
+    if(fallbackText) speakText(fallbackText);
+    return false;
+  }
+}
 function stopSpeech(){
   try{ if(window.AndroidTTS && typeof window.AndroidTTS.stop === 'function') window.AndroidTTS.stop(); }catch(e){}
   try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
@@ -3611,7 +3657,7 @@ function renderBackground(){
 /* 5. NAVIGATION ROUTER */
 let currentView = 'home';
 function showView(v){
-  clearAutoNext(); cleanupActiveDrag(); cleanupSuaiLine(); cancelWriteAuto(); stopCalmLoop(); clearMemTimer(); stopMuzikDemo(); stopRentakDemo(); stopHartaTimer(); stopSentuhLoop(); stopNafasHold(); stopLampuTimers(); stopBotolLoop(); stopTuangHold(); stopIntipTimers(); cleanupLaluanDrag(); cleanupTitikDrag(); stopBuihLoop(); stopSimonTimers(); clearTimeout(ayatErrTimer); ayatErrTimer = null; stopSpeech();
+  clearAutoNext(); cleanupActiveDrag(); cleanupSuaiLine(); cancelWriteAuto(); stopCalmLoop(); clearMemTimer(); stopMuzikDemo(); stopRentakDemo(); stopHartaTimer(); stopSentuhLoop(); stopNafasHold(); stopLampuTimers(); stopBotolLoop(); stopTuangHold(); stopIntipTimers(); cleanupLaluanDrag(); cleanupTitikDrag(); stopBuihLoop(); stopSimonTimers(); clearTimeout(ayatErrTimer); ayatErrTimer = null; stopAnimalAudio(); stopSpeech();
   if(currentView) missionJustCompleted[currentView] = false;
   currentView = v;
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
@@ -4263,14 +4309,14 @@ function initMemory(){
   });
 }
 
-/* 14. GAME 3: BUNYI BINATANG (4 / 8 / 12 HAIWAN) */
+/* 14. GAME 3: BUNYI BINATANG (4 / 8 / 12 HAIWAN — BUNYI HAIWAN SEBENAR) */
 const ANIMALS = [
-  {e:'🐱',n:'Kucing',s:'Meow',f:620},{e:'🐶',n:'Anjing',s:'Guk guk',f:320},
-  {e:'🐮',n:'Lembu',s:'Mooo',f:190},{e:'🐔',n:'Ayam',s:'Kok kok',f:520},
-  {e:'🦆',n:'Itik',s:'Kuek kuek',f:440},{e:'🐐',n:'Kambing',s:'Mbekk',f:380},
-  {e:'🐸',n:'Katak',s:'Ong ong',f:260},{e:'🦁',n:'Singa',s:'Aummm',f:150},
-  {e:'🐘',n:'Gajah',s:'Prrruuu',f:210},{e:'🐦',n:'Burung',s:'Cip cip',f:780},
-  {e:'🐒',n:'Monyet',s:'Uuu aaa',f:490},{e:'🐍',n:'Ular',s:'Ssssss',f:700}
+  {id:'cat',e:'🐱',n:'Kucing',s:'Meow',f:620},{id:'dog',e:'🐶',n:'Anjing',s:'Guk guk',f:320},
+  {id:'cow',e:'🐮',n:'Lembu',s:'Mooo',f:190},{id:'chicken',e:'🐔',n:'Ayam',s:'Kok kok',f:520},
+  {id:'duck',e:'🦆',n:'Itik',s:'Kuek kuek',f:440},{id:'goat',e:'🐐',n:'Kambing',s:'Mbekk',f:380},
+  {id:'frog',e:'🐸',n:'Katak',s:'Ong ong',f:260},{id:'lion',e:'🦁',n:'Singa',s:'Aummm',f:150},
+  {id:'elephant',e:'🐘',n:'Gajah',s:'Prrruuu',f:210},{id:'bird',e:'🐦',n:'Burung',s:'Cip cip',f:780},
+  {id:'monkey',e:'🐒',n:'Monyet',s:'Uuu aaa',f:490},{id:'snake',e:'🐍',n:'Ular',s:'Ssssss',f:700}
 ];
 function getAnimalPool(){
   const d = getDiff('animal');
@@ -4284,26 +4330,31 @@ function syncAnimalModeUI(){
   if(qc) qc.style.display = animalMode === 'quiz' ? 'flex' : 'none';
 }
 function playAnimalSound(a){
-  playTone(a.f, 0.22, 'triangle', 0.16);
-  speakText(a.s);
+  if(!a) return;
+  if(!playRealAnimalAudio(a.id, a.s)){
+    playTone(a.f, 0.22, 'triangle', 0.16);
+    speakText(a.s);
+  }
 }
 function startAnimalQuizQuestion(){
   clearAutoNext();
+  stopAnimalAudio();
   animalMode = 'quiz';
   animalQuizLocked = false;
   const pool = getAnimalPool();
   animalQuizTarget = pool[Math.floor(Math.random()*pool.length)];
   syncAnimalModeUI();
   if($('btn-animal-next')) $('btn-animal-next').style.display = 'none';
-  $('animal-banner').textContent = '🎯 Dengar bunyi dan ketik binatang yang betul!';
+  $('animal-banner').textContent = '🎯 Dengar bunyi binatang sebenar dan ketik gambar yang betul!';
   playAnimalSound(animalQuizTarget);
 }
 function initAnimal(){
   clearAutoNext();
+  stopAnimalAudio();
   animalMode = 'explore'; animalQuizTarget = null; animalQuizLocked = false;
   syncAnimalModeUI();
   if($('btn-animal-next')) $('btn-animal-next').style.display = 'none';
-  $('animal-banner').textContent = 'Ketik gambar binatang untuk dengar bunyinya!';
+  $('animal-banner').textContent = 'Ketik gambar binatang untuk dengar bunyi sebenar!';
   const g = $('animal-grid'); g.innerHTML = '';
   getAnimalPool().forEach(a => {
     const b = document.createElement('button'); b.type='button'; b.className='animal-btn';
@@ -4313,18 +4364,19 @@ function initAnimal(){
         if(animalQuizLocked || !animalQuizTarget) return;
         if(a.n === animalQuizTarget.n){
           animalQuizLocked = true;
+          stopAnimalAudio();
           const rew = getDiff('animal') === 'hard' ? 2 : 1;
           addStars(rew, `Betul! Itu ${a.n}! +${rew}⭐`);
-          speakText('Betul! Itu ' + a.n + '. ' + a.s);
-          $('animal-banner').textContent = `✨ Betul! Itu ${a.n} (${a.s})!`;
+          speakText('Betul! Itu ' + a.n + '!');
+          $('animal-banner').textContent = `✨ Betul! Itu ${a.n}!`;
           if($('btn-animal-next')) $('btn-animal-next').style.display = 'inline-flex';
-          scheduleAutoNext(1800, '✨ Syabas! Automatik ke bunyi seterusnya...', () => startAnimalQuizQuestion());
+          scheduleAutoNext(2000, '✨ Syabas! Automatik ke bunyi seterusnya...', () => startAnimalQuizQuestion());
         } else {
           playTone(240,0.12); showToast('🐾', 'Cuba lagi! Dengar bunyinya.');
         }
       } else {
         playAnimalSound(a);
-        $('animal-banner').textContent = `${a.e} ${a.n} berbunyi "${a.s}"`;
+        $('animal-banner').textContent = `🔊 Mendengar bunyi sebenar ${a.e} ${a.n}`;
       }
     });
     g.appendChild(b);
@@ -9932,35 +9984,35 @@ function checkKarakter(){
 
 /* 20AU. GAME 55: MENGENAL BINATANG (24 HAIWAN — TEROKA & KUIZ 4 TAHAP) */
 const KENAL_HAIWAN = [
-  {e:'🐱',n:'Kucing',grp:'darat',food:'Ikan',clue:'Haiwan manja yang suka tidur dan makan ikan.',fact:'Kucing boleh melompat tinggi dan pandai membersihkan bulunya sendiri!'},
-  {e:'🐶',n:'Anjing',grp:'darat',food:'Tulang & daging',clue:'Haiwan setia yang pandai menjaga rumah.',fact:'Anjing mempunyai deria bau yang sangat tajam!'},
-  {e:'🐘',n:'Gajah',grp:'darat',food:'Daun & buah',clue:'Haiwan darat terbesar dengan belalai panjang dan telinga lebar.',fact:'Gajah menggunakan belalainya untuk minum air dan mengambil makanan!'},
-  {e:'🦁',n:'Singa',grp:'darat',food:'Daging',clue:'Raja rimba yang mempunyai bulu tebal di sekeliling kepala.',fact:'Singa hidup secara berkumpulan di padang rumput!'},
-  {e:'🐯',n:'Harimau',grp:'darat',food:'Daging',clue:'Haiwan belang jingga dan hitam yang gagah di hutan.',fact:'Harimau Malaya ialah haiwan simbol keberanian negara Malaysia!'},
+  {e:'🐱',n:'Kucing',snd:'cat',grp:'darat',food:'Ikan',clue:'Haiwan manja yang suka tidur dan makan ikan.',fact:'Kucing boleh melompat tinggi dan pandai membersihkan bulunya sendiri!'},
+  {e:'🐶',n:'Anjing',snd:'dog',grp:'darat',food:'Tulang & daging',clue:'Haiwan setia yang pandai menjaga rumah.',fact:'Anjing mempunyai deria bau yang sangat tajam!'},
+  {e:'🐘',n:'Gajah',snd:'elephant',grp:'darat',food:'Daun & buah',clue:'Haiwan darat terbesar dengan belalai panjang dan telinga lebar.',fact:'Gajah menggunakan belalainya untuk minum air dan mengambil makanan!'},
+  {e:'🦁',n:'Singa',snd:'lion',grp:'darat',food:'Daging',clue:'Raja rimba yang mempunyai bulu tebal di sekeliling kepala.',fact:'Singa hidup secara berkumpulan di padang rumput!'},
+  {e:'🐯',n:'Harimau',snd:'tiger',grp:'darat',food:'Daging',clue:'Haiwan belang jingga dan hitam yang gagah di hutan.',fact:'Harimau Malaya ialah haiwan simbol keberanian negara Malaysia!'},
   {e:'🦒',n:'Zirafah',grp:'darat',food:'Daun pokok tinggi',clue:'Haiwan paling tinggi di dunia dengan leher sangat panjang.',fact:'Leher panjang zirafah memudahkannya makan daun di pucuk pokok!'},
   {e:'🐼',n:'Panda',grp:'darat',food:'Buluh',clue:'Beruang comel berwarna hitam putih yang suka makan buluh.',fact:'Panda menghabiskan banyak masa mengunyah batang buluh segar!'},
-  {e:'🐒',n:'Monyet',grp:'darat',food:'Pisang & buah',clue:'Haiwan lincah yang suka memanjat pokok dan makan pisang.',fact:'Monyet menggunakan ekor panjangnya untuk mengimbang badan di dahan!'},
+  {e:'🐒',n:'Monyet',snd:'monkey',grp:'darat',food:'Pisang & buah',clue:'Haiwan lincah yang suka memanjat pokok dan makan pisang.',fact:'Monyet menggunakan ekor panjangnya untuk mengimbang badan di dahan!'},
   {e:'🐰',n:'Arnab',grp:'darat',food:'Lobak & sayur',clue:'Haiwan bertelinga panjang yang suka melompat dan makan lobak.',fact:'Arnab mempunyai bulu yang sangat lembut dan suka menggali lubang!'},
   {e:'🐪',n:'Unta',grp:'darat',food:'Rumput gurun',clue:'Haiwan berbonggol yang kuat berjalan di padang pasir panas.',fact:'Unta boleh bertahan lama tanpa minum air di gurun!'},
-  {e:'🐄',n:'Lembu',grp:'ladang',food:'Rumput',clue:'Haiwan ladang yang menghasilkan susu segar untuk kita minum.',fact:'Lembu suka meragut rumput hijau di padang yang luas!'},
-  {e:'🐐',n:'Kambing',grp:'ladang',food:'Daun & rumput',clue:'Haiwan ladang bertanduk kecil yang berbunyi mbeek.',fact:'Kambing sangat tangkas memanjat bukit dan batu!'},
-  {e:'🐓',n:'Ayam',grp:'ladang',food:'Bijirin & jagung',clue:'Haiwan berkepak yang berkokok awal pagi dan bertelur.',fact:'Ayam jantan berkokok setiap pagi apabila matahari terbit!'},
-  {e:'🦆',n:'Itik',grp:'ladang',food:'Tumbuhan air',clue:'Haiwan berparuh leper yang suka berenang di kolam.',fact:'Kaki itik berselaput untuk memudahkannya berenang laju!'},
-  {e:'🐸',n:'Katak',grp:'laut',food:'Serangga kecil',clue:'Haiwan hijau yang melompat tinggi dan hidup di air serta darat.',fact:'Katak bermula daripada telur, menjadi berudu, lalu menjadi katak!'},
+  {e:'🐄',n:'Lembu',snd:'cow',grp:'ladang',food:'Rumput',clue:'Haiwan ladang yang menghasilkan susu segar untuk kita minum.',fact:'Lembu suka meragut rumput hijau di padang yang luas!'},
+  {e:'🐐',n:'Kambing',snd:'goat',grp:'ladang',food:'Daun & rumput',clue:'Haiwan ladang bertanduk kecil yang pandai memanjat bukit.',fact:'Kambing sangat tangkas memanjat bukit dan batu!'},
+  {e:'🐓',n:'Ayam',snd:'chicken',grp:'ladang',food:'Bijirin & jagung',clue:'Haiwan berkepak yang berkokok awal pagi dan bertelur.',fact:'Ayam jantan berkokok setiap pagi apabila matahari terbit!'},
+  {e:'🦆',n:'Itik',snd:'duck',grp:'ladang',food:'Tumbuhan air',clue:'Haiwan berparuh leper yang suka berenang di kolam.',fact:'Kaki itik berselaput untuk memudahkannya berenang laju!'},
+  {e:'🐸',n:'Katak',snd:'frog',grp:'laut',food:'Serangga kecil',clue:'Haiwan hijau yang melompat tinggi dan hidup di air serta darat.',fact:'Katak bermula daripada telur, menjadi berudu, lalu menjadi katak!'},
   {e:'🐢',n:'Penyu',grp:'laut',food:'Rumpai laut',clue:'Haiwan bercengkerang keras yang berenang di lautan luas.',fact:'Penyu naik ke pantai berpasir untuk bertelur pada waktu malam!'},
   {e:'🐳',n:'Ikan Paus',grp:'laut',food:'Ikan kecil & plankton',clue:'Haiwan laut paling besar di dunia yang menyembur air.',fact:'Ikan paus bernafas melalui lubang udara di atas kepalanya!'},
-  {e:'🐬',n:'Lumba-lumba',grp:'laut',food:'Ikan kecil',clue:'Haiwan laut pintar yang suka melompat di permukaan ombak.',fact:'Lumba-lumba sangat mesra dan berkomunikasi menggunakan bunyi klik!'},
+  {e:'🐬',n:'Lumba-lumba',snd:'dolphin',grp:'laut',food:'Ikan kecil',clue:'Haiwan laut pintar yang suka melompat di permukaan ombak.',fact:'Lumba-lumba sangat mesra dan berkomunikasi menggunakan bunyi klik!'},
   {e:'🐙',n:'Sotong Kurita',grp:'laut',food:'Ketam & udang',clue:'Haiwan laut lembut yang mempunyai lapan sesungut panjang.',fact:'Sotong kurita sangat pintar dan boleh menukar warna badannya!'},
   {e:'🐧',n:'Penguin',grp:'laut',food:'Ikan sejuk',clue:'Burung hitam putih yang tidak terbang tetapi pandai berenang di ais.',fact:'Penguin hidup di kawasan bersalji dan sangat pandai menyelam!'},
-  {e:'🦉',n:'Burung Hantu',grp:'terbang',food:'Tikus kecil',clue:'Burung bermata bulat besar yang berjaga pada waktu malam.',fact:'Burung hantu boleh memusingkan kepalanya hampir ke belakang!'},
-  {e:'🦜',n:'Burung Kakak Tua',grp:'terbang',food:'Buah & biji',clue:'Burung berwarna-warni yang pandai meniru suara manusia.',fact:'Burung kakak tua mempunyai paruh bengkok yang kuat untuk memecah biji!'},
-  {e:'🐝',n:'Lebah',grp:'terbang',food:'Nektar bunga',clue:'Serangga belang kuning hitam yang menghasilkan madu manis.',fact:'Lebah membantu bunga berkembang sambil mengumpul nektar!'},
+  {e:'🦉',n:'Burung Hantu',snd:'owl',grp:'terbang',food:'Tikus kecil',clue:'Burung bermata bulat besar yang berjaga pada waktu malam.',fact:'Burung hantu boleh memusingkan kepalanya hampir ke belakang!'},
+  {e:'🦜',n:'Burung Kakak Tua',snd:'bird',grp:'terbang',food:'Buah & biji',clue:'Burung berwarna-warni yang pandai meniru suara manusia.',fact:'Burung kakak tua mempunyai paruh bengkok yang kuat untuk memecah biji!'},
+  {e:'🐝',n:'Lebah',snd:'bee',grp:'terbang',food:'Nektar bunga',clue:'Serangga belang kuning hitam yang menghasilkan madu manis.',fact:'Lebah membantu bunga berkembang sambil mengumpul nektar!'},
   {e:'🦋',n:'Rama-rama',grp:'terbang',food:'Nektar bunga',clue:'Serangga bersayap cantik berwarna-warni yang hinggap di bunga.',fact:'Rama-rama berasal daripada ulat kecil yang tidur di dalam kepompong!'}
 ];
 let khMode = 'quiz', khIdx = 0, khCur = null, khLocked = false, khGrp = 'all';
 const khOrder = KENAL_HAIWAN.map((_, i) => i).sort(() => Math.random() - 0.5);
 function initKenalHaiwan(){
-  clearAutoNext(); khLocked = false;
+  clearAutoNext(); stopAnimalAudio(); khLocked = false;
   $('btn-kh-quiz').className = 'btn btn-sm' + (khMode === 'quiz' ? ' btn-blue' : '');
   $('btn-kh-explore').className = 'btn btn-sm' + (khMode === 'explore' ? ' btn-green' : '');
   $('kh-quiz-wrap').style.display = khMode === 'quiz' ? 'flex' : 'none';
@@ -10019,9 +10071,14 @@ function initKenalHaiwan(){
         $('kh-fact').style.display = 'block';
         const rew = d === 'pro' ? 4 : d === 'hard' ? 3 : d === 'med' ? 2 : 1;
         addStars(rew, `Betul! Itu ${khCur.n}! +${rew}⭐`);
-        speakText(`Betul! Ini ${khCur.n}. ${khCur.fact}`);
+        if(khCur.snd){
+          playRealAnimalAudio(khCur.snd);
+          animalAudioTimer = setTimeout(() => speakText(`Betul! Ini ${khCur.n}. ${khCur.fact}`), 1150);
+        } else {
+          speakText(`Betul! Ini ${khCur.n}. ${khCur.fact}`);
+        }
         khIdx++;
-        scheduleAutoNext(2600, '✨ Syabas! Automatik ke binatang seterusnya...', () => initKenalHaiwan());
+        scheduleAutoNext(3200, '✨ Syabas! Automatik ke binatang seterusnya...', () => initKenalHaiwan());
       } else {
         b.classList.add('err'); playTone(230, 0.12);
         showToast('🦁', 'Cuba perhatikan ciri binatang ini sekali lagi ya!');
@@ -10047,12 +10104,17 @@ function renderKenalHaiwanExplore(){
     const b = document.createElement('button'); b.type='button'; b.className='animal-btn';
     b.innerHTML = `<span>${a.e}</span><span>${a.n}</span>`;
     b.addEventListener('click', () => {
-      playPop();
       $('kh-info-ico').textContent = a.e;
       $('kh-info-name').textContent = a.n;
       $('kh-info-food').textContent = `Makanan: ${a.food}`;
       $('kh-info-fact').textContent = a.fact;
-      speakText(`${a.n}. ${a.fact}`);
+      if(a.snd){
+        playRealAnimalAudio(a.snd);
+        animalAudioTimer = setTimeout(() => speakText(`${a.n}. ${a.fact}`), 1250);
+      } else {
+        playPop();
+        speakText(`${a.n}. ${a.fact}`);
+      }
     });
     grid.appendChild(b);
   });
@@ -14553,6 +14615,57 @@ document.addEventListener('DOMContentLoaded', () => {
     showView('games');
     return 'handled';
   };
+
+  // Android OTA Auto-Update bridge UI
+  function syncOtaUI(){
+    const verLbl = $('ota-ver-label'), msgEl = $('ota-status-msg'), applyBtn = $('btn-ota-apply'), chkBtn = $('btn-ota-check');
+    if(window.AndroidOTA && typeof window.AndroidOTA.getInfo === 'function'){
+      try{
+        const info = JSON.parse(window.AndroidOTA.getInfo() || '{}');
+        if(verLbl && info.versionName){
+          verLbl.textContent = `(v${info.versionName}${info.source === 'ota' ? ' • OTA' : ''})`;
+        }
+        if(info.pendingVersion && applyBtn){
+          applyBtn.style.display = 'inline-flex';
+          if(msgEl) msgEl.textContent = `✨ Kemaskini v${info.pendingVersion} sedia dipasang. Ketik Muat Semula!`;
+        }
+      }catch(e){}
+    } else if(chkBtn && msgEl){
+      chkBtn.style.display = 'none';
+      msgEl.textContent = 'Mod Pelayar Web — kemaskini automatik aktif di aplikasi Android TunasCilik.';
+    }
+  }
+  window.onOtaStatus = (status, message) => {
+    const msgEl = $('ota-status-msg'), applyBtn = $('btn-ota-apply');
+    if(msgEl && message) msgEl.textContent = message;
+    if(status === 'ready' && applyBtn) applyBtn.style.display = 'inline-flex';
+    if(status === 'uptodate' || status === 'offline' || status === 'error'){
+      showToast(status === 'uptodate' ? '✅' : 'ℹ️', message || '');
+    }
+  };
+  window.onOtaUpdateReady = (ver, notes) => {
+    const applyBtn = $('btn-ota-apply'), msgEl = $('ota-status-msg');
+    if(applyBtn) applyBtn.style.display = 'inline-flex';
+    if(msgEl) msgEl.textContent = `✨ Versi baharu v${ver} sedia! ${notes || ''}`;
+    showToast('🔄', `Kemaskini v${ver} sedia! Buka Tetapan untuk muat semula.`);
+  };
+  if($('btn-ota-check')){
+    $('btn-ota-check').addEventListener('click', () => {
+      playPop();
+      if(window.AndroidOTA && typeof window.AndroidOTA.checkNow === 'function'){
+        window.AndroidOTA.checkNow();
+      }
+    });
+  }
+  if($('btn-ota-apply')){
+    $('btn-ota-apply').addEventListener('click', () => {
+      playPop();
+      if(window.AndroidOTA && typeof window.AndroidOTA.applyNow === 'function'){
+        window.AndroidOTA.applyNow();
+      }
+    });
+  }
+  syncOtaUI();
 
   // Responsive redraw on resize / orientation change
   window.addEventListener('resize', () => {

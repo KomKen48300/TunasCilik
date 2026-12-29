@@ -2,9 +2,18 @@ package my.tunascilik.app;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.view.WindowManager;
@@ -18,14 +27,47 @@ import android.widget.Toast;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
+    private static final int BUNDLED_OTA_VERSION = 2;
+    private static final String BUNDLED_VERSION_NAME = "1.1.0";
+    private static final String OTA_MANIFEST_URL =
+        "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/ota/version.json";
+    private static final String PREFS_OTA = "tunascilik_ota";
+    private static final String KEY_OTA_VERSION = "ota_version";
+    private static final String KEY_OTA_VER_NAME = "ota_version_name";
+    private static final String KEY_OTA_SHA256 = "ota_sha256";
+
     private WebView webView;
     private TextToSpeech tts;
     private boolean ttsReady = false;
+    private MediaPlayer animalPlayer;
     private long lastBackPressMs = 0L;
     private OnBackInvokedCallback backCallback;
+
+    private final ExecutorService otaExecutor = Executors.newSingleThreadExecutor();
+    private final AtomicBoolean otaChecking = new AtomicBoolean(false);
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private volatile String activeSource = "bundled";
+    private volatile String pendingVersionName = "";
+    private volatile String pendingNotes = "";
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -59,18 +101,20 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         webView.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
+        webView.addJavascriptInterface(new AudioBridge(), "AndroidAudio");
+        webView.addJavascriptInterface(new OtaBridge(), "AndroidOTA");
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request != null && request.getUrl() != null ? request.getUrl().toString() : "";
-                // Keep 100% inside local offline app assets
-                return !url.startsWith("file:///android_asset/");
+                String otaPrefix = "file://" + getOtaDir().getAbsolutePath();
+                return !(url.startsWith("file:///android_asset/") || url.startsWith(otaPrefix));
             }
         });
 
         setContentView(webView);
-        webView.loadUrl("file:///android_asset/index.html");
+        loadBestAvailableHtml();
 
         // Android 13+ predictive back support
         if (Build.VERSION.SDK_INT >= 33) {
@@ -79,6 +123,258 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback
             );
         }
+
+        // Silent background OTA check 2.5s after launch (zero impact when offline)
+        mainHandler.postDelayed(() -> checkForOtaUpdate(false), 2500L);
+    }
+
+    private File getOtaDir() {
+        return new File(getFilesDir(), "ota");
+    }
+
+    private File getOtaHtmlFile() {
+        return new File(getOtaDir(), "index.html");
+    }
+
+    private int getActiveOtaVersion() {
+        SharedPreferences prefs = getSharedPreferences(PREFS_OTA, MODE_PRIVATE);
+        int savedVer = prefs.getInt(KEY_OTA_VERSION, 0);
+        File otaHtml = getOtaHtmlFile();
+        if (savedVer > BUNDLED_OTA_VERSION && otaHtml.exists() && otaHtml.length() > 50000L) {
+            return savedVer;
+        }
+        return BUNDLED_OTA_VERSION;
+    }
+
+    private String getActiveVersionName() {
+        SharedPreferences prefs = getSharedPreferences(PREFS_OTA, MODE_PRIVATE);
+        int savedVer = prefs.getInt(KEY_OTA_VERSION, 0);
+        File otaHtml = getOtaHtmlFile();
+        if (savedVer > BUNDLED_OTA_VERSION && otaHtml.exists() && otaHtml.length() > 50000L) {
+            return prefs.getString(KEY_OTA_VER_NAME, BUNDLED_VERSION_NAME);
+        }
+        return BUNDLED_VERSION_NAME;
+    }
+
+    private void loadBestAvailableHtml() {
+        SharedPreferences prefs = getSharedPreferences(PREFS_OTA, MODE_PRIVATE);
+        int savedVer = prefs.getInt(KEY_OTA_VERSION, 0);
+        File otaHtml = getOtaHtmlFile();
+        if (savedVer > BUNDLED_OTA_VERSION && otaHtml.exists() && otaHtml.length() > 50000L) {
+            activeSource = "ota";
+            webView.loadUrl("file://" + otaHtml.getAbsolutePath());
+        } else {
+            activeSource = "bundled";
+            webView.loadUrl("file:///android_asset/index.html");
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean isNetworkAvailable() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return false;
+            NetworkInfo active = cm.getActiveNetworkInfo();
+            return active != null && active.isConnected();
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    private void notifyJsOtaStatus(final String status, final String message) {
+        if (webView == null) return;
+        final String js = "try{if(typeof window.onOtaStatus==='function')window.onOtaStatus("
+            + JSONObject.quote(status) + "," + JSONObject.quote(message) + ");}catch(e){}";
+        runOnUiThread(() -> {
+            if (webView != null) webView.evaluateJavascript(js, null);
+        });
+    }
+
+    private void notifyJsOtaReady(final String versionName, final String notes) {
+        if (webView == null) return;
+        final String js = "try{if(typeof window.onOtaUpdateReady==='function')window.onOtaUpdateReady("
+            + JSONObject.quote(versionName) + "," + JSONObject.quote(notes) + ");}catch(e){}";
+        runOnUiThread(() -> {
+            if (webView != null) webView.evaluateJavascript(js, null);
+        });
+    }
+
+    private void checkForOtaUpdate(final boolean userInitiated) {
+        if (!otaChecking.compareAndSet(false, true)) {
+            if (userInitiated) {
+                notifyJsOtaStatus("checking", "Sedang menyemak kemaskini...");
+            }
+            return;
+        }
+        otaExecutor.execute(() -> {
+            try {
+                if (!isNetworkAvailable()) {
+                    if (userInitiated) {
+                        notifyJsOtaStatus("offline", "Tiada sambungan Internet. Aplikasi berjalan secara luar talian.");
+                    }
+                    return;
+                }
+                if (userInitiated) {
+                    notifyJsOtaStatus("checking", "Menyemak versi terkini...");
+                }
+
+                String manifestUrl = OTA_MANIFEST_URL + "?t=" + System.currentTimeMillis();
+                byte[] manifestBytes = httpGetBytes(manifestUrl, 1024 * 64);
+                JSONObject manifest = new JSONObject(new String(manifestBytes, StandardCharsets.UTF_8));
+
+                int remoteVer = manifest.optInt("otaVersion", 0);
+                String remoteVerName = manifest.optString("versionName", "");
+                String htmlUrl = manifest.optString("htmlUrl", "");
+                String expectedSha = manifest.optString("htmlSha256", "").trim().toLowerCase(Locale.US);
+                String notes = manifest.optString("notes", "Kemaskini baharu TunasCilik tersedia!");
+                String soundsBaseUrl = manifest.optString("soundsBaseUrl", "");
+                JSONArray soundsArr = manifest.optJSONArray("sounds");
+
+                int currentVer = getActiveOtaVersion();
+                if (remoteVer <= currentVer || htmlUrl.isEmpty() || !htmlUrl.startsWith("https://")) {
+                    if (userInitiated) {
+                        notifyJsOtaStatus("uptodate", "TunasCilik sudah berada pada versi terkini (v" + getActiveVersionName() + ").");
+                    }
+                    return;
+                }
+
+                if (userInitiated) {
+                    notifyJsOtaStatus("downloading", "Memuat turun kemaskini v" + remoteVerName + "...");
+                }
+
+                // Download HTML to temporary file and validate integrity before replacing
+                File otaDir = getOtaDir();
+                if (!otaDir.exists()) otaDir.mkdirs();
+                File tmpHtml = new File(otaDir, "index.html.tmp");
+                byte[] htmlBytes = httpGetBytes(htmlUrl + "?v=" + remoteVer, 10 * 1024 * 1024);
+
+                if (htmlBytes.length < 50000) {
+                    throw new Exception("Fail HTML terlalu kecil atau tidak lengkap");
+                }
+                String headCheck = new String(htmlBytes, 0, Math.min(htmlBytes.length, 512), StandardCharsets.UTF_8);
+                String tailCheck = new String(
+                    htmlBytes, Math.max(0, htmlBytes.length - 512), Math.min(htmlBytes.length, 512), StandardCharsets.UTF_8
+                );
+                if (!headCheck.contains("<!DOCTYPE html") || !tailCheck.contains("</html>")) {
+                    throw new Exception("Struktur HTML tidak sah");
+                }
+                String actualSha = sha256Hex(htmlBytes);
+                if (!expectedSha.isEmpty() && !expectedSha.equals(actualSha)) {
+                    throw new Exception("Semakan integriti SHA-256 tidak sepadan");
+                }
+
+                try (FileOutputStream fos = new FileOutputStream(tmpHtml)) {
+                    fos.write(htmlBytes);
+                    fos.flush();
+                }
+
+                // Download any new animal sounds listed in manifest that aren't bundled or cached yet
+                if (!soundsBaseUrl.isEmpty() && soundsBaseUrl.startsWith("https://") && soundsArr != null) {
+                    File soundsDir = new File(otaDir, "sounds");
+                    if (!soundsDir.exists()) soundsDir.mkdirs();
+                    for (int i = 0; i < soundsArr.length(); i++) {
+                        String sid = soundsArr.optString(i, "").trim();
+                        if (!sid.matches("[a-z0-9_]+")) continue;
+                        File localSnd = new File(soundsDir, sid + ".mp3");
+                        if (localSnd.exists() && localSnd.length() > 500) continue;
+                        if (bundledSoundExists(sid)) continue;
+                        try {
+                            byte[] sndBytes = httpGetBytes(soundsBaseUrl + sid + ".mp3?v=" + remoteVer, 2 * 1024 * 1024);
+                            if (sndBytes.length > 500) {
+                                File tmpSnd = new File(soundsDir, sid + ".mp3.tmp");
+                                try (FileOutputStream sfos = new FileOutputStream(tmpSnd)) {
+                                    sfos.write(sndBytes);
+                                }
+                                if (localSnd.exists()) localSnd.delete();
+                                tmpSnd.renameTo(localSnd);
+                            }
+                        } catch (Exception ignored) {}
+                    }
+                }
+
+                File finalHtml = getOtaHtmlFile();
+                if (finalHtml.exists()) finalHtml.delete();
+                if (!tmpHtml.renameTo(finalHtml)) {
+                    throw new Exception("Gagal menyimpan fail kemaskini");
+                }
+
+                SharedPreferences prefs = getSharedPreferences(PREFS_OTA, MODE_PRIVATE);
+                prefs.edit()
+                    .putInt(KEY_OTA_VERSION, remoteVer)
+                    .putString(KEY_OTA_VER_NAME, remoteVerName.isEmpty() ? ("OTA-" + remoteVer) : remoteVerName)
+                    .putString(KEY_OTA_SHA256, actualSha)
+                    .apply();
+
+                pendingVersionName = remoteVerName.isEmpty() ? ("v" + remoteVer) : remoteVerName;
+                pendingNotes = notes;
+
+                notifyJsOtaReady(pendingVersionName, pendingNotes);
+                notifyJsOtaStatus("ready", "Kemaskini v" + pendingVersionName + " telah dimuat turun! Ketik Muat Semula untuk aktifkan.");
+                runOnUiThread(() -> Toast.makeText(
+                    MainActivity.this,
+                    "TunasCilik v" + pendingVersionName + " sedia! Buka semula atau ketik Muat Semula.",
+                    Toast.LENGTH_LONG
+                ).show());
+            } catch (Exception e) {
+                if (userInitiated) {
+                    notifyJsOtaStatus("error", "Tidak dapat menyemak kemaskini sekarang. Cuba sebentar lagi.");
+                }
+            } finally {
+                otaChecking.set(false);
+            }
+        });
+    }
+
+    private boolean bundledSoundExists(String id) {
+        try {
+            AssetFileDescriptor afd = getAssets().openFd("sounds/" + id + ".mp3");
+            afd.close();
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private byte[] httpGetBytes(String urlStr, int maxBytes) throws Exception {
+        HttpURLConnection conn = null;
+        try {
+            URL url = new URL(urlStr);
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("GET");
+            conn.setConnectTimeout(8000);
+            conn.setReadTimeout(15000);
+            conn.setInstanceFollowRedirects(true);
+            conn.setRequestProperty("User-Agent", "TunasCilik-Android/" + BUNDLED_VERSION_NAME);
+            conn.setRequestProperty("Cache-Control", "no-cache");
+            int code = conn.getResponseCode();
+            if (code != HttpURLConnection.HTTP_OK) {
+                throw new Exception("HTTP " + code);
+            }
+            try (InputStream is = new BufferedInputStream(conn.getInputStream());
+                 ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
+                byte[] buf = new byte[8192];
+                int n;
+                int total = 0;
+                while ((n = is.read(buf)) != -1) {
+                    total += n;
+                    if (total > maxBytes) throw new Exception("Saiz fail melebihi had");
+                    baos.write(buf, 0, n);
+                }
+                return baos.toByteArray();
+            }
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    private static String sha256Hex(byte[] data) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] digest = md.digest(data);
+        StringBuilder sb = new StringBuilder(digest.length * 2);
+        for (byte b : digest) {
+            sb.append(String.format(Locale.US, "%02x", b & 0xff));
+        }
+        return sb.toString();
     }
 
     @Override
@@ -96,6 +392,20 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             tts.setSpeechRate(0.88f);
             tts.setPitch(1.04f);
             ttsReady = true;
+        }
+    }
+
+    private synchronized void releaseAnimalPlayer() {
+        if (animalPlayer != null) {
+            try {
+                if (animalPlayer.isPlaying()) {
+                    animalPlayer.stop();
+                }
+            } catch (Exception ignored) {}
+            try {
+                animalPlayer.release();
+            } catch (Exception ignored) {}
+            animalPlayer = null;
         }
     }
 
@@ -134,6 +444,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     @Override
     protected void onPause() {
         super.onPause();
+        releaseAnimalPlayer();
         if (tts != null) {
             tts.stop();
         }
@@ -152,9 +463,12 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     @Override
     protected void onDestroy() {
+        mainHandler.removeCallbacksAndMessages(null);
+        otaExecutor.shutdownNow();
         if (Build.VERSION.SDK_INT >= 33 && backCallback != null) {
             getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
         }
+        releaseAnimalPlayer();
         if (tts != null) {
             tts.stop();
             tts.shutdown();
@@ -184,6 +498,81 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 try {
                     tts.stop();
                 } catch (Exception ignored) {}
+            });
+        }
+    }
+
+    private class AudioBridge {
+        @JavascriptInterface
+        public boolean play(final String id) {
+            if (id == null || !id.matches("[a-z0-9_]+")) return false;
+            runOnUiThread(() -> {
+                releaseAnimalPlayer();
+                MediaPlayer mp = new MediaPlayer();
+                try {
+                    mp.setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build());
+
+                    File otaSound = new File(new File(getOtaDir(), "sounds"), id + ".mp3");
+                    if (otaSound.exists() && otaSound.length() > 0) {
+                        mp.setDataSource(otaSound.getAbsolutePath());
+                    } else {
+                        AssetFileDescriptor afd = getAssets().openFd("sounds/" + id + ".mp3");
+                        mp.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
+                        afd.close();
+                    }
+                    mp.setVolume(0.95f, 0.95f);
+                    mp.setOnCompletionListener(player -> releaseAnimalPlayer());
+                    mp.setOnErrorListener((player, what, extra) -> {
+                        releaseAnimalPlayer();
+                        return true;
+                    });
+                    mp.prepare();
+                    animalPlayer = mp;
+                    mp.start();
+                } catch (Exception e) {
+                    try { mp.release(); } catch (Exception ignored) {}
+                }
+            });
+            return true;
+        }
+
+        @JavascriptInterface
+        public void stop() {
+            runOnUiThread(MainActivity.this::releaseAnimalPlayer);
+        }
+    }
+
+    private class OtaBridge {
+        @JavascriptInterface
+        public String getInfo() {
+            try {
+                JSONObject o = new JSONObject();
+                o.put("versionName", getActiveVersionName());
+                o.put("otaVersion", getActiveOtaVersion());
+                o.put("bundledVersion", BUNDLED_OTA_VERSION);
+                o.put("source", activeSource);
+                o.put("pendingVersion", pendingVersionName);
+                o.put("pendingNotes", pendingNotes);
+                return o.toString();
+            } catch (Exception e) {
+                return "{}";
+            }
+        }
+
+        @JavascriptInterface
+        public void checkNow() {
+            checkForOtaUpdate(true);
+        }
+
+        @JavascriptInterface
+        public void applyNow() {
+            runOnUiThread(() -> {
+                pendingVersionName = "";
+                pendingNotes = "";
+                loadBestAvailableHtml();
             });
         }
     }

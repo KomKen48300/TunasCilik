@@ -1,0 +1,26 @@
+{
+  "otaVersion": 2,
+  "versionName": "1.1.0",
+  "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
+  "htmlSha256": "8ea36a59c7090c99a97d81f9dc7f7cf51cd28e03077d2cc9b158bffde93319d2",
+  "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
+  "sounds": [
+    "bee",
+    "bird",
+    "cat",
+    "chicken",
+    "cow",
+    "dog",
+    "dolphin",
+    "duck",
+    "elephant",
+    "frog",
+    "goat",
+    "lion",
+    "monkey",
+    "owl",
+    "snake",
+    "tiger"
+  ],
+  "notes": "Bunyi 16 binatang sebenar + sistem Auto-Kemaskini OTA"
+}

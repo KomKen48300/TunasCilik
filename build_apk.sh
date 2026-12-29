@@ -14,8 +14,8 @@ SOURCE_HTML="/home/antigravity/Tenang_Belajar.html"
 OUT_APK_ROOT="/home/antigravity/TunasCilik.apk"
 OUT_APK_DIST="${PROJECT_DIR}/dist/TunasCilik.apk"
 
-echo "==> [1/6] Menyegerakkan aset HTML TunasCilik..."
-mkdir -p "${PROJECT_DIR}/assets" "${PROJECT_DIR}/build/gen" "${PROJECT_DIR}/build/classes" "${PROJECT_DIR}/build/dex" "${PROJECT_DIR}/dist"
+echo "==> [1/6] Menyegerakkan aset HTML & menjana manifest OTA..."
+mkdir -p "${PROJECT_DIR}/assets" "${PROJECT_DIR}/ota" "${PROJECT_DIR}/build/gen" "${PROJECT_DIR}/build/classes" "${PROJECT_DIR}/build/dex" "${PROJECT_DIR}/dist"
 if [ -f "${SOURCE_HTML}" ]; then
   cp "${SOURCE_HTML}" "${PROJECT_DIR}/assets/index.html"
 fi
@@ -23,6 +23,51 @@ if [ ! -f "${PROJECT_DIR}/assets/index.html" ]; then
   echo "RALAT: ${PROJECT_DIR}/assets/index.html tidak ditemui." >&2
   exit 1
 fi
+
+# Generate/refresh ota/version.json with exact SHA-256 and sound inventory
+python3 - "${PROJECT_DIR}" <<'PY'
+import sys, os, json, hashlib, re
+
+proj = sys.argv[1]
+manifest_xml = open(os.path.join(proj, "AndroidManifest.xml"), "r", encoding="utf-8").read()
+vcode = int(re.search(r'versionCode="(\d+)"', manifest_xml).group(1))
+vname = re.search(r'versionName="([^"]+)"', manifest_xml).group(1)
+
+html_path = os.path.join(proj, "assets", "index.html")
+sha = hashlib.sha256(open(html_path, "rb").read()).hexdigest()
+
+sounds_dir = os.path.join(proj, "assets", "sounds")
+sounds = sorted(
+    os.path.splitext(f)[0]
+    for f in os.listdir(sounds_dir)
+    if f.endswith(".mp3")
+) if os.path.isdir(sounds_dir) else []
+
+ota_file = os.path.join(proj, "ota", "version.json")
+prev_ver = vcode
+prev_notes = "Bunyi 16 binatang sebenar + sistem Auto-Kemaskini OTA"
+if os.path.isfile(ota_file):
+    try:
+        old = json.load(open(ota_file, "r", encoding="utf-8"))
+        prev_ver = max(vcode, int(old.get("otaVersion", vcode)))
+        prev_notes = old.get("notes", prev_notes)
+    except Exception:
+        pass
+
+data = {
+    "otaVersion": prev_ver,
+    "versionName": vname,
+    "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
+    "htmlSha256": sha,
+    "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
+    "sounds": sounds,
+    "notes": prev_notes,
+}
+with open(ota_file, "w", encoding="utf-8") as f:
+    json.dump(data, f, indent=2, ensure_ascii=False)
+    f.write("\n")
+print(f"OTA manifest synced: otaVersion={prev_ver}, v{vname}, sounds={len(sounds)}, sha256={sha[:12]}...")
+PY
 
 echo "==> [2/6] Mengkompilasi sumber Android (aapt2 compile & link)..."
 rm -rf "${PROJECT_DIR}/build"
@@ -33,6 +78,7 @@ mkdir -p "${PROJECT_DIR}/build/gen" "${PROJECT_DIR}/build/classes" "${PROJECT_DI
   -I "${PLATFORM_JAR}" \
   --manifest "${PROJECT_DIR}/AndroidManifest.xml" \
   -A "${PROJECT_DIR}/assets" \
+  -0 mp3 \
   --java "${PROJECT_DIR}/build/gen" \
   -o "${PROJECT_DIR}/build/unaligned.apk" \
   "${PROJECT_DIR}/build/res.zip" \

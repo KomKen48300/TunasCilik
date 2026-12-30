@@ -16,6 +16,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
 import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -46,8 +48,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
-    private static final int BUNDLED_OTA_VERSION = 4;
-    private static final String BUNDLED_VERSION_NAME = "1.1.2";
+    private static final int BUNDLED_OTA_VERSION = 5;
+    private static final String BUNDLED_VERSION_NAME = "1.1.3";
     private static final String OTA_MANIFEST_URL =
         "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/ota/version.json";
     private static final String PREFS_OTA = "tunascilik_ota";
@@ -61,6 +63,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private MediaPlayer animalPlayer;
     private long lastBackPressMs = 0L;
     private OnBackInvokedCallback backCallback;
+    private volatile boolean immersiveFullscreen = false;
 
     private final ExecutorService otaExecutor = Executors.newSingleThreadExecutor();
     private final AtomicBoolean otaChecking = new AtomicBoolean(false);
@@ -76,6 +79,11 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
         // Keep screen gently awake while child is playing or watching calming visuals
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
 
         // Initialize native Android TextToSpeech (Malay ms-MY)
         tts = new TextToSpeech(this, this);
@@ -106,6 +114,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         webView.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
         webView.addJavascriptInterface(new AudioBridge(), "AndroidAudio");
         webView.addJavascriptInterface(new OtaBridge(), "AndroidOTA");
+        webView.addJavascriptInterface(new UiBridge(), "AndroidUI");
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -129,6 +138,50 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
         // Silent background OTA check 2.5s after launch (zero impact when offline)
         mainHandler.postDelayed(() -> checkForOtaUpdate(false), 2500L);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void applySystemBars(final boolean fullscreen) {
+        immersiveFullscreen = fullscreen;
+        runOnUiThread(() -> {
+            try {
+                if (Build.VERSION.SDK_INT >= 30) {
+                    WindowInsetsController controller = getWindow().getInsetsController();
+                    if (controller != null) {
+                        if (fullscreen) {
+                            controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                            controller.setSystemBarsBehavior(
+                                WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                            );
+                        } else {
+                            controller.show(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                        }
+                    }
+                } else {
+                    View decor = getWindow().getDecorView();
+                    if (fullscreen) {
+                        decor.setSystemUiVisibility(
+                            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                            | View.SYSTEM_UI_FLAG_FULLSCREEN
+                        );
+                    } else {
+                        decor.setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
+                    }
+                }
+            } catch (Exception ignored) {}
+        });
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && immersiveFullscreen) {
+            applySystemBars(true);
+        }
     }
 
     private File getOtaDir() {
@@ -459,6 +512,9 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     @Override
     protected void onResume() {
         super.onResume();
+        if (immersiveFullscreen) {
+            applySystemBars(true);
+        }
         if (webView != null) {
             webView.onResume();
         }
@@ -577,6 +633,13 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 pendingNotes = "";
                 loadBestAvailableHtml();
             });
+        }
+    }
+
+    private class UiBridge {
+        @JavascriptInterface
+        public void setFullscreen(final boolean enabled) {
+            applySystemBars(enabled);
         }
     }
 }

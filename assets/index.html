@@ -900,9 +900,44 @@ button,[role="button"],.choice-btn,.animal-btn,.game-tile,.btn,.chip,.age-choice
 .top-bar{padding-top:env(safe-area-inset-top,0px);height:calc(58px + env(safe-area-inset-top,0px))}
 .bottom-nav{padding-bottom:calc(5px + env(safe-area-inset-bottom,0px));height:calc(70px + env(safe-area-inset-bottom,0px))}
 #app-shell{padding-top:calc(60px + env(safe-area-inset-top,0px));padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
-/* Hide bottom tab menu inside games for clean, distraction-free play */
+/* True Full-Screen Mode inside all 98 games (edge-to-edge mobile & tablet) */
+body.in-game .top-bar{display:none !important}
 body.in-game .bottom-nav{display:none !important}
-body.in-game #app-shell{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+body.in-game #app-shell{
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  min-height:100vh;
+  min-height:100dvh;
+}
+body.in-game .main-wrap{
+  max-width:100% !important;
+  width:100%;
+  padding:6px 8px 8px !important;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+body.in-game .view.active{
+  flex:1;
+  min-height:calc(100dvh - 14px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  gap:8px;
+}
+body.in-game .mod-bar{padding:8px 12px;border-radius:14px}
+body.in-game .view.active > .card{border-radius:18px;padding:12px 14px}
+body.in-game .view.active > .card:last-of-type{flex:1;display:flex;flex-direction:column}
+body.in-game .draw-canvas-wrap{height:clamp(360px,64dvh,740px)}
+body.in-game .laluan-canvas-wrap{max-width:100%;height:clamp(350px,62dvh,700px)}
+body.in-game .mini-canvas-wrap{max-width:100%;height:clamp(330px,58dvh,640px)}
+body.in-game .sentuh-arena{height:clamp(360px,62dvh,680px)}
+body.in-game .ot-canvas,body.in-game .gunting-canvas{max-width:min(96vw,780px);height:clamp(280px,48dvh,540px)}
+body.in-game .cop-paper{max-width:min(96vw,700px);height:clamp(270px,46dvh,500px)}
+body.in-game .intip-stage{max-width:min(96vw,680px);height:clamp(220px,38dvh,390px)}
+body.in-game .gosok-wrap{max-width:min(94vw,580px);height:clamp(280px,48dvh,500px)}
+body.in-game .write-stage{max-width:min(92vw,500px)}
+body.in-game .lampu-grid,body.in-game .gear-grid,body.in-game .gaze-grid,body.in-game .popit-board,body.in-game .rel-board{max-width:min(94vw,580px)}
+body.in-game .xylo-wrap{min-height:clamp(230px,44dvh,420px)}
+body.in-game #titik-svg{max-width:min(94vw,600px)}
+body.in-game .botol-canvas{width:min(76vw,340px);height:clamp(290px,50dvh,480px)}
 @media(min-width:720px){
   .main-wrap{max-width:1080px;padding:18px 24px 26px}
   .age-choice-grid{grid-template-columns:repeat(2,1fr);gap:14px}
@@ -3267,7 +3302,7 @@ body.screen-locked{overflow:hidden !important;touch-action:none}
     </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.1.2)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.1.3)</small></span>
         <div style="display:flex;gap:6px">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -3737,8 +3772,11 @@ function showView(v){
   clearAutoNext(); cleanupActiveDrag(); cleanupSuaiLine(); cancelWriteAuto(); stopCalmLoop(); clearMemTimer(); stopMuzikDemo(); stopRentakDemo(); stopHartaTimer(); stopSentuhLoop(); stopNafasHold(); stopLampuTimers(); stopBotolLoop(); stopTuangHold(); stopIntipTimers(); cleanupLaluanDrag(); cleanupTitikDrag(); stopBuihLoop(); stopSimonTimers(); clearTimeout(ayatErrTimer); ayatErrTimer = null; stopAnimalAudio(); stopSpeech();
   if(currentView) missionJustCompleted[currentView] = false;
   currentView = v;
-  document.body.classList.toggle('in-game', !HUB_VIEWS.has(v));
+  const isInGame = !HUB_VIEWS.has(v);
+  document.body.classList.toggle('in-game', isInGame);
+  try{ if(window.AndroidUI && typeof window.AndroidUI.setFullscreen === 'function') window.AndroidUI.setFullscreen(isInGame); }catch(e){}
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
+  if(isInGame){ requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); }
   const navMap = {
     home:'home',match:'home',emotion:'home',rutin:'home',
     games:'games',puzzle:'games',memory:'games',animal:'games',sort:'games',count:'games',draw:'games',write:'games',body:'games',suai:'games',

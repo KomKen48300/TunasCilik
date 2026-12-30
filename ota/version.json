@@ -1,8 +1,8 @@
 {
-  "otaVersion": 4,
-  "versionName": "1.1.2",
+  "otaVersion": 5,
+  "versionName": "1.1.3",
   "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
-  "htmlSha256": "d4e9ed575f6aecd5f4f9014d23c68f7ea032acafb4dd512e88046e93f781a80b",
+  "htmlSha256": "cee0d65f5dc817a6cec756942e5addacdbc366b3c3118957eec397a503b8e1e8",
   "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
   "sounds": [
     "bee",
@@ -22,5 +22,5 @@
     "snake",
     "tiger"
   ],
-  "notes": "Pemasa masa skrin 2 jam dengan sekatan penuh, kawalan Aktif/Nyahaktif & soalan matematik ibu bapa"
+  "notes": "Paparan penuh skrin untuk semua 98 permainan (edge-to-edge + Android Immersive Mode)"
 }

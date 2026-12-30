@@ -1,10 +1,10 @@
 {
-  "otaVersion": 8,
+  "otaVersion": 9,
   "minApkVersionCode": 7,
-  "versionName": "1.2.1",
+  "versionName": "1.2.2",
   "apkUrl": "https://github.com/KomKen48300/TunasCilik/raw/main/dist/TunasCilik.apk",
   "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
-  "htmlSha256": "db6f3edf2673f60508919bc240e0dcd1528474714d628b61ec50c5cc7a435212",
+  "htmlSha256": "34248bf45772a77287e0db13271805aa9fb94ad1eea10554c622227d62d69bbe",
   "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
   "sounds": [
     "bee",
@@ -33,5 +33,5 @@
     "veh_ship",
     "veh_train"
   ],
-  "notes": "Soalan matematik gerbang Tetapan dipermudah (tambah & tolak nombor kecil sahaja)"
+  "notes": "Susunan semula 95 permainan ikut peringkat umur + 7 permainan baharu 1-3 Tahun (kini 102 permainan!)"
 }

@@ -1061,6 +1061,94 @@ body.in-game .basuh-tub{max-width:min(94vw,540px);height:clamp(280px,48dvh,460px
 body.in-game .bintang-sky{max-width:min(96vw,760px);height:clamp(320px,58dvh,620px)}
 body.in-game .cilukba-spot{min-height:clamp(124px,22dvh,190px)}
 body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
+/* v1.3.0 Mega Features: Daily Mission, Garden, Stickers, First-Then, Islamic, Speech, Bedtime, Game Manager */
+.daily-card{background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border:2px solid #86EFAC !important}
+.daily-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.daily-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:16px;border:2px solid #BBF7D0;background:#FFFFFF;cursor:pointer;text-align:center;position:relative;box-shadow:0 3px 0 #BBF7D0}
+.daily-item.done{border-color:#16A34A;background:#DCFCE7}
+.daily-item .di-ico{font-size:1.9rem;line-height:1}
+.daily-item .di-ttl{font-size:.76rem;font-weight:900;color:#14532D;line-height:1.15}
+.daily-item .di-tag{font-size:.66rem;font-weight:800;color:#166534;background:#DCFCE7;padding:2px 6px;border-radius:999px}
+.special-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:440px){.special-grid{grid-template-columns:repeat(2,1fr)}}
+.special-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 8px;border-radius:18px;border:2px solid var(--border);background:#FFFFFF;cursor:pointer;text-align:center;box-shadow:0 3px 0 var(--border);transition:transform .14s ease}
+.special-card:active{transform:scale(.95)}
+.special-card .sp-ico{font-size:2.1rem;line-height:1}
+.special-card .sp-ttl{font-size:.82rem;font-weight:900;color:var(--text);line-height:1.15}
+.special-card .sp-sub{font-size:.68rem;font-weight:700;color:var(--muted);line-height:1.15}
+.special-card.sp-garden{border-color:#86EFAC;background:linear-gradient(180deg,#FFFFFF,#F0FDF4)}
+.special-card.sp-sticker{border-color:#FDE047;background:linear-gradient(180deg,#FFFFFF,#FEFCE8)}
+.special-card.sp-ft{border-color:#93C5FD;background:linear-gradient(180deg,#FFFFFF,#EFF6FF)}
+.special-card.sp-speech{border-color:#F9A8D4;background:linear-gradient(180deg,#FFFFFF,#FDF2F8)}
+.special-card.sp-islamic{border-color:#6EE7B7;background:linear-gradient(180deg,#FFFFFF,#ECFDF5)}
+.special-card.sp-bedtime{border-color:#C4B5FD;background:linear-gradient(180deg,#FFFFFF,#F5F3FF)}
+/* Star Garden & Aquarium */
+.garden-stage{position:relative;width:100%;height:280px;border-radius:24px;border:3px solid #86EFAC;overflow:hidden;touch-action:none;user-select:none}
+.garden-stage.theme-garden{background:linear-gradient(180deg,#BAE6FD 0%,#E0F2FE 48%,#86EFAC 49%,#4ADE80 100%)}
+.garden-stage.theme-aqua{background:linear-gradient(180deg,#38BDF8 0%,#0284C7 65%,#0369A1 85%,#FDE68A 86%,#F59E0B 100%);border-color:#38BDF8}
+.garden-item{position:absolute;transform:translate(-50%,-50%);font-size:2.7rem;line-height:1;cursor:pointer;background:transparent;border:none;padding:4px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18));transition:transform .2s cubic-bezier(.22,1.35,.5,1)}
+.garden-item.hop{transform:translate(-50%,-66%) scale(1.28)}
+.garden-shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:210px;overflow-y:auto;padding:4px 2px}
+.garden-shop-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid #CBD5E1;background:#FFFFFF;cursor:pointer;font-weight:800;font-size:.7rem}
+.garden-shop-btn.unlocked{border-color:#86EFAC;background:#F0FDF4}
+.garden-shop-btn.locked{opacity:.55;background:#F1F5F9}
+.garden-shop-btn .gi-e{font-size:1.85rem;line-height:1}
+/* Sticker Book */
+.sticker-album{position:relative;width:100%;height:230px;border-radius:22px;border:3px dashed #F59E0B;background:radial-gradient(circle at 20% 20%,#FEF9C3,#FFFBEB 60%,#FEF3C7);overflow:hidden;touch-action:none}
+.sticker-placed{position:absolute;transform:translate(-50%,-50%);font-size:2.6rem;cursor:pointer;background:transparent;border:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;max-height:220px;overflow-y:auto;padding:4px 2px}
+.sticker-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid #FDE047;background:#FFFBEB;cursor:pointer;font-size:.68rem;font-weight:800;text-align:center}
+.sticker-card.locked{border-color:#CBD5E1;background:#F1F5F9;filter:grayscale(1);opacity:.6}
+.sticker-card .sk-e{font-size:2rem;line-height:1}
+/* First-Then Board & Visual Timer */
+.ft-board{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ft-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 10px;border-radius:22px;border:3px solid #3B82F6;background:#EFF6FF;min-height:138px;cursor:pointer}
+.ft-slot.then-slot{border-color:#16A34A;background:#F0FDF4}
+.ft-slot .ft-tag{font-size:.76rem;font-weight:900;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:#DBEAFE;color:#1E40AF}
+.ft-slot.then-slot .ft-tag{background:#DCFCE7;color:#166534}
+.ft-slot .ft-ico{font-size:3.6rem;line-height:1}
+.ft-slot .ft-lbl{font-size:.95rem;font-weight:900;color:#0F172A}
+.ft-timer-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:20px;background:#F8FAFC;border:2px solid var(--border)}
+.ft-pie{width:132px;height:132px;border-radius:50%;background:conic-gradient(#16A34A var(--pct,100%),#E2E8F0 0);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)}
+.ft-pie-inner{width:92px;height:92px;border-radius:50%;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:1.25rem;color:#0F172A}
+.ft-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.ft-pick-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:14px;border:2px solid var(--border);background:#FFFFFF;cursor:pointer;font-size:.76rem;font-weight:800}
+.ft-pick-btn.active{border-color:#2563EB;background:#DBEAFE}
+/* Islamic Module (Hijaiyah & Doa) */
+.hij-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;direction:rtl}
+.hij-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;border-radius:16px;border:2px solid #A7F3D0;background:#ECFDF5;cursor:pointer;box-shadow:0 3px 0 #6EE7B7}
+.hij-card .hc-ar{font-size:2.1rem;font-weight:900;color:#065F46;line-height:1.1}
+.hij-card .hc-rm{font-size:.72rem;font-weight:800;color:#047857;direction:ltr}
+.hij-card.active{border-color:#059669;background:#D1FAE5;transform:scale(1.04)}
+.doa-card{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;border:2px solid #A7F3D0;background:#FFFFFF;text-align:left}
+.doa-ar{font-size:1.45rem;font-weight:900;color:#065F46;direction:rtl;text-align:right;line-height:1.6}
+.doa-rm{font-size:.86rem;font-weight:800;color:#0F766E}
+.doa-ms{font-size:.82rem;font-weight:700;color:var(--muted)}
+/* Speech Therapy */
+.speech-mouth-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;border-radius:22px;background:linear-gradient(180deg,#FDF2F8,#FCE7F3);border:2.5px solid #F9A8D4}
+.speech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.speech-tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border-radius:16px;border:2px solid #FBCFE8;background:#FFFFFF;cursor:pointer;box-shadow:0 3px 0 #F9A8D4}
+.speech-tile .st-e{font-size:2rem;line-height:1}
+.speech-tile .st-w{font-size:1.05rem;font-weight:900;color:#9D174D}
+.speech-tile .st-s{font-size:.72rem;font-weight:700;color:var(--muted)}
+/* Bedtime Mode & Warm Dim Overlay */
+body.bedtime-dim::after{content:'';position:fixed;inset:0;background:rgba(120,53,15,.28);pointer-events:none;z-index:9990}
+.sleep-card{background:linear-gradient(180deg,#1E1B4B,#312E81) !important;color:#FEF9C3 !important;border-color:#6366F1 !important}
+.sleep-snd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sleep-snd-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:16px;border:2px solid rgba(199,210,254,.35);background:rgba(255,255,255,.1);color:#FEF9C3;font-weight:800;font-size:.78rem;cursor:pointer}
+.sleep-snd-btn.active{border-color:#FDE047;background:rgba(250,204,21,.24);box-shadow:0 0 14px rgba(250,204,21,.4)}
+.sleep-story-box{background:rgba(15,23,42,.55);border:2px solid rgba(199,210,254,.35);border-radius:18px;padding:14px;text-align:left;line-height:1.65;color:#FEF9C3}
+/* AAC PECS Starters & Highlight */
+.aac-starters{display:flex;gap:6px;flex-wrap:wrap}
+.aac-starter-btn{padding:7px 11px;border-radius:999px;border:2px solid #93C5FD;background:#EFF6FF;color:#1E3A8A;font-weight:900;font-size:.82rem;cursor:pointer}
+.aac-chip.speaking{background:#16A34A !important;color:#FFFFFF !important;transform:scale(1.12);transition:transform .15s ease}
+/* Favorite Pin Badge & Parent Game Manager */
+.game-tile{position:relative}
+.game-tile .fav-badge{position:absolute;top:6px;right:8px;font-size:.92rem;pointer-events:none}
+.gmgr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--border);background:#FFFFFF}
+.gmgr-row.is-hidden{opacity:.55;background:#F1F5F9}
+body.in-game .garden-stage{height:clamp(280px,46dvh,460px)}
+body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
 </style>
 </head>
 <body>
@@ -1086,15 +1174,61 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
           <div>
             <div style="font-size:1.3rem;font-weight:900;color:var(--green-d)" id="home-greeting">Hai Kawan! 👋</div>
             <div id="badge-text" style="font-size:.86rem;color:var(--muted);font-weight:700">Kumpul bintang sambil belajar dengan seronok!</div>
-            <button type="button" class="profile-pill" id="btn-home-profile"><span id="home-prof-ava">👦</span> <span id="home-prof-name">Anak 1</span> <span>▾</span></button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="profile-pill" id="btn-home-profile"><span id="home-prof-ava">👦</span> <span id="home-prof-name">Anak 1</span> <span>▾</span></button>
+              <button type="button" class="profile-pill" id="btn-home-lang" style="background:#EFF6FF;border-color:#93C5FD;color:#1E40AF">🇲🇾 BM</button>
+            </div>
           </div>
           <div style="background:#FFF8E1;border:2px solid #FBC02D;border-radius:999px;padding:7px 14px;font-size:1.15rem;font-weight:900;color:#8D6E00">⭐ <span id="home-stars">0</span></div>
         </div>
-        <button type="button" class="home-cta-btn" data-go="games" data-open-age="1">🎮 Mula Bermain (102 Permainan)</button>
+        <button type="button" class="home-cta-btn" data-go="games" data-open-age="1" id="home-cta-main">🎮 Mula Bermain (102 Permainan)</button>
+      </div>
+
+      <!-- MISI HARIAN 10 MINIT (CADANGAN AUTOMATIK IKUT UMUR) -->
+      <div class="card daily-card" id="home-daily-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+          <div style="font-size:.96rem;font-weight:900;color:#166534" id="daily-title">🎯 Misi Harian 10 Minit</div>
+          <span style="font-size:.76rem;font-weight:900;color:#15803D;background:#DCFCE7;padding:3px 9px;border-radius:999px" id="daily-prog">0 / 3 Selesai</span>
+        </div>
+        <div class="daily-list" id="daily-list"></div>
+      </div>
+
+      <!-- RUANG ISTIMEWA (6 MODUL TAMBAHAN v1.3.0) -->
+      <div class="special-grid" id="home-special-grid">
+        <button type="button" class="special-card sp-garden" data-go="taman">
+          <span class="sp-ico">🌱</span>
+          <span class="sp-ttl" id="sp-ttl-taman">Taman Bintang</span>
+          <span class="sp-sub">Hias taman &amp; akuarium</span>
+        </button>
+        <button type="button" class="special-card sp-sticker" data-go="pelekat">
+          <span class="sp-ico">🏅</span>
+          <span class="sp-ttl" id="sp-ttl-pelekat">Buku Pelekat</span>
+          <span class="sp-sub">24 pelekat ganjaran</span>
+        </button>
+        <button type="button" class="special-card sp-ft" data-go="firstthen">
+          <span class="sp-ico">⏳</span>
+          <span class="sp-ttl" id="sp-ttl-ft">Mula → Kemudian</span>
+          <span class="sp-sub">Papan visual &amp; pemasa</span>
+        </button>
+        <button type="button" class="special-card sp-speech" data-go="speech">
+          <span class="sp-ico">🗣️</span>
+          <span class="sp-ttl" id="sp-ttl-speech">Terapi Pertuturan</span>
+          <span class="sp-sub">Vokal, sebutan &amp; bunyi</span>
+        </button>
+        <button type="button" class="special-card sp-islamic" data-go="islamik" id="card-islamik">
+          <span class="sp-ico">🕌</span>
+          <span class="sp-ttl">Modul Islamik</span>
+          <span class="sp-sub">Hijaiyah, tulis &amp; doa</span>
+        </button>
+        <button type="button" class="special-card sp-bedtime" data-go="bedtime">
+          <span class="sp-ico">🌙</span>
+          <span class="sp-ttl" id="sp-ttl-bedtime">Mod Tidur</span>
+          <span class="sp-sub">Bunyi alam &amp; cerita</span>
+        </button>
       </div>
 
       <div class="card">
-        <div style="font-size:.98rem;font-weight:900;color:var(--text)">Bagaimana rasa hari ini?</div>
+        <div style="font-size:.98rem;font-weight:900;color:var(--text)" id="home-feel-q">Bagaimana rasa hari ini?</div>
         <div class="feel-row" id="feel-row">
           <button type="button" class="feel-btn" data-feel="Gembira"><span style="font-size:2rem">😊</span><span>Gembira</span></button>
           <button type="button" class="feel-btn" data-feel="Tenang"><span style="font-size:2rem">😌</span><span>Tenang</span></button>
@@ -1189,11 +1323,13 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
           </div>
           <div class="cat-filter-row" id="games-cat-row" style="margin-top:8px">
             <button type="button" class="chip active" data-gfilter="all">Semua Topik</button>
+            <button type="button" class="chip" data-gfilter="fav">❤️ Kegemaran</button>
             <button type="button" class="chip" data-gfilter="starter">⭐ Mula Cepat</button>
             <button type="button" class="chip" data-gfilter="bahasa">📚 Bahasa</button>
             <button type="button" class="chip" data-gfilter="logik">🔢 Logik</button>
             <button type="button" class="chip" data-gfilter="hidup">🌍 Dunia</button>
             <button type="button" class="chip" data-gfilter="sensori">🎨 Sensori</button>
+            <button type="button" class="chip" id="btn-open-gmgr-hub" style="background:#EFF6FF;border-color:#93C5FD;color:#1E40AF">⚙️ Urus</button>
           </div>
         </div>
 
@@ -1346,7 +1482,11 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
     <!-- AAC VOICE BOARD -->
     <section id="view-aac" class="view">
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <div style="font-weight:900;font-size:1rem;color:var(--blue-d)">💬 Papan Suara AAC / PECS</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+          <div style="font-weight:900;font-size:1rem;color:var(--blue-d)" id="aac-hdr-ttl">💬 Papan Suara AAC / PECS</div>
+          <span style="font-size:.74rem;font-weight:800;color:var(--muted)" id="aac-hdr-sub">Gabung 2–3 kad untuk bina ayat!</span>
+        </div>
+        <div class="aac-starters" id="aac-starters"></div>
         <div id="aac-strip" class="aac-strip"><span style="color:var(--muted);font-size:.84rem">Ketik kad di bawah untuk bina ayat...</span></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-green btn-sm" id="aac-speak">🔊 Sebut Ayat</button>
@@ -1368,6 +1508,11 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
           <button type="button" class="btn btn-green" id="btn-calm-toggle">▶️ Mula Bernafas</button>
           <button type="button" class="btn btn-blue" id="btn-calm-tone">🎵 Nada Lembut: Mati</button>
+        </div>
+        <div style="width:100%;border-top:1.5px solid var(--border);padding-top:12px;margin-top:4px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-weight:900;font-size:.9rem;color:var(--green-d)">🌧️ Bunyi Alam &amp; Muzik Tenang (Rakaman Sebenar)</div>
+          <div id="calm-nature-row" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"></div>
+          <button type="button" class="btn btn-blue" data-go="bedtime" style="margin-top:4px;background:linear-gradient(135deg,#312E81,#4338CA);color:#FEF9C3;border-color:#6366F1">🌙 Buka Mod Tidur &amp; Cerita Sebelum Tidur</button>
         </div>
       </div>
     </section>
@@ -2103,6 +2248,10 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:12px">
         <div class="diff-bar" data-diffbar="dengar"></div>
+        <div class="seg-row" style="justify-content:center" id="dengar-mode-row">
+          <button type="button" class="seg-btn active" data-dmode="word">🗣️ Perkataan</button>
+          <button type="button" class="seg-btn" data-dmode="real">🌧️ Bunyi Alam &amp; Muzik</button>
+        </div>
         <div id="dengar-guide" style="font-weight:900;color:var(--blue-d)">Ketik pembesar suara dan pilih gambar yang disebut!</div>
         <button type="button" class="big-speak-btn" id="btn-dengar-play" aria-label="Dengar Perkataan">🔊</button>
         <div id="dengar-word-hint" style="font-size:1.05rem;font-weight:900;color:var(--muted)">Ketik 🔊 untuk dengar</div>
@@ -3452,6 +3601,154 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
         </div>
       </div>
     </section>
+
+    <!-- SPECIAL 1: TAMAN & AKUARIUM BINTANG SAYA -->
+    <section id="view-taman" class="view">
+      <div class="mod-bar">
+        <button type="button" class="btn btn-sm" data-go="home">← Utama</button>
+        <span class="mod-title">🌱 Taman Bintang Saya</span>
+        <button type="button" class="btn btn-blue btn-sm" id="btn-taman-theme">🐠 Akuarium</button>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <span style="font-weight:900;font-size:.9rem;color:var(--green-d)" id="taman-info">Kumpul bintang untuk buka item baharu! Ketik item di taman untuk bermain.</span>
+          <button type="button" class="btn btn-sm btn-red" id="btn-taman-clear">🗑️ Kosongkan</button>
+        </div>
+        <div id="garden-stage" class="garden-stage theme-garden"></div>
+        <div style="font-weight:900;font-size:.86rem;color:var(--muted)">🪴 Ketik item yang terbuka untuk tambah ke taman (ketik di taman untuk dengar bunyi / buang bila Mod Padam):</div>
+        <div id="garden-shop" class="garden-shop"></div>
+      </div>
+    </section>
+
+    <!-- SPECIAL 2: BUKU PELEKAT & LENCANA -->
+    <section id="view-pelekat" class="view">
+      <div class="mod-bar">
+        <button type="button" class="btn btn-sm" data-go="home">← Utama</button>
+        <span class="mod-title">🏅 Buku Pelekat Saya</span>
+        <button type="button" class="btn btn-red btn-sm" id="btn-pelekat-clear">🔄 Susun Semula</button>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <strong style="font-size:.92rem;color:#92400E" id="pelekat-count">🏅 0 / 24 Pelekat Terbuka</strong>
+          <span style="font-size:.78rem;color:var(--muted);font-weight:700">Ketik pelekat di bawah untuk tampal di album!</span>
+        </div>
+        <div id="sticker-album" class="sticker-album"></div>
+        <div id="sticker-grid" class="sticker-grid"></div>
+      </div>
+    </section>
+
+    <!-- SPECIAL 3: PAPAN MULA-MULA -> KEMUDIAN + PEMASA VISUAL (AUTISME & RUTIN) -->
+    <section id="view-firstthen" class="view">
+      <div class="mod-bar">
+        <button type="button" class="btn btn-sm" data-go="home">← Utama</button>
+        <span class="mod-title">⏳ Mula-Mula → Kemudian</span>
+        <button type="button" class="btn btn-blue btn-sm" id="btn-ft-speak">🔊 Baca</button>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:12px">
+        <div class="ft-board">
+          <button type="button" class="ft-slot" id="ft-first-card">
+            <span class="ft-tag" id="ft-tag-1">MULA-MULA</span>
+            <span class="ft-ico" id="ft-first-ico">🪥</span>
+            <span class="ft-lbl" id="ft-first-lbl">Gosok Gigi</span>
+          </button>
+          <div style="font-size:2rem;font-weight:900;color:var(--green-d)">➡️</div>
+          <button type="button" class="ft-slot then-slot" id="ft-then-card">
+            <span class="ft-tag" id="ft-tag-2">KEMUDIAN</span>
+            <span class="ft-ico" id="ft-then-ico">🚗</span>
+            <span class="ft-lbl" id="ft-then-lbl">Main Kereta</span>
+          </button>
+        </div>
+        <div class="ft-timer-wrap">
+          <div class="ft-pie" id="ft-pie" style="--pct:100%">
+            <div class="ft-pie-inner"><span id="ft-time-txt">02:00</span><small style="font-size:.66rem;color:var(--muted)" id="ft-status-lbl">Sedia</small></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+            <button type="button" class="seg-btn" data-ftmin="1">1m</button>
+            <button type="button" class="seg-btn active" data-ftmin="2">2m</button>
+            <button type="button" class="seg-btn" data-ftmin="5">5m</button>
+            <button type="button" class="seg-btn" data-ftmin="10">10m</button>
+            <button type="button" class="seg-btn" data-ftmin="15">15m</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <button type="button" class="btn btn-green btn-sm" id="btn-ft-start">▶️ Mula Pemasa</button>
+            <button type="button" class="btn btn-sm" id="btn-ft-done">✅ Selesai Mula-Mula!</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:900;font-size:.84rem;color:var(--muted);margin-bottom:6px" id="ft-pick-hdr">Ketik kotak Mula-Mula atau Kemudian di atas, kemudian pilih aktiviti:</div>
+          <div id="ft-pick-grid" class="ft-pick-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIAL 4: TERAPI PERTUTURAN & FONIK ASAS -->
+    <section id="view-speech" class="view">
+      <div class="mod-bar">
+        <button type="button" class="btn btn-sm" data-go="home">← Utama</button>
+        <span class="mod-title">🗣️ Terapi Pertuturan</span>
+        <button type="button" class="btn btn-blue btn-sm" id="btn-speech-slow">🐢 Perlahan: Hidup</button>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px;text-align:center">
+        <div class="seg-row" style="justify-content:center" id="speech-tabs">
+          <button type="button" class="seg-btn active" data-spmode="vokal">👄 Vokal A-E-I-O-U</button>
+          <button type="button" class="seg-btn" data-spmode="kata">🗣️ Perkataan Pertama</button>
+          <button type="button" class="seg-btn" data-spmode="bunyi">🌧️ Tiru Bunyi Sebenar</button>
+        </div>
+        <div id="speech-hero" class="speech-mouth-card"></div>
+        <div id="speech-grid" class="speech-grid"></div>
+      </div>
+    </section>
+
+    <!-- SPECIAL 5: MODUL ISLAMIK (HIJAIYAH, TULIS HIJAIYAH & DOA HARIAN) -->
+    <section id="view-islamik" class="view">
+      <div class="mod-bar">
+        <button type="button" class="btn btn-sm" data-go="home">← Utama</button>
+        <span class="mod-title">🕌 Modul Islamik Cilik</span>
+        <button type="button" class="btn btn-blue btn-sm" id="btn-isl-quiz">🎧 Kuiz</button>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px;text-align:center">
+        <div class="seg-row" style="justify-content:center" id="isl-tabs">
+          <button type="button" class="seg-btn active" data-isltab="hij">📖 Huruf Hijaiyah</button>
+          <button type="button" class="seg-btn" data-isltab="trace">✍️ Tulis Hijaiyah</button>
+          <button type="button" class="seg-btn" data-isltab="doa">🤲 Doa Harian</button>
+        </div>
+        <div id="isl-content" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+    </section>
+
+    <!-- SPECIAL 6: MOD TIDUR, BUNYI ALAM & CERITA MALAM -->
+    <section id="view-bedtime" class="view">
+      <div class="mod-bar">
+        <button type="button" class="btn btn-sm" data-go="calm">← Rehat</button>
+        <span class="mod-title">🌙 Mod Tidur &amp; Cerita</span>
+        <button type="button" class="btn btn-blue btn-sm" id="btn-bed-dim">🔅 Malap: Hidup</button>
+      </div>
+      <div class="card sleep-card" style="display:flex;flex-direction:column;gap:12px;text-align:center">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <strong style="font-size:.96rem">🎧 Bunyi Alam Tenang (Ulang Automatik)</strong>
+          <div style="display:flex;gap:5px;align-items:center">
+            <span id="bed-timer-lbl" style="font-size:.78rem;background:rgba(255,255,255,.15);padding:4px 9px;border-radius:999px;font-weight:800">⏱️ 15:00</span>
+            <button type="button" class="btn btn-sm" id="btn-bed-stop" style="background:rgba(255,255,255,.18);color:#FEF9C3;border-color:rgba(255,255,255,.3)">⏹️ Henti</button>
+          </div>
+        </div>
+        <div id="bed-snd-grid" class="sleep-snd-grid"></div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="seg-btn" data-bedmin="5">5m</button>
+          <button type="button" class="seg-btn active" data-bedmin="15">15m</button>
+          <button type="button" class="seg-btn" data-bedmin="30">30m</button>
+        </div>
+        <div style="border-top:1px solid rgba(199,210,254,.25);padding-top:10px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <strong style="font-size:.96rem">📖 Cerita Sebelum Tidur</strong>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-sm btn-green" id="btn-bed-read">🔊 Baca Perlahan</button>
+              <button type="button" class="btn btn-sm btn-blue" id="btn-bed-nextstory">Cerita Lain →</button>
+            </div>
+          </div>
+          <div id="bed-story-box" class="sleep-story-box"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- BOTTOM NAV (4 WIDE TABS) -->
@@ -3551,9 +3848,26 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
       </div>
       <div id="pin-app-info" style="font-size:.76rem;color:var(--muted);line-height:1.35">Sekat 100% gesture Home &amp; Recent Apps (aktifkan 'App Pinning' di Tetapan Android jika diminta).</div>
     </div>
+    <div class="setting-row">
+      <span>🕌 Modul Islamik (Hijaiyah &amp; Doa)</span>
+      <button type="button" class="btn btn-sm btn-green" id="set-islamic">Hidup</button>
+    </div>
+    <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:5px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span>🌍 Bahasa Asas (BM / English)</span>
+        <div class="seg-row">
+          <button type="button" class="seg-btn active" data-lang="ms">🇲🇾 BM</button>
+          <button type="button" class="seg-btn" data-lang="en">🇬🇧 English</button>
+        </div>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span>⭐ Urus Kegemaran &amp; Sembunyi Game</span>
+      <button type="button" class="btn btn-sm btn-blue" id="btn-open-gmgr">Urus</button>
+    </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.2.2)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.3.0)</small></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -3625,6 +3939,15 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
       </div>
       <button type="button" class="btn btn-green btn-sm" id="btn-prof-add">💾 Simpan Profil Baharu</button>
     </div>
+    <div style="border-top:1.5px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px">
+      <strong style="font-size:.88rem;color:var(--blue-d)">📦 Sandaran &amp; Pindah Peranti (JSON)</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn btn-blue btn-sm" id="btn-backup-export" style="flex:1">💾 Eksport Data</button>
+        <button type="button" class="btn btn-sm" id="btn-backup-import" style="flex:1">📥 Pulihkan Data</button>
+      </div>
+      <textarea id="backup-json-box" class="tc-input" rows="3" style="display:none;font-size:.72rem;font-family:monospace" placeholder="Tampal kod sandaran JSON di sini lalu tekan Sahkan Pulih..."></textarea>
+      <button type="button" class="btn btn-green btn-sm" id="btn-backup-apply" style="display:none">✅ Sahkan Pulihkan Sandaran</button>
+    </div>
   </div>
 </div>
 
@@ -3648,6 +3971,28 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
       <div style="font-weight:900;font-size:.86rem;color:#7C3AED;margin-bottom:6px">🏆 Permainan Paling Digemari</div>
       <div id="rep-top-games" style="display:flex;flex-direction:column;gap:5px;font-size:.82rem"></div>
     </div>
+    <div style="border-top:1.5px solid var(--border);padding-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn btn-green btn-sm" id="btn-rep-copy" style="flex:1">📋 Salin Laporan WhatsApp</button>
+      <button type="button" class="btn btn-blue btn-sm" id="btn-rep-png" style="flex:1">🖼️ Simpan Kad PNG</button>
+    </div>
+    <textarea id="rep-share-box" class="tc-input" rows="4" readonly style="display:none;font-size:.76rem;line-height:1.4"></textarea>
+  </div>
+</div>
+
+<!-- MODAL: URUS KEGEMARAN & SEMBUNYI PERMAINAN (IBU BAPA / TERAPIS) -->
+<div id="modal-game-mgr" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box" style="gap:10px;max-height:86vh">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:1.05rem">⭐ Urus Kegemaran &amp; Sembunyi</strong>
+      <button type="button" class="btn btn-sm" data-close-modal="modal-game-mgr">✕</button>
+    </div>
+    <div style="font-size:.78rem;color:var(--muted)">Ketik ⭐ untuk pin permainan kegemaran ke atas, atau 👁️ untuk sembunyikan sementara daripada paparan anak.</div>
+    <input type="text" id="gmgr-search" class="tc-input" placeholder="🔍 Cari nama permainan...">
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="btn btn-sm" id="btn-gmgr-showall">👁️ Papar Semua</button>
+      <button type="button" class="btn btn-sm btn-red" id="btn-gmgr-clearfav">Padam Semua ⭐</button>
+    </div>
+    <div id="gmgr-list" style="display:flex;flex-direction:column;gap:6px;overflow-y:auto;max-height:46vh;padding-right:2px"></div>
   </div>
 </div>
 
@@ -3727,6 +4072,7 @@ const state = {
   stars: 0, theme: 'hutan', sfx: true, tts: true, rm: false,
   kidMode: false, autoAdvance: true, childLock: true,
   ttsRate: 0.88, volume: 0.9, haptic: true, orientation: 'auto', parentGate: true,
+  islamicMode: true, lang: 'ms',
   gender: 'boy', writeDone: {}
 };
 function loadState(){
@@ -3738,6 +4084,8 @@ function loadState(){
     if(typeof state.kidMode !== 'boolean') state.kidMode = false;
     if(typeof state.haptic !== 'boolean') state.haptic = true;
     if(typeof state.parentGate !== 'boolean') state.parentGate = true;
+    if(typeof state.islamicMode !== 'boolean') state.islamicMode = true;
+    if(!['ms','en'].includes(state.lang)) state.lang = 'ms';
     if(typeof state.ttsRate !== 'number' || state.ttsRate < 0.5 || state.ttsRate > 1.4) state.ttsRate = 0.88;
     if(typeof state.volume !== 'number' || state.volume < 0.2 || state.volume > 1.0) state.volume = 0.9;
     if(!['auto','landscape','portrait'].includes(state.orientation)) state.orientation = 'auto';
@@ -3828,18 +4176,20 @@ function stopSpeech(){
   try{ if(window.AndroidTTS && typeof window.AndroidTTS.stop === 'function') window.AndroidTTS.stop(); }catch(e){}
   try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
 }
-function speakText(txt){
+function speakText(txt, forceRate){
   if(!state.tts || !txt) return;
+  const rate = typeof forceRate === 'number' ? forceRate : (state.ttsRate || 0.88);
   try{
     if(window.AndroidTTS && typeof window.AndroidTTS.speak === 'function'){
-      if(typeof window.AndroidTTS.setRate === 'function') window.AndroidTTS.setRate(state.ttsRate || 0.88);
+      if(typeof window.AndroidTTS.setRate === 'function') window.AndroidTTS.setRate(rate);
       window.AndroidTTS.speak(String(txt));
       return;
     }
     if('speechSynthesis' in window){
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(String(txt));
-      u.lang = 'ms-MY'; u.rate = state.ttsRate || 0.88; u.pitch = 1.05;
+      u.lang = state.lang === 'en' ? 'en-US' : 'ms-MY';
+      u.rate = rate; u.pitch = 1.05;
       u.volume = Math.max(0.2, Math.min(1.0, state.volume || 0.9));
       window.speechSynthesis.speak(u);
     }
@@ -4157,7 +4507,7 @@ function renderBackground(){
 const HUB_VIEWS = new Set(['home', 'games', 'aac', 'calm']);
 let currentView = 'home';
 function showView(v){
-  clearAutoNext(); cleanupActiveDrag(); cleanupSuaiLine(); cancelWriteAuto(); stopCalmLoop(); clearMemTimer(); stopMuzikDemo(); stopRentakDemo(); stopHartaTimer(); stopSentuhLoop(); stopNafasHold(); stopLampuTimers(); stopBotolLoop(); stopTuangHold(); stopIntipTimers(); cleanupLaluanDrag(); cleanupTitikDrag(); stopBuihLoop(); stopSimonTimers(); stopCilukbaTimers(); stopBelonLoop(); stopKetukTimers(); clearTimeout(ayatErrTimer); ayatErrTimer = null; stopAnimalAudio(); stopSpeech();
+  clearAutoNext(); cleanupActiveDrag(); cleanupSuaiLine(); cancelWriteAuto(); stopCalmLoop(); clearMemTimer(); stopMuzikDemo(); stopRentakDemo(); stopHartaTimer(); stopSentuhLoop(); stopNafasHold(); stopLampuTimers(); stopBotolLoop(); stopTuangHold(); stopIntipTimers(); cleanupLaluanDrag(); cleanupTitikDrag(); stopBuihLoop(); stopSimonTimers(); stopCilukbaTimers(); stopBelonLoop(); stopKetukTimers(); if(typeof window.__stopV130Timers === 'function') window.__stopV130Timers(); clearTimeout(ayatErrTimer); ayatErrTimer = null; stopAnimalAudio(); stopSpeech();
   if(currentView) missionJustCompleted[currentView] = false;
   currentView = v;
   const isInGame = !HUB_VIEWS.has(v);
@@ -4168,6 +4518,7 @@ function showView(v){
   if(isInGame){ requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); }
   const navMap = {
     home:'home',match:'home',emotion:'home',rutin:'home',
+    taman:'home',pelekat:'home',firstthen:'home',speech:'home',islamik:'home',bedtime:'calm',
     games:'games',puzzle:'games',memory:'games',animal:'games',sort:'games',count:'games',draw:'games',write:'games',body:'games',suai:'games',
     suku:'games',awal:'games',corak:'games',math:'games',saiz:'games',beza:'games',sosial:'games',jam:'games',kedai:'games',muzik:'games',laluan:'games',buih:'games',
     lawan:'games',ayat:'games',banding:'games',hilang:'games',simon:'games',kitar:'games',sihat:'games',arah:'games',warna:'games',
@@ -4188,7 +4539,15 @@ function showView(v){
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.nav === activeTab));
   window.scrollTo(0, 0);
 
-  if(v === 'match') initMatch();
+  if(v === 'home' && typeof window.__refreshDailyMission === 'function') window.__refreshDailyMission();
+  else if(v === 'calm' && typeof window.__renderCalmNature === 'function') window.__renderCalmNature();
+  else if(v === 'taman' && typeof window.__initTaman === 'function') window.__initTaman();
+  else if(v === 'pelekat' && typeof window.__initPelekat === 'function') window.__initPelekat();
+  else if(v === 'firstthen' && typeof window.__initFirstThen === 'function') window.__initFirstThen();
+  else if(v === 'speech' && typeof window.__initSpeech === 'function') window.__initSpeech();
+  else if(v === 'islamik' && typeof window.__initIslamik === 'function') window.__initIslamik();
+  else if(v === 'bedtime' && typeof window.__initBedtime === 'function') window.__initBedtime();
+  else if(v === 'match') initMatch();
   else if(v === 'emotion') initEmotion();
   else if(v === 'rutin') initRoutine();
   else if(v === 'aac') initAAC();
@@ -4627,7 +4986,29 @@ function getMergedAACData(){
   return merged;
 }
 let aacCat = 'Asas', aacWords = [];
+const AAC_STARTERS = [
+  {e:'🙋', bm:'Saya mahu',     en:'I want'},
+  {e:'❌', bm:'Saya tak nak',  en:'I do not want'},
+  {e:'🙏', bm:'Tolong beri',   en:'Please give me'},
+  {e:'❤️', bm:'Saya suka',     en:'I like'},
+  {e:'📍', bm:'Saya nak pergi',en:'I want to go to'}
+];
 function initAAC(){
+  const stRow = $('aac-starters');
+  if(stRow){
+    stRow.innerHTML = '';
+    AAC_STARTERS.forEach(s => {
+      const txt = state.lang === 'en' ? s.en : s.bm;
+      const b = document.createElement('button'); b.type='button'; b.className='aac-starter-btn';
+      b.textContent = `${s.e} ${txt}`;
+      b.addEventListener('click', () => {
+        playPop(); speakText(txt);
+        aacWords.push({e: s.e, t: txt});
+        renderAACStrip();
+      });
+      stRow.appendChild(b);
+    });
+  }
   const data = getMergedAACData();
   const cats = Object.keys(data);
   if(!data[aacCat]) aacCat = cats[0];
@@ -4643,7 +5024,7 @@ function initAAC(){
     const b = document.createElement('button'); b.type='button'; b.className='aac-tile';
     b.innerHTML = `<span class="ae">${it.e}</span><span>${it.t}</span>`;
     b.addEventListener('click', ()=>{
-      playPop(); speakText(it.t); aacWords.push(it.t); renderAACStrip();
+      playPop(); speakText(it.t); aacWords.push({e: it.e, t: it.t}); renderAACStrip();
     });
     gr.appendChild(b);
   });
@@ -4651,8 +5032,18 @@ function initAAC(){
 }
 function renderAACStrip(){
   const st = $('aac-strip');
-  if(!aacWords.length){ st.innerHTML = '<span style="color:var(--muted);font-size:.84rem">Ketik kad di bawah untuk bina ayat...</span>'; return; }
-  st.innerHTML = aacWords.map(w => `<span class="aac-chip">${w}</span>`).join('');
+  if(!aacWords.length){
+    st.innerHTML = `<span style="color:var(--muted);font-size:.84rem">${state.lang==='en'?'Tap starter + cards below to build a sentence...':'Ketik pembina ayat + kad di bawah untuk bina ayat...'}</span>`;
+    return;
+  }
+  st.innerHTML = '';
+  aacWords.forEach((w, idx) => {
+    const sp = document.createElement('span'); sp.className = 'aac-chip'; sp.style.cursor = 'pointer';
+    sp.textContent = typeof w === 'string' ? w : `${w.e} ${w.t}`;
+    sp.title = 'Ketik untuk padam';
+    sp.addEventListener('click', () => { playPop(); aacWords.splice(idx, 1); renderAACStrip(); });
+    st.appendChild(sp);
+  });
 }
 
 /* 11. CALM ZONE */
@@ -7902,38 +8293,45 @@ let dengarTarget = null, dengarLocked = false;
 function initDengar(){
   clearAutoNext(); dengarLocked = false;
   const d = getDiff('dengar');
+  const isReal = window.__dengarMode === 'real' && Array.isArray(window.__ALL_REAL_EXTRA_SOUNDS);
   let opts;
-  if(d === 'hard' || d === 'pro'){
+  if(isReal){
+    const cnt = d === 'pro' ? 6 : d === 'hard' ? 5 : d === 'med' ? 4 : 3;
+    const raw = [...window.__ALL_REAL_EXTRA_SOUNDS].sort(()=>Math.random()-0.5).slice(0, cnt);
+    opts = raw.map(s => ({ e: s.ico, w: state.lang === 'en' ? s.en : s.bm, snd: s.id }));
+  } else if(d === 'hard' || d === 'pro'){
     opts = [...DENGAR_SIMILAR[Math.floor(Math.random()*DENGAR_SIMILAR.length)]].sort(()=>Math.random()-0.5);
   } else {
     const cnt = d === 'easy' ? 3 : 4;
     opts = [...DENGAR_POOL].sort(()=>Math.random()-0.5).slice(0, cnt);
   }
   dengarTarget = opts[Math.floor(Math.random()*opts.length)];
-  $('dengar-guide').textContent = d === 'hard'
-    ? 'Dengar teliti perkataan bunyi hampir sama ini!'
-    : 'Ketik 🔊 dan pilih gambar yang disebut!';
-  $('dengar-word-hint').textContent = d === 'easy' ? `Perkataan: "${dengarTarget.w}"` : 'Ketik 🔊 untuk dengar semula';
-  speakText(dengarTarget.w);
+  $('dengar-guide').textContent = isReal
+    ? (state.lang==='en' ? 'Listen to the real nature/music sound and pick the picture!' : 'Dengar bunyi alam/muzik sebenar ini dan pilih gambarnya!')
+    : (d === 'hard' ? 'Dengar teliti perkataan bunyi hampir sama ini!' : 'Ketik 🔊 dan pilih gambar yang disebut!');
+  $('dengar-word-hint').textContent = (!isReal && d === 'easy') ? `Perkataan: "${dengarTarget.w}"` : 'Ketik 🔊 untuk dengar semula';
+  if(dengarTarget.snd) playRealAnimalAudio(dengarTarget.snd, dengarTarget.w);
+  else speakText(dengarTarget.w);
 
   const box = $('dengar-choices'); box.innerHTML = '';
   opts.forEach(it => {
     const b = document.createElement('button'); b.type='button'; b.className='choice-btn';
-    b.innerHTML = d === 'easy'
+    b.innerHTML = (d === 'easy' || isReal)
       ? `<span class="ce">${it.e}</span><span>${it.w}</span>`
       : `<span class="ce">${it.e}</span>`;
     b.addEventListener('click', () => {
       if(dengarLocked) return;
       if(it.w === dengarTarget.w){
         dengarLocked = true; b.classList.add('ok');
-        const rew = d === 'hard' ? 2 : 1;
+        const rew = d === 'pro' ? 4 : d === 'hard' ? 3 : d === 'med' ? 2 : 1;
         addStars(rew, `Tepat! Itu ${it.w}! +${rew}⭐`);
-        speakText('Betul! Itu ' + it.w);
-        scheduleAutoNext(1900, '✨ Syabas! Automatik ke perkataan seterusnya...', () => initDengar());
+        speakText(state.lang==='en' ? ('Correct! ' + it.w) : ('Betul! Itu ' + it.w));
+        scheduleAutoNext(1900, '✨ Syabas! Automatik ke bunyi seterusnya...', () => initDengar());
       } else {
         b.classList.add('err'); playTone(240, 0.12);
         showToast('🎧', 'Cuba dengar sekali lagi ya!');
-        speakText(dengarTarget.w);
+        if(dengarTarget.snd) playRealAnimalAudio(dengarTarget.snd, dengarTarget.w);
+        else speakText(dengarTarget.w);
         setTimeout(() => b.classList.remove('err'), 420);
       }
     });
@@ -15045,6 +15443,8 @@ function syncSettingsUI(){
   setBtn('set-childlock', state.childLock);
   setBtn('set-haptic', state.haptic);
   setBtn('set-parentgate', state.parentGate);
+  setBtn('set-islamic', state.islamicMode !== false);
+  document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === (state.lang || 'ms')));
   if($('set-volume')) $('set-volume').value = String(Math.round((state.volume || 0.9) * 100));
   if($('vol-pct-lbl')) $('vol-pct-lbl').textContent = Math.round((state.volume || 0.9) * 100) + '%';
   document.querySelectorAll('[data-ttsrate]').forEach(b => b.classList.toggle('active', Math.abs(Number(b.dataset.ttsrate) - (state.ttsRate || 0.88)) < 0.05));
@@ -15226,8 +15626,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const ageAllowed = (curAgeFilter === 'all' || curAgeFilter === secAge);
       let visCount = 0;
       sec.querySelectorAll('.game-tile').forEach(t => {
+        if(t.dataset.hiddenByParent === '1'){
+          t.classList.add('hidden');
+          return;
+        }
         const catOk = curCatFilter === 'all'
           ? true
+          : curCatFilter === 'fav'
+          ? t.dataset.fav === '1'
           : curCatFilter === 'starter'
           ? t.dataset.starter === '1'
           : t.dataset.gcat === curCatFilter;
@@ -15408,7 +15814,19 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btn-rutin-check').addEventListener('click', ()=>checkRoutineComplete(false));
 
   // AAC
-  $('aac-speak').addEventListener('click', ()=>{ if(aacWords.length) speakText(aacWords.join(' ')); });
+  $('aac-speak').addEventListener('click', ()=>{
+    if(!aacWords.length) return;
+    const sentence = aacWords.map(w => typeof w === 'string' ? w : w.t).join(' ');
+    speakText(sentence);
+    const chips = document.querySelectorAll('#aac-strip .aac-chip');
+    chips.forEach((c, idx) => {
+      setTimeout(() => {
+        chips.forEach(x => x.classList.remove('speaking'));
+        c.classList.add('speaking');
+      }, idx * 420);
+    });
+    setTimeout(() => chips.forEach(x => x.classList.remove('speaking')), chips.length * 420 + 500);
+  });
   $('aac-undo').addEventListener('click', ()=>{ aacWords.pop(); renderAACStrip(); });
   $('aac-clear').addEventListener('click', ()=>{ aacWords = []; renderAACStrip(); });
 
@@ -15644,7 +16062,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Game 31: Teka Bunyi & Perkataan
   $('btn-dengar-next').addEventListener('click', ()=>{ playPop(); initDengar(); });
-  $('btn-dengar-play').addEventListener('click', ()=>{ if(dengarTarget){ playPop(); speakText(dengarTarget.w); } });
+  $('btn-dengar-play').addEventListener('click', ()=>{
+    if(!dengarTarget) return;
+    playPop();
+    if(dengarTarget.snd) playRealAnimalAudio(dengarTarget.snd, dengarTarget.w);
+    else speakText(dengarTarget.w);
+  });
 
   // Game 32: Huruf Besar & Kecil
   $('btn-hurufbk-next').addEventListener('click', ()=>{ playPop(); initHurufBK(); });
@@ -16094,6 +16517,7 @@ document.addEventListener('DOMContentLoaded', () => {
     stopBotolLoop(); stopTuangHold(); stopIntipTimers(); cleanupLaluanDrag();
     cleanupTitikDrag(); stopBuihLoop(); stopSimonTimers();
     stopCilukbaTimers(); stopBelonLoop(); stopKetukTimers();
+    if(typeof window.__stopV130Timers === 'function') window.__stopV130Timers();
     stopAnimalAudio(); stopSpeech();
     document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
   }
@@ -16925,6 +17349,1069 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   syncOtaUI();
 
+  // =========================================================================
+  // v1.3.0 MEGA MODULES: DAILY MISSION, STAR GARDEN, STICKERS, FIRST-THEN,
+  // SPEECH THERAPY, ISLAMIC CORNER, BEDTIME MODE, GAME MANAGER, EXPORT & BI
+  // =========================================================================
+  const EXTRA_KEY = 'tb_v130_extra_v1';
+  const NATURE_SOUNDS = [
+    {id:'nat_rain',    ico:'🌧️', bm:'Hujan',        en:'Rain'},
+    {id:'nat_waves',   ico:'🌊', bm:'Ombak',        en:'Ocean Waves'},
+    {id:'nat_wind',    ico:'🍃', bm:'Angin',        en:'Gentle Wind'},
+    {id:'nat_stream',  ico:'🏞️', bm:'Sungai',       en:'Stream'},
+    {id:'nat_cricket', ico:'🦗', bm:'Cengkerik',    en:'Crickets'},
+    {id:'ins_chime',   ico:'🎐', bm:'Loceng Angin', en:'Wind Chimes'}
+  ];
+  const ALL_REAL_EXTRA_SOUNDS = [
+    ...NATURE_SOUNDS,
+    {id:'nat_thunder', ico:'⛈️', bm:'Guruh',        en:'Thunder'},
+    {id:'ins_drum',    ico:'🥁', bm:'Gendang',      en:'Hand Drum'},
+    {id:'ins_piano',   ico:'🎹', bm:'Piano',        en:'Piano'},
+    {id:'ins_guitar',  ico:'🎸', bm:'Gitar',        en:'Guitar'},
+    {id:'ins_bell',    ico:'🔔', bm:'Loceng',       en:'Bell'},
+    {id:'ins_clap',    ico:'👏', bm:'Tepuk Tangan', en:'Applause'}
+  ];
+  window.__ALL_REAL_EXTRA_SOUNDS = ALL_REAL_EXTRA_SOUNDS;
+
+  function loadExtraData(){
+    try{
+      const d = JSON.parse(localStorage.getItem(EXTRA_KEY) || '{}');
+      if(!d.favs) d.favs = [];
+      if(!d.hidden) d.hidden = [];
+      if(!d.garden) d.garden = {};
+      if(!d.stickers) d.stickers = {};
+      if(!d.daily) d.daily = {};
+      if(!d.ft) d.ft = { first: 'gigi', then: 'kereta', min: 2 };
+      return d;
+    }catch(e){
+      return { favs:[], hidden:[], garden:{}, stickers:{}, daily:{}, ft:{ first:'gigi', then:'kereta', min:2 } };
+    }
+  }
+  let extraData = loadExtraData();
+  function saveExtraData(){
+    try{ localStorage.setItem(EXTRA_KEY, JSON.stringify(extraData)); }catch(e){}
+  }
+  window.__getExtraData = () => extraData;
+
+  // --- A. LOOPING NATURE AUDIO ENGINE (Calm Zone & Bedtime) ---
+  let natureAudioEl = null, natureLoopTimer = null, activeNatureId = null, bedTimerInterval = null, bedRemainSec = 900;
+  function stopNatureLoop(){
+    activeNatureId = null;
+    clearInterval(natureLoopTimer); natureLoopTimer = null;
+    clearInterval(bedTimerInterval); bedTimerInterval = null;
+    try{ if(natureAudioEl){ natureAudioEl.pause(); natureAudioEl.currentTime = 0; } }catch(e){}
+    stopAnimalAudio();
+    document.querySelectorAll('.sleep-snd-btn.active, .calm-nat-btn.btn-green').forEach(b => {
+      b.classList.remove('active');
+      if(b.classList.contains('calm-nat-btn')) b.classList.remove('btn-green');
+    });
+  }
+  function playNatureLoop(sndId){
+    if(activeNatureId === sndId){ stopNatureLoop(); return; }
+    stopNatureLoop();
+    activeNatureId = sndId;
+    const playOnce = () => {
+      if(activeNatureId !== sndId) return;
+      if(window.AndroidAudio && typeof window.AndroidAudio.play === 'function'){
+        try{
+          if(typeof window.AndroidAudio.setVolume === 'function') window.AndroidAudio.setVolume(Math.max(0.25, (state.volume || 0.9) * 0.75));
+          window.AndroidAudio.play(sndId);
+        }catch(e){}
+      } else {
+        try{
+          if(!natureAudioEl){ natureAudioEl = new Audio(); natureAudioEl.loop = true; }
+          natureAudioEl.src = 'sounds/' + encodeURIComponent(sndId) + '.mp3';
+          natureAudioEl.volume = Math.max(0.2, Math.min(0.85, (state.volume || 0.9) * 0.75));
+          natureAudioEl.play().catch(()=>{});
+        }catch(e){}
+      }
+    };
+    playOnce();
+    if(window.AndroidAudio && typeof window.AndroidAudio.play === 'function'){
+      natureLoopTimer = setInterval(playOnce, 3900);
+    }
+    syncNatureButtons();
+  }
+  function syncNatureButtons(){
+    document.querySelectorAll('[data-natsnd]').forEach(b => {
+      const on = b.dataset.natsnd === activeNatureId;
+      if(b.classList.contains('sleep-snd-btn')) b.classList.toggle('active', on);
+      if(b.classList.contains('calm-nat-btn')) b.classList.toggle('btn-green', on);
+    });
+  }
+  function renderCalmNature(){
+    const row = $('calm-nature-row'); if(!row) return;
+    row.innerHTML = '';
+    NATURE_SOUNDS.forEach(s => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-sm calm-nat-btn' + (activeNatureId === s.id ? ' btn-green' : '');
+      b.dataset.natsnd = s.id;
+      b.textContent = `${s.ico} ${state.lang === 'en' ? s.en : s.bm}`;
+      b.addEventListener('click', () => { playPop(); playNatureLoop(s.id); });
+      row.appendChild(b);
+    });
+  }
+  window.__renderCalmNature = renderCalmNature;
+  window.__stopNatureLoop = stopNatureLoop;
+
+  // --- B. 10-MINUTE DAILY MISSION (AUTO 3 GAMES BY AGE) ---
+  function getDailyMissionItems(){
+    const p = getActiveProfile();
+    const age = (p && p.defaultAge && p.defaultAge !== 'all') ? p.defaultAge : '4-5';
+    const hiddenSet = new Set(extraData.hidden || []);
+    const tiles = Array.from(document.querySelectorAll('#games-hub-grid .game-tile')).filter(t => {
+      if(hiddenSet.has(t.dataset.go)) return false;
+      return age === 'all' || t.dataset.age === age;
+    });
+    const fallbackTiles = Array.from(document.querySelectorAll('#games-hub-grid .game-tile')).filter(t => !hiddenSet.has(t.dataset.go));
+    const pool = tiles.length >= 3 ? tiles : fallbackTiles;
+    const todayStr = stTodayKey();
+    let seed = 0;
+    for(let i = 0; i < todayStr.length; i++) seed = (seed * 31 + todayStr.charCodeAt(i)) % 9973;
+    if(p && p.id) seed += p.id.charCodeAt(p.id.length - 1) * 17;
+    const cats = [['bahasa','hidup'], ['logik'], ['sensori']];
+    const picked = [];
+    const used = new Set();
+    cats.forEach((cList, idx) => {
+      const cand = pool.filter(t => cList.includes(t.dataset.gcat) && !used.has(t.dataset.go));
+      const src = cand.length ? cand : pool.filter(t => !used.has(t.dataset.go));
+      if(src.length){
+        const el = src[(seed + idx * 7) % src.length];
+        used.add(el.dataset.go);
+        picked.push({
+          id: el.dataset.go,
+          ico: (el.querySelector('.gi') || {}).textContent || '🎮',
+          ttl: (el.querySelector('.gt') || {}).textContent || el.dataset.go,
+          tag: idx === 0 ? (state.lang==='en'?'Language':'Bahasa') : idx === 1 ? (state.lang==='en'?'Logic':'Logik') : (state.lang==='en'?'Sensory':'Sensori')
+        });
+      }
+    });
+    return picked;
+  }
+  function getDailyDoneSet(){
+    const p = getActiveProfile();
+    const key = `${p ? p.id : 'p1'}_${stTodayKey()}`;
+    if(!extraData.daily[key]) extraData.daily[key] = { done: [], bonus: false };
+    return extraData.daily[key];
+  }
+  function markDailyMissionPlay(gameId){
+    const items = getDailyMissionItems();
+    if(!items.some(x => x.id === gameId)) return;
+    const rec = getDailyDoneSet();
+    if(!rec.done.includes(gameId)){
+      rec.done.push(gameId);
+      if(rec.done.length >= 3 && !rec.bonus){
+        rec.bonus = true;
+        saveExtraData();
+        setTimeout(() => {
+          state.stars += 5; saveState(); syncStarsUI();
+          showToast('🏆', state.lang === 'en' ? 'Daily Mission Complete! +5⭐ Bonus!' : 'Misi Harian Selesai! Bonus +5⭐!');
+        }, 600);
+      } else {
+        saveExtraData();
+      }
+      renderDailyMission();
+    }
+  }
+  function renderDailyMission(){
+    const list = $('daily-list'), prog = $('daily-prog');
+    if(!list) return;
+    const items = getDailyMissionItems();
+    const rec = getDailyDoneSet();
+    const doneCnt = items.filter(it => rec.done.includes(it.id)).length;
+    if(prog) prog.textContent = state.lang === 'en' ? `${doneCnt} / 3 Done` : `${doneCnt} / 3 Selesai`;
+    list.innerHTML = '';
+    items.forEach(it => {
+      const isDone = rec.done.includes(it.id);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'daily-item' + (isDone ? ' done' : '');
+      b.innerHTML = `<span class="di-ico">${isDone ? '✅' : it.ico}</span><span class="di-ttl">${it.ttl}</span><span class="di-tag">${it.tag}</span>`;
+      b.addEventListener('click', () => { playPop(); showView(it.id); });
+      list.appendChild(b);
+    });
+  }
+  window.__refreshDailyMission = renderDailyMission;
+  // Hook into existing progress play recorder to auto-tick Daily Mission
+  const origRecordPlay = window.__recordProgressPlay;
+  window.__recordProgressPlay = (gameId) => {
+    if(typeof origRecordPlay === 'function') origRecordPlay(gameId);
+    markDailyMissionPlay(gameId);
+  };
+
+  // --- C. STAR GARDEN & AQUARIUM (TAMAN BINTANG) ---
+  const GARDEN_CATALOG = [
+    {id:'flower',  ico:'🌸', bm:'Bunga',       en:'Flower',     req:0,  snd:''},
+    {id:'tree',    ico:'🌳', bm:'Pokok',       en:'Tree',       req:0,  snd:''},
+    {id:'sun',     ico:'☀️', bm:'Matahari',    en:'Sun',        req:0,  snd:''},
+    {id:'butter',  ico:'🦋', bm:'Rama-rama',   en:'Butterfly',  req:2,  snd:''},
+    {id:'cat',     ico:'🐱', bm:'Kucing',      en:'Cat',        req:4,  snd:'cat'},
+    {id:'dog',     ico:'🐶', bm:'Anjing',      en:'Dog',        req:6,  snd:'dog'},
+    {id:'bird',    ico:'🐦', bm:'Burung',      en:'Bird',       req:8,  snd:'bird'},
+    {id:'rainbow', ico:'🌈', bm:'Pelangi',     en:'Rainbow',    req:10, snd:'ins_chime'},
+    {id:'fish',    ico:'🐠', bm:'Ikan',        en:'Fish',       req:12, snd:''},
+    {id:'duck',    ico:'🦆', bm:'Itik',        en:'Duck',       req:15, snd:'duck'},
+    {id:'turtle',  ico:'🐢', bm:'Penyu',       en:'Turtle',     req:18, snd:''},
+    {id:'dolphin', ico:'🐬', bm:'Lumba-lumba', en:'Dolphin',    req:22, snd:'dolphin'},
+    {id:'frog',    ico:'🐸', bm:'Katak',       en:'Frog',       req:26, snd:'frog'},
+    {id:'house',   ico:'🏡', bm:'Rumah',       en:'House',      req:30, snd:''},
+    {id:'unicorn', ico:'🦄', bm:'Unikorn',     en:'Unicorn',    req:38, snd:'ins_piano'},
+    {id:'castle',  ico:'🏰', bm:'Istana',      en:'Castle',     req:50, snd:'ins_clap'}
+  ];
+  let gardenTheme = 'garden';
+  function getProfileGarden(){
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    if(!extraData.garden[pid]) extraData.garden[pid] = [
+      {id:'sun', x:84, y:18}, {id:'tree', x:22, y:64}, {id:'flower', x:68, y:78}
+    ];
+    return extraData.garden[pid];
+  }
+  function initTaman(){
+    const stage = $('garden-stage'), shop = $('garden-shop'), info = $('taman-info'), tBtn = $('btn-taman-theme');
+    if(!stage || !shop) return;
+    stage.className = 'garden-stage ' + (gardenTheme === 'aqua' ? 'theme-aqua' : 'theme-garden');
+    if(tBtn) tBtn.textContent = gardenTheme === 'aqua' ? '🌳 Taman Hijau' : '🐠 Akuarium';
+    const stars = state.stars || 0;
+    const unlockedCnt = GARDEN_CATALOG.filter(x => stars >= x.req).length;
+    if(info) info.textContent = state.lang === 'en'
+      ? `⭐ ${stars} Stars • ${unlockedCnt}/${GARDEN_CATALOG.length} items unlocked! Tap items in garden to play.`
+      : `⭐ ${stars} Bintang • ${unlockedCnt}/${GARDEN_CATALOG.length} item terbuka! Ketik item di taman untuk bermain.`;
+    const placed = getProfileGarden();
+    stage.innerHTML = '';
+    placed.forEach((p, idx) => {
+      const meta = GARDEN_CATALOG.find(c => c.id === p.id) || GARDEN_CATALOG[0];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'garden-item';
+      b.style.left = p.x + '%'; b.style.top = p.y + '%';
+      b.textContent = meta.ico;
+      b.addEventListener('click', () => {
+        b.classList.add('hop');
+        setTimeout(() => b.classList.remove('hop'), 300);
+        triggerHaptic(16);
+        if(meta.snd) playRealAnimalAudio(meta.snd, state.lang === 'en' ? meta.en : meta.bm);
+        else playTone(440 + (idx % 6) * 65, 0.16, 'sine', 0.14);
+      });
+      stage.appendChild(b);
+    });
+    shop.innerHTML = '';
+    GARDEN_CATALOG.forEach(item => {
+      const ok = stars >= item.req;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'garden-shop-btn ' + (ok ? 'unlocked' : 'locked');
+      b.innerHTML = `<span class="gi-e">${item.ico}</span><span>${state.lang === 'en' ? item.en : item.bm}</span><span style="color:${ok?'#16A34A':'#64748B'}">${ok ? '➕ Tambah' : '🔒 '+item.req+'⭐'}</span>`;
+      b.addEventListener('click', () => {
+        if(!ok){ playTone(230, 0.1); showToast('⭐', `Kumpul ${item.req} bintang untuk buka ${item.bm}!`); return; }
+        const arr = getProfileGarden();
+        if(arr.length >= 24) arr.shift();
+        const isSky = ['sun','rainbow','bird','butter'].includes(item.id);
+        arr.push({ id: item.id, x: 14 + Math.random() * 72, y: isSky ? (16 + Math.random() * 26) : (52 + Math.random() * 36) });
+        saveExtraData();
+        playSuccess();
+        initTaman();
+      });
+      shop.appendChild(b);
+    });
+  }
+  window.__initTaman = initTaman;
+  if($('btn-taman-theme')) $('btn-taman-theme').addEventListener('click', () => {
+    playPop(); gardenTheme = gardenTheme === 'garden' ? 'aqua' : 'garden'; initTaman();
+  });
+  if($('btn-taman-clear')) $('btn-taman-clear').addEventListener('click', () => {
+    playPop();
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    extraData.garden[pid] = [];
+    saveExtraData();
+    initTaman();
+  });
+
+  // --- D. STICKER BOOK (BUKU PELEKAT — 24 PELEKAT) ---
+  const STICKER_CATALOG = [
+    {id:'s1',  ico:'⭐', bm:'Bintang Pertama', req:0},
+    {id:'s2',  ico:'🐱', bm:'Kucing Comel',    req:1},
+    {id:'s3',  ico:'🎈', bm:'Belon Ceria',     req:3},
+    {id:'s4',  ico:'🚗', bm:'Kereta Laju',     req:5},
+    {id:'s5',  ico:'🦋', bm:'Rama-rama',       req:8},
+    {id:'s6',  ico:'🦁', bm:'Singa Berani',    req:10},
+    {id:'s7',  ico:'🍦', bm:'Aiskrim Manis',   req:12},
+    {id:'s8',  ico:'🚒', bm:'Wira Bomba',      req:15},
+    {id:'s9',  ico:'🐘', bm:'Gajah Baik',      req:18},
+    {id:'s10', ico:'🌈', bm:'Pelangi Indah',   req:22},
+    {id:'s11', ico:'🚀', bm:'Roket Angkasa',   req:26},
+    {id:'s12', ico:'🐬', bm:'Lumba-lumba',     req:30},
+    {id:'s13', ico:'🎹', bm:'Bintang Muzik',   req:35},
+    {id:'s14', ico:'🦖', bm:'Dino Cilik',      req:40},
+    {id:'s15', ico:'🇲🇾', bm:'Anak Malaysia',  req:45},
+    {id:'s16', ico:'🦄', bm:'Unikorn Ajaib',   req:50},
+    {id:'s17', ico:'🛸', bm:'Kapal Angkasa',   req:60},
+    {id:'s18', ico:'🎨', bm:'Pelukis Hebat',   req:70},
+    {id:'s19', ico:'🚆', bm:'Kereta Api',      req:80},
+    {id:'s20', ico:'🐼', bm:'Panda Tenang',    req:90},
+    {id:'s21', ico:'🪐', bm:'Penjelajah',      req:100},
+    {id:'s22', ico:'🏆', bm:'Juara Pintar',    req:125},
+    {id:'s23', ico:'👑', bm:'Mahkota Emas',    req:160},
+    {id:'s24', ico:'🌟', bm:'Lagenda Tunas',   req:200}
+  ];
+  function getProfileStickers(){
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    if(!extraData.stickers[pid]) extraData.stickers[pid] = [{id:'s1', x:50, y:50}];
+    return extraData.stickers[pid];
+  }
+  function initPelekat(){
+    const album = $('sticker-album'), grid = $('sticker-grid'), cntEl = $('pelekat-count');
+    if(!album || !grid) return;
+    const stars = state.stars || 0;
+    const unlocked = STICKER_CATALOG.filter(s => stars >= s.req);
+    if(cntEl) cntEl.textContent = `🏅 ${unlocked.length} / ${STICKER_CATALOG.length} Pelekat Terbuka`;
+    const placed = getProfileStickers();
+    album.innerHTML = '';
+    placed.forEach((p, i) => {
+      const meta = STICKER_CATALOG.find(s => s.id === p.id) || STICKER_CATALOG[0];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sticker-placed';
+      b.style.left = p.x + '%'; b.style.top = p.y + '%';
+      b.textContent = meta.ico;
+      b.addEventListener('click', () => {
+        playTone(520 + (i % 5) * 60, 0.14, 'sine', 0.14);
+        triggerHaptic(14);
+        speakText(meta.bm);
+      });
+      album.appendChild(b);
+    });
+    grid.innerHTML = '';
+    STICKER_CATALOG.forEach(s => {
+      const ok = stars >= s.req;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sticker-card' + (ok ? '' : ' locked');
+      b.innerHTML = `<span class="sk-e">${s.ico}</span><span>${s.bm}</span><span style="color:${ok?'#B45309':'#64748B'}">${ok ? 'Tampal' : s.req+'⭐'}</span>`;
+      b.addEventListener('click', () => {
+        if(!ok){ playTone(230, 0.1); showToast('🔒', `Perlukan ${s.req}⭐ untuk buka pelekat ${s.bm}`); return; }
+        const arr = getProfileStickers();
+        if(arr.length >= 20) arr.shift();
+        arr.push({ id: s.id, x: 14 + Math.random() * 72, y: 18 + Math.random() * 64 });
+        saveExtraData();
+        playSuccess();
+        initPelekat();
+      });
+      grid.appendChild(b);
+    });
+  }
+  window.__initPelekat = initPelekat;
+  if($('btn-pelekat-clear')) $('btn-pelekat-clear').addEventListener('click', () => {
+    playPop();
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    extraData.stickers[pid] = [];
+    saveExtraData();
+    initPelekat();
+  });
+
+  // --- E. FIRST-THEN BOARD + VISUAL COUNTDOWN TIMER (AUTISM SUPPORT) ---
+  const FT_ITEMS = [
+    {id:'gigi',    ico:'🪥', bm:'Gosok Gigi',    en:'Brush Teeth'},
+    {id:'makan',   ico:'🍽️', bm:'Makan',         en:'Eat Meal'},
+    {id:'mandi',   ico:'🛁', bm:'Mandi',         en:'Take Bath'},
+    {id:'belajar', ico:'📚', bm:'Belajar',       en:'Study Time'},
+    {id:'kemas',   ico:'🧸', bm:'Kemas Mainan',  en:'Tidy Toys'},
+    {id:'baju',    ico:'👕', bm:'Pakai Baju',    en:'Get Dressed'},
+    {id:'tandas',  ico:'🚽', bm:'Ke Tandas',     en:'Toilet'},
+    {id:'ot',      ico:'🧩', bm:'Latihan OT',    en:'OT Practice'},
+    {id:'kereta',  ico:'🚗', bm:'Main Kereta',   en:'Play Cars'},
+    {id:'tablet',  ico:'📱', bm:'Main Tablet',   en:'Tablet Time'},
+    {id:'taman',   ico:'🛝', bm:'Taman Main',    en:'Playground'},
+    {id:'aiskrim', ico:'🍦', bm:'Aiskrim',       en:'Ice Cream'},
+    {id:'lukis',   ico:'🎨', bm:'Melukis',       en:'Drawing'},
+    {id:'muzik',   ico:'🎵', bm:'Muzik',         en:'Music'},
+    {id:'cerita',  ico:'📖', bm:'Baca Cerita',   en:'Story Time'},
+    {id:'peluk',   ico:'🤗', bm:'Peluk Ibu',     en:'Mommy Hug'}
+  ];
+  let ftEditSlot = 'first', ftInterval = null, ftTotalSec = 120, ftLeftSec = 120, ftRunning = false;
+  function stopFtTimer(){
+    clearInterval(ftInterval); ftInterval = null; ftRunning = false;
+    if($('btn-ft-start')) $('btn-ft-start').textContent = state.lang === 'en' ? '▶️ Start Timer' : '▶️ Mula Pemasa';
+  }
+  function updateFtPie(){
+    const pct = ftTotalSec > 0 ? Math.max(0, Math.round((ftLeftSec / ftTotalSec) * 100)) : 0;
+    const pie = $('ft-pie'), txt = $('ft-time-txt'), st = $('ft-status-lbl');
+    if(pie) pie.style.setProperty('--pct', pct + '%');
+    if(txt){
+      const m = Math.floor(ftLeftSec / 60), s = ftLeftSec % 60;
+      txt.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+    if(st) st.textContent = ftRunning ? (state.lang==='en'?'Running':'Berjalan') : ftLeftSec === 0 ? '✅ Tamat!' : (state.lang==='en'?'Ready':'Sedia');
+  }
+  function initFirstThen(){
+    const fObj = FT_ITEMS.find(x => x.id === extraData.ft.first) || FT_ITEMS[0];
+    const tObj = FT_ITEMS.find(x => x.id === extraData.ft.then) || FT_ITEMS[8];
+    const en = state.lang === 'en';
+    if($('ft-tag-1')) $('ft-tag-1').textContent = en ? 'FIRST' : 'MULA-MULA';
+    if($('ft-tag-2')) $('ft-tag-2').textContent = en ? 'THEN' : 'KEMUDIAN';
+    if($('ft-first-ico')) $('ft-first-ico').textContent = fObj.ico;
+    if($('ft-first-lbl')) $('ft-first-lbl').textContent = en ? fObj.en : fObj.bm;
+    if($('ft-then-ico')) $('ft-then-ico').textContent = tObj.ico;
+    if($('ft-then-lbl')) $('ft-then-lbl').textContent = en ? tObj.en : tObj.bm;
+    if($('ft-first-card')) $('ft-first-card').style.boxShadow = ftEditSlot === 'first' ? '0 0 0 4px #3B82F6' : '';
+    if($('ft-then-card')) $('ft-then-card').style.boxShadow = ftEditSlot === 'then' ? '0 0 0 4px #16A34A' : '';
+    if($('ft-pick-hdr')) $('ft-pick-hdr').textContent = ftEditSlot === 'first'
+      ? (en ? 'Picking activity for FIRST:' : 'Memilih aktiviti untuk kotak MULA-MULA:')
+      : (en ? 'Picking reward for THEN:' : 'Memilih ganjaran untuk kotak KEMUDIAN:');
+    if(!ftRunning){
+      ftTotalSec = (extraData.ft.min || 2) * 60;
+      ftLeftSec = ftTotalSec;
+    }
+    updateFtPie();
+    const grid = $('ft-pick-grid'); if(!grid) return;
+    grid.innerHTML = '';
+    const curSel = ftEditSlot === 'first' ? extraData.ft.first : extraData.ft.then;
+    FT_ITEMS.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ft-pick-btn' + (it.id === curSel ? ' active' : '');
+      b.innerHTML = `<span style="font-size:1.8rem">${it.ico}</span><span>${en ? it.en : it.bm}</span>`;
+      b.addEventListener('click', () => {
+        playPop();
+        if(ftEditSlot === 'first') extraData.ft.first = it.id;
+        else extraData.ft.then = it.id;
+        saveExtraData();
+        initFirstThen();
+      });
+      grid.appendChild(b);
+    });
+  }
+  window.__initFirstThen = initFirstThen;
+  if($('ft-first-card')) $('ft-first-card').addEventListener('click', () => { playPop(); ftEditSlot = 'first'; initFirstThen(); });
+  if($('ft-then-card')) $('ft-then-card').addEventListener('click', () => { playPop(); ftEditSlot = 'then'; initFirstThen(); });
+  if($('btn-ft-speak')) $('btn-ft-speak').addEventListener('click', () => {
+    const fObj = FT_ITEMS.find(x => x.id === extraData.ft.first) || FT_ITEMS[0];
+    const tObj = FT_ITEMS.find(x => x.id === extraData.ft.then) || FT_ITEMS[8];
+    playPop();
+    speakText(state.lang === 'en' ? `First, ${fObj.en}. Then, ${tObj.en}!` : `Mula-mula, ${fObj.bm}. Kemudian, ${tObj.bm}!`);
+  });
+  document.querySelectorAll('[data-ftmin]').forEach(b => b.addEventListener('click', () => {
+    playPop(); stopFtTimer();
+    extraData.ft.min = Number(b.dataset.ftmin) || 2;
+    saveExtraData();
+    document.querySelectorAll('[data-ftmin]').forEach(x => x.classList.toggle('active', x === b));
+    ftTotalSec = extraData.ft.min * 60; ftLeftSec = ftTotalSec;
+    updateFtPie();
+  }));
+  if($('btn-ft-start')) $('btn-ft-start').addEventListener('click', () => {
+    playPop();
+    if(ftRunning){ stopFtTimer(); updateFtPie(); return; }
+    if(ftLeftSec <= 0) ftLeftSec = ftTotalSec;
+    ftRunning = true;
+    $('btn-ft-start').textContent = state.lang === 'en' ? '⏸️ Pause' : '⏸️ Jeda';
+    ftInterval = setInterval(() => {
+      ftLeftSec = Math.max(0, ftLeftSec - 1);
+      updateFtPie();
+      if(ftLeftSec <= 0){
+        stopFtTimer();
+        playRealAnimalAudio('ins_chime', 'Masa sudah tamat!');
+        const tObj = FT_ITEMS.find(x => x.id === extraData.ft.then) || FT_ITEMS[8];
+        showToast('🎉', `Masa tamat! Sekarang: ${tObj.ico} ${state.lang==='en'?tObj.en:tObj.bm}!`);
+        speakText(state.lang==='en' ? `Time is up! Now it is time for ${tObj.en}!` : `Tahniah! Sekarang masa untuk ${tObj.bm}!`);
+      }
+    }, 1000);
+    updateFtPie();
+  });
+  if($('btn-ft-done')) $('btn-ft-done').addEventListener('click', () => {
+    stopFtTimer();
+    ftLeftSec = 0; updateFtPie();
+    const tObj = FT_ITEMS.find(x => x.id === extraData.ft.then) || FT_ITEMS[8];
+    addStars(2, `✅ Hebat! Sekarang: ${tObj.ico} ${state.lang==='en'?tObj.en:tObj.bm}! +2⭐`, true);
+    speakText(state.lang==='en' ? `Great job! Now time for ${tObj.en}!` : `Hebat! Sekarang masa untuk ${tObj.bm}!`);
+  });
+
+  // --- F. SPEECH THERAPY & PHONICS (TERAPI PERTUTURAN) ---
+  const SPEECH_VOWELS = [
+    {ch:'A', say:'Aaa... buka mulut luas', enSay:'Ah... open wide', desc:'Buka mulut luas', rx:26, ry:24, col:'#F43F5E'},
+    {ch:'E', say:'Eee... senyum lembut', enSay:'Eh... gentle smile', desc:'Buka sederhana', rx:28, ry:13, col:'#F97316'},
+    {ch:'I', say:'Iii... senyum lebar', enSay:'Ee... wide smile', desc:'Senyum lebar', rx:34, ry:8, col:'#EAB308'},
+    {ch:'O', say:'Ooo... bulatkan bibir', enSay:'Oh... round lips', desc:'Bulatkan bibir', rx:17, ry:18, col:'#22C55E'},
+    {ch:'U', say:'Uuu... muncungkan bibir', enSay:'Oo... small circle', desc:'Muncung kecil', rx:11, ry:11, col:'#3B82F6'}
+  ];
+  const SPEECH_WORDS = [
+    {ico:'👩', bm:'Ma-ma',   en:'Ma-ma',   full:'Mama',   enFull:'Mama'},
+    {ico:'👨', bm:'Ba-ba',   en:'Da-da',   full:'Baba',   enFull:'Dada'},
+    {ico:'🤱', bm:'I-bu',    en:'Mom-my',  full:'Ibu',    enFull:'Mommy'},
+    {ico:'👨‍👧', bm:'A-yah',   en:'Dad-dy',  full:'Ayah',   enFull:'Daddy'},
+    {ico:'💧', bm:'A-ir',    en:'Wa-ter',  full:'Air',    enFull:'Water'},
+    {ico:'🍼', bm:'Su-su',   en:'Milk',    full:'Susu',   enFull:'Milk'},
+    {ico:'🍚', bm:'Na-si',   en:'Rice',    full:'Nasi',   enFull:'Rice'},
+    {ico:'⚽', bm:'Bo-la',   en:'Ball',    full:'Bola',   enFull:'Ball'},
+    {ico:'🐱', bm:'Ku-cing', en:'Cat',     full:'Kucing', enFull:'Cat'},
+    {ico:'🍽️', bm:'Ma-kan',  en:'Eat',     full:'Makan',  enFull:'Eat'},
+    {ico:'🥤', bm:'Mi-num',  en:'Drink',   full:'Minum',  enFull:'Drink'},
+    {ico:'😴', bm:'Ti-dur',  en:'Sleep',   full:'Tidur',  enFull:'Sleep'}
+  ];
+  let speechMode = 'vokal', speechSlow = true, speechSelIdx = 0;
+  function renderMouthSvg(v){
+    return `<svg width="110" height="72" viewBox="0 0 110 72" aria-hidden="true">
+      <rect x="5" y="4" width="100" height="64" rx="28" fill="#FDE68A" stroke="#F59E0B" stroke-width="2.5"/>
+      <ellipse cx="55" cy="38" rx="${v.rx+6}" ry="${v.ry+6}" fill="#FB7185"/>
+      <ellipse cx="55" cy="38" rx="${v.rx}" ry="${v.ry}" fill="#881337"/>
+      <ellipse cx="55" cy="${38+Math.round(v.ry*0.45)}" rx="${Math.max(5,Math.round(v.rx*0.55))}" ry="${Math.max(3,Math.round(v.ry*0.3))}" fill="#FDA4AF"/>
+    </svg>`;
+  }
+  function initSpeech(){
+    const hero = $('speech-hero'), grid = $('speech-grid'), sBtn = $('btn-speech-slow');
+    if(!hero || !grid) return;
+    if(sBtn) sBtn.textContent = speechSlow ? '🐢 Perlahan: Hidup' : '🐰 Biasa';
+    document.querySelectorAll('[data-spmode]').forEach(b => b.classList.toggle('active', b.dataset.spmode === speechMode));
+    grid.innerHTML = '';
+    const rate = speechSlow ? 0.65 : (state.ttsRate || 0.88);
+    if(speechMode === 'vokal'){
+      const cur = SPEECH_VOWELS[speechSelIdx % SPEECH_VOWELS.length];
+      hero.innerHTML = `${renderMouthSvg(cur)}<div style="font-size:2.4rem;font-weight:900;color:${cur.col};line-height:1">${cur.ch} — ${cur.ch.toLowerCase()}</div><div style="font-size:.88rem;font-weight:800;color:#831843">${cur.desc}</div><button type="button" class="btn btn-green btn-sm" id="btn-sp-replay">🔊 Sebut Perlahan</button>`;
+      if($('btn-sp-replay')) $('btn-sp-replay').addEventListener('click', () => { playPop(); speakText(state.lang==='en'?cur.enSay:cur.say, rate); });
+      SPEECH_VOWELS.forEach((v, i) => {
+        const b = document.createElement('button'); b.type='button'; b.className='speech-tile';
+        b.innerHTML = `<span class="st-w" style="font-size:2rem;color:${v.col}">${v.ch}</span><span class="st-s">${v.desc}</span>`;
+        b.addEventListener('click', () => { speechSelIdx = i; triggerHaptic(16); initSpeech(); speakText(state.lang==='en'?v.enSay:v.say, rate); });
+        grid.appendChild(b);
+      });
+    } else if(speechMode === 'kata'){
+      const cur = SPEECH_WORDS[speechSelIdx % SPEECH_WORDS.length];
+      const lbl = state.lang === 'en' ? cur.en : cur.bm;
+      const full = state.lang === 'en' ? cur.enFull : cur.full;
+      hero.innerHTML = `<div style="font-size:3.6rem;line-height:1">${cur.ico}</div><div style="font-size:1.9rem;font-weight:900;color:#9D174D;letter-spacing:1.5px">${lbl}</div><button type="button" class="btn btn-green btn-sm" id="btn-sp-replay">🔊 Dengar &amp; Tiru</button>`;
+      if($('btn-sp-replay')) $('btn-sp-replay').addEventListener('click', () => { playPop(); speakText(full, rate); });
+      SPEECH_WORDS.forEach((w, i) => {
+        const b = document.createElement('button'); b.type='button'; b.className='speech-tile';
+        b.innerHTML = `<span class="st-e">${w.ico}</span><span class="st-w">${state.lang==='en'?w.en:w.bm}</span>`;
+        b.addEventListener('click', () => { speechSelIdx = i; triggerHaptic(16); initSpeech(); speakText(state.lang==='en'?w.enFull:w.full, rate); });
+        grid.appendChild(b);
+      });
+    } else {
+      hero.innerHTML = `<div style="font-size:2.4rem">🌧️ 🥁 🎹 🎸 🔔</div><div style="font-weight:900;color:#9D174D">${state.lang==='en'?'Tap any real sound and imitate it!':'Ketik mana-mana bunyi alam atau alat muzik sebenar!'}</div>`;
+      ALL_REAL_EXTRA_SOUNDS.forEach(s => {
+        const b = document.createElement('button'); b.type='button'; b.className='speech-tile';
+        b.innerHTML = `<span class="st-e">${s.ico}</span><span class="st-w" style="font-size:.88rem">${state.lang==='en'?s.en:s.bm}</span>`;
+        b.addEventListener('click', () => { triggerHaptic(16); playRealAnimalAudio(s.id, state.lang==='en'?s.en:s.bm); });
+        grid.appendChild(b);
+      });
+    }
+  }
+  window.__initSpeech = initSpeech;
+  document.querySelectorAll('[data-spmode]').forEach(b => b.addEventListener('click', () => {
+    playPop(); speechMode = b.dataset.spmode; speechSelIdx = 0; initSpeech();
+  }));
+  if($('btn-speech-slow')) $('btn-speech-slow').addEventListener('click', () => {
+    playPop(); speechSlow = !speechSlow; initSpeech();
+  });
+
+  // --- G. ISLAMIC CORNER (HIJAIYAH, TRACING & DOA HARIAN) ---
+  const HIJAIYAH = [
+    {ar:'ا', rm:'Alif'},{ar:'ب', rm:'Ba'},{ar:'ت', rm:'Ta'},{ar:'ث', rm:'Tha'},
+    {ar:'ج', rm:'Jim'},{ar:'ح', rm:'Ha'},{ar:'خ', rm:'Kha'},{ar:'د', rm:'Dal'},
+    {ar:'ذ', rm:'Dzal'},{ar:'ر', rm:'Ra'},{ar:'ز', rm:'Zai'},{ar:'س', rm:'Sin'},
+    {ar:'ش', rm:'Syin'},{ar:'ص', rm:'Sod'},{ar:'ض', rm:'Dhod'},{ar:'ط', rm:'Tho'},
+    {ar:'ظ', rm:'Zho'},{ar:'ع', rm:'Ain'},{ar:'غ', rm:'Ghain'},{ar:'ف', rm:'Fa'},
+    {ar:'ق', rm:'Qaf'},{ar:'ك', rm:'Kaf'},{ar:'ل', rm:'Lam'},{ar:'م', rm:'Mim'},
+    {ar:'ن', rm:'Nun'},{ar:'و', rm:'Wau'},{ar:'ه', rm:'Ha'},{ar:'ي', rm:'Ya'}
+  ];
+  const DOA_HARIAN = [
+    {ico:'🍽️', ttl:'Doa Sebelum Makan', ar:'اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ', rm:'Allahumma barik lana fima razaqtana wa qina azabannar.', ms:'Ya Allah, berkatilah rezeki yang Engkau kurniakan kepada kami dan jauhkanlah kami daripada azab api neraka.'},
+    {ico:'😋', ttl:'Doa Selepas Makan', ar:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ', rm:'Alhamdulillahillazi at-amana wa saqana wa ja-alana muslimin.', ms:'Segala puji bagi Allah yang telah memberi kami makan dan minum serta menjadikan kami orang Islam.'},
+    {ico:'🌙', ttl:'Doa Sebelum Tidur', ar:'بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ', rm:'Bismika Allahumma ahya wa bismika amut.', ms:'Dengan nama-Mu ya Allah, aku hidup dan dengan nama-Mu aku mati.'},
+    {ico:'☀️', ttl:'Doa Bangun Tidur', ar:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', rm:'Alhamdulillahillazi ahyana ba-da ma amatana wa ilaihin nusyur.', ms:'Segala puji bagi Allah yang menghidupkan kami semula selepas tidur.'},
+    {ico:'📚', ttl:'Doa Belajar', ar:'رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا', rm:'Rabbi zidni ilma, warzuqni fahma.', ms:'Ya Tuhanku, tambahkanlah ilmuku dan kurniakanlah kefahaman kepadaku.'},
+    {ico:'🚗', ttl:'Doa Naik Kenderaan', ar:'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ', rm:'Subhanallazi sakh-khara lana haza wa ma kunna lahu muqrinin.', ms:'Maha Suci Allah yang telah memudahkan kenderaan ini untuk kami.'},
+    {ico:'👨‍👩‍👧', ttl:'Doa Untuk Ibu Bapa', ar:'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', rm:'Rabbighfirli waliwalidayya warhamhuma kama rabbayani saghira.', ms:'Ya Allah, ampunilah dosaku dan dosa kedua ibu bapaku serta kasihanilah mereka.'},
+    {ico:'🚿', ttl:'Doa Masuk Tandas', ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ', rm:'Allahumma inni a-uzubika minal khubusi wal khaba-is.', ms:'Ya Allah, aku berlindung dengan-Mu daripada syaitan yang jahat.'}
+  ];
+  let islTab = 'hij', islQuizMode = false, islQuizTarget = null, hijTraceIdx = 0, hijStrokes = 0;
+  function initIslamik(){
+    const box = $('isl-content'), qBtn = $('btn-isl-quiz');
+    if(!box) return;
+    document.querySelectorAll('[data-isltab]').forEach(b => b.classList.toggle('active', b.dataset.isltab === islTab));
+    if(qBtn){
+      qBtn.style.display = islTab === 'hij' ? 'inline-flex' : 'none';
+      qBtn.textContent = islQuizMode ? '📖 Belajar' : '🎧 Kuiz';
+    }
+    box.innerHTML = '';
+    if(islTab === 'hij'){
+      if(islQuizMode){
+        const opts = [...HIJAIYAH].sort(() => Math.random() - 0.5).slice(0, 6);
+        islQuizTarget = opts[Math.floor(Math.random() * opts.length)];
+        const hdr = document.createElement('div');
+        hdr.innerHTML = `<button type="button" class="btn btn-green" id="btn-hij-qplay" style="font-size:1.1rem">🔊 Cari Huruf: ${islQuizTarget.rm}</button>`;
+        box.appendChild(hdr);
+        if($('btn-hij-qplay')) $('btn-hij-qplay').addEventListener('click', () => speakText('Huruf ' + islQuizTarget.rm));
+        speakText('Cari huruf ' + islQuizTarget.rm);
+        const gr = document.createElement('div'); gr.className = 'hij-grid';
+        opts.forEach(h => {
+          const b = document.createElement('button'); b.type='button'; b.className='hij-card';
+          b.innerHTML = `<span class="hc-ar" style="font-size:2.8rem">${h.ar}</span>`;
+          b.addEventListener('click', () => {
+            if(h.ar === islQuizTarget.ar){
+              b.classList.add('active');
+              addStars(1, `Masya-Allah! Itu huruf ${h.rm}! +1⭐`, true);
+              speakText('Betul! Huruf ' + h.rm);
+              setTimeout(() => { if(currentView === 'islamik' && islTab === 'hij' && islQuizMode) initIslamik(); }, 1350);
+            } else {
+              playTone(230, 0.1);
+              speakText('Cuba lagi. Cari huruf ' + islQuizTarget.rm);
+            }
+          });
+          gr.appendChild(b);
+        });
+        box.appendChild(gr);
+      } else {
+        const tip = document.createElement('div');
+        tip.style.cssText = 'font-size:.84rem;font-weight:800;color:var(--muted)';
+        tip.textContent = 'Ketik mana-mana huruf Hijaiyah (kanan ke kiri) untuk dengar sebutannya!';
+        box.appendChild(tip);
+        const gr = document.createElement('div'); gr.className = 'hij-grid';
+        HIJAIYAH.forEach(h => {
+          const b = document.createElement('button'); b.type='button'; b.className='hij-card';
+          b.innerHTML = `<span class="hc-ar">${h.ar}</span><span class="hc-rm">${h.rm}</span>`;
+          b.addEventListener('click', () => {
+            gr.querySelectorAll('.hij-card.active').forEach(x => x.classList.remove('active'));
+            b.classList.add('active'); playPop(); speakText(h.rm);
+          });
+          gr.appendChild(b);
+        });
+        box.appendChild(gr);
+      }
+    } else if(islTab === 'trace'){
+      const cur = HIJAIYAH[hijTraceIdx % HIJAIYAH.length];
+      hijStrokes = 0;
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <button type="button" class="btn btn-sm" id="btn-hij-prev">← Sebelum</button>
+          <strong style="font-size:1.15rem;color:#065F46">${cur.ar} — ${cur.rm} (${hijTraceIdx+1}/28)</strong>
+          <button type="button" class="btn btn-sm" id="btn-hij-next">Seterusnya →</button>
+        </div>
+        <div style="position:relative;width:100%;max-width:340px;height:250px;margin:0 auto;border-radius:22px;border:3px solid #6EE7B7;background:#FFFFFF;overflow:hidden;touch-action:none">
+          <canvas id="hij-canvas" style="width:100%;height:100%;display:block;touch-action:none"></canvas>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm" id="btn-hij-speak">🔊 Sebut</button>
+          <button type="button" class="btn btn-sm btn-red" id="btn-hij-clear">🧹 Padam</button>
+          <button type="button" class="btn btn-sm btn-green" id="btn-hij-done">✅ Siap (+1⭐)</button>
+        </div>`;
+      speakText('Tulis huruf ' + cur.rm);
+      drawHijCanvas();
+      bindHijCanvas();
+      $('btn-hij-prev').addEventListener('click', () => { playPop(); hijTraceIdx = (hijTraceIdx + HIJAIYAH.length - 1) % HIJAIYAH.length; initIslamik(); });
+      $('btn-hij-next').addEventListener('click', () => { playPop(); hijTraceIdx = (hijTraceIdx + 1) % HIJAIYAH.length; initIslamik(); });
+      $('btn-hij-speak').addEventListener('click', () => { playPop(); speakText(cur.rm); });
+      $('btn-hij-clear').addEventListener('click', () => { playPop(); hijStrokes = 0; drawHijCanvas(); });
+      $('btn-hij-done').addEventListener('click', () => {
+        if(hijStrokes < 6){ showToast('✍️', 'Lukis mengikut garis huruf dahulu ya!'); return; }
+        addStars(1, `Masya-Allah! Cantik tulisan ${cur.rm}! +1⭐`, true);
+        hijTraceIdx = (hijTraceIdx + 1) % HIJAIYAH.length;
+        setTimeout(() => { if(currentView === 'islamik' && islTab === 'trace') initIslamik(); }, 900);
+      });
+    } else {
+      DOA_HARIAN.forEach(d => {
+        const card = document.createElement('div'); card.className = 'doa-card';
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <strong style="font-size:.96rem;color:#065F46">${d.ico} ${d.ttl}</strong>
+            <button type="button" class="btn btn-sm btn-green">🔊 Baca</button>
+          </div>
+          <div class="doa-ar">${d.ar}</div>
+          <div class="doa-rm">${d.rm}</div>
+          <div class="doa-ms">Maksud: ${d.ms}</div>`;
+        card.querySelector('button').addEventListener('click', () => {
+          playPop(); speakText(`${d.ttl}. ${d.rm}. Maksudnya, ${d.ms}`, 0.78);
+        });
+        box.appendChild(card);
+      });
+    }
+  }
+  function drawHijCanvas(){
+    const cv = $('hij-canvas'); if(!cv) return;
+    const r = cv.parentElement.getBoundingClientRect();
+    cv.width = Math.max(240, Math.floor(r.width));
+    cv.height = Math.max(200, Math.floor(r.height));
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cv.width, cv.height);
+    // Guide lines
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2; ctx.setLineDash([6,6]);
+    ctx.beginPath(); ctx.moveTo(0, cv.height * 0.65); ctx.lineTo(cv.width, cv.height * 0.65); ctx.stroke();
+    ctx.setLineDash([]);
+    const cur = HIJAIYAH[hijTraceIdx % HIJAIYAH.length];
+    ctx.fillStyle = 'rgba(16,185,129,0.22)';
+    ctx.font = `900 ${Math.round(cv.height * 0.66)}px serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(cur.ar, cv.width / 2, cv.height * 0.52);
+  }
+  function bindHijCanvas(){
+    const cv = $('hij-canvas'); if(!cv) return;
+    let drawing = false;
+    const pt = (e) => {
+      const r = cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (cv.width / Math.max(1, r.width)), y: (e.clientY - r.top) * (cv.height / Math.max(1, r.height)) };
+    };
+    cv.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); drawing = true;
+      const ctx = cv.getContext('2d'), p = pt(e);
+      ctx.strokeStyle = '#059669'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(p.x, p.y);
+      hijStrokes++;
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if(!drawing) return; e.preventDefault();
+      const ctx = cv.getContext('2d'), p = pt(e);
+      ctx.lineTo(p.x, p.y); ctx.stroke();
+      hijStrokes++;
+    });
+    const end = () => { drawing = false; };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  }
+  window.__initIslamik = initIslamik;
+  document.querySelectorAll('[data-isltab]').forEach(b => b.addEventListener('click', () => {
+    playPop(); islTab = b.dataset.isltab; islQuizMode = false; initIslamik();
+  }));
+  if($('btn-isl-quiz')) $('btn-isl-quiz').addEventListener('click', () => {
+    playPop(); islQuizMode = !islQuizMode; initIslamik();
+  });
+
+  // --- H. BEDTIME MODE & 6 CALM STORIES (MOD TIDUR) ---
+  const BEDTIME_STORIES = [
+    {ico:'🦌', ttl:'Kancil dan Bulan Sabit', txt:'Pada suatu malam yang sunyi di tepi sungai, Sang Kancil memandang bulan sabit yang bersinar lembut. Air sungai mengalir perlahan sambil menyanyikan lagu tidur. Angin malam berbisik lembut pada daun-daun hijau. Kancil pun menguap perlahan, berbaring di atas rumput lembut, dan tidur lena sehingga pagi.'},
+    {ico:'⭐', ttl:'Bintang Kecil Yang Tenang', txt:'Di langit biru gelap, ada sebutir bintang kecil yang suka berkelip perlahan. Setiap kali kanak-kanak menutup mata untuk tidur, bintang kecil itu menjaga dari atas langit sambil memancarkan cahaya emas yang hangat dan damai. Selamat malam, tidur dengan tenang.'},
+    {ico:'🐱', ttl:'Kucing Oren dan Awan Gebu', txt:'Seekor anak kucing berwarna oren bermimpi melompat ke atas sekumpulan awan putih yang sangat gebu seperti bantal kapas. Di atas awan, angin bertiup sepoi-sepoi bahasa. Kucing oren bergulung selesa dan berdengkur lembut sambil bermimpi indah.'},
+    {ico:'🐢', ttl:'Anak Penyu Pulang ke Laut', txt:'Di pantai yang disinari cahaya bulan, seekor anak penyu kecil berjalan perlahan menuju ombak laut yang tenang. Ombak biru menyambutnya dengan pelukan lembut. Anak penyu berenang perlahan bersama ikan-ikan kecil lalu berehat di taman karang yang damai.'},
+    {ico:'🐘', ttl:'Gajah Kecil Yang Penyayang', txt:'Menjelang malam, gajah kecil berjalan pulang di sisi ibunya. Ibu gajah mengusap kepala gajah kecil dengan belalainya yang lembut. Bunyi cengkerik malam berlagu merdu di hutan. Gajah kecil berasa sangat selamat dan terus terlena.'},
+    {ico:'✨', ttl:'Kelip-Kelip Taman Tenang', txt:'Apabila matahari terbenam, puluhan kelip-kelip kecil menyalakan lampu kuning lembut di taman bunga. Mereka menari perlahan seperti tarian pengantar tidur. Semua bunga menutup kelopak, burung pulang ke sarang, dan malam menjadi sangat aman dan tenteram.'}
+  ];
+  let bedStoryIdx = 0, bedDimOn = true, bedMin = 15;
+  function updateBedTimerLbl(){
+    const el = $('bed-timer-lbl'); if(!el) return;
+    const m = Math.floor(bedRemainSec / 60), s = bedRemainSec % 60;
+    el.textContent = `⏱️ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+  function startBedCountdown(){
+    clearInterval(bedTimerInterval);
+    bedRemainSec = bedMin * 60;
+    updateBedTimerLbl();
+    bedTimerInterval = setInterval(() => {
+      bedRemainSec = Math.max(0, bedRemainSec - 1);
+      updateBedTimerLbl();
+      if(bedRemainSec <= 0){
+        stopNatureLoop(); stopSpeech();
+        showToast('🌙', 'Pemasa tidur tamat. Selamat malam!');
+      }
+    }, 1000);
+  }
+  function initBedtime(){
+    document.body.classList.toggle('bedtime-dim', bedDimOn);
+    if($('btn-bed-dim')) $('btn-bed-dim').textContent = bedDimOn ? '🔅 Malap: Hidup' : '☀️ Malap: Mati';
+    const grid = $('bed-snd-grid');
+    if(grid){
+      grid.innerHTML = '';
+      NATURE_SOUNDS.forEach(s => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sleep-snd-btn' + (activeNatureId === s.id ? ' active' : '');
+        b.dataset.natsnd = s.id;
+        b.innerHTML = `<span style="font-size:1.7rem">${s.ico}</span><span>${state.lang==='en'?s.en:s.bm}</span>`;
+        b.addEventListener('click', () => {
+          playPop();
+          playNatureLoop(s.id);
+          if(activeNatureId) startBedCountdown();
+        });
+        grid.appendChild(b);
+      });
+    }
+    const st = BEDTIME_STORIES[bedStoryIdx % BEDTIME_STORIES.length];
+    const sb = $('bed-story-box');
+    if(sb) sb.innerHTML = `<div style="font-size:1.05rem;font-weight:900;margin-bottom:6px">${st.ico} ${st.ttl}</div><div style="font-size:.9rem;font-weight:600">${st.txt}</div>`;
+    updateBedTimerLbl();
+  }
+  window.__initBedtime = initBedtime;
+  if($('btn-bed-dim')) $('btn-bed-dim').addEventListener('click', () => {
+    playPop(); bedDimOn = !bedDimOn; document.body.classList.toggle('bedtime-dim', bedDimOn);
+    $('btn-bed-dim').textContent = bedDimOn ? '🔅 Malap: Hidup' : '☀️ Malap: Mati';
+  });
+  if($('btn-bed-stop')) $('btn-bed-stop').addEventListener('click', () => { playPop(); stopNatureLoop(); stopSpeech(); });
+  document.querySelectorAll('[data-bedmin]').forEach(b => b.addEventListener('click', () => {
+    playPop(); bedMin = Number(b.dataset.bedmin) || 15;
+    document.querySelectorAll('[data-bedmin]').forEach(x => x.classList.toggle('active', x === b));
+    bedRemainSec = bedMin * 60; updateBedTimerLbl();
+    if(activeNatureId) startBedCountdown();
+  }));
+  if($('btn-bed-read')) $('btn-bed-read').addEventListener('click', () => {
+    const st = BEDTIME_STORIES[bedStoryIdx % BEDTIME_STORIES.length];
+    playPop(); speakText(`${st.ttl}. ${st.txt}`, 0.72);
+  });
+  if($('btn-bed-nextstory')) $('btn-bed-nextstory').addEventListener('click', () => {
+    playPop(); stopSpeech(); bedStoryIdx = (bedStoryIdx + 1) % BEDTIME_STORIES.length; initBedtime();
+  });
+
+  // --- I. PARENT GAME MANAGER (FAVORITE PIN & HIDE GAMES) ---
+  function syncGameTileFavoritesAndHidden(){
+    const favSet = new Set(extraData.favs || []);
+    const hidSet = new Set(extraData.hidden || []);
+    document.querySelectorAll('#games-hub-grid .age-section .games-grid').forEach(grid => {
+      const tiles = Array.from(grid.querySelectorAll('.game-tile'));
+      tiles.forEach(t => {
+        const gid = t.dataset.go;
+        const isFav = favSet.has(gid);
+        const isHid = hidSet.has(gid);
+        t.dataset.fav = isFav ? '1' : '0';
+        t.dataset.hiddenByParent = isHid ? '1' : '0';
+        let badge = t.querySelector('.fav-badge');
+        if(isFav && !badge){
+          badge = document.createElement('span'); badge.className = 'fav-badge'; badge.textContent = '❤️';
+          t.appendChild(badge);
+        } else if(!isFav && badge){
+          badge.remove();
+        }
+      });
+      // Float pinned favorites cleanly to the top of each section
+      tiles.filter(t => favSet.has(t.dataset.go)).reverse().forEach(t => grid.prepend(t));
+    });
+    if(typeof applyGamesFilter === 'function') applyGamesFilter();
+    renderDailyMission();
+  }
+  window.__syncGameTilePrefs = syncGameTileFavoritesAndHidden;
+
+  function renderGameManagerList(){
+    const list = $('gmgr-list'); if(!list) return;
+    const q = ($('gmgr-search') ? $('gmgr-search').value : '').trim().toLowerCase();
+    const favSet = new Set(extraData.favs || []);
+    const hidSet = new Set(extraData.hidden || []);
+    const tiles = Array.from(document.querySelectorAll('#games-hub-grid .game-tile')).map(t => ({
+      id: t.dataset.go,
+      ico: (t.querySelector('.gi') || {}).textContent || '🎮',
+      ttl: (t.querySelector('.gt') || {}).textContent || t.dataset.go,
+      age: t.dataset.age || ''
+    }));
+    const filtered = q ? tiles.filter(x => x.ttl.toLowerCase().includes(q) || x.age.includes(q)) : tiles;
+    list.innerHTML = '';
+    filtered.forEach(g => {
+      const isFav = favSet.has(g.id), isHid = hidSet.has(g.id);
+      const row = document.createElement('div');
+      row.className = 'gmgr-row' + (isHid ? ' is-hidden' : '');
+      row.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <span style="font-size:1.35rem">${g.ico}</span>
+          <div style="min-width:0"><div style="font-weight:900;font-size:.86rem">${g.ttl}</div><div style="font-size:.7rem;color:var(--muted)">Umur: ${g.age}</div></div>
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0">
+          <button type="button" class="btn btn-sm ${isFav?'btn-green':''}" data-act="fav">${isFav?'❤️':'🤍'}</button>
+          <button type="button" class="btn btn-sm ${isHid?'btn-red':''}" data-act="hide">${isHid?'🙈':'👁️'}</button>
+        </div>`;
+      row.querySelector('[data-act="fav"]').addEventListener('click', () => {
+        playPop();
+        if(favSet.has(g.id)) extraData.favs = extraData.favs.filter(x => x !== g.id);
+        else extraData.favs.push(g.id);
+        saveExtraData(); syncGameTileFavoritesAndHidden(); renderGameManagerList();
+      });
+      row.querySelector('[data-act="hide"]').addEventListener('click', () => {
+        playPop();
+        if(hidSet.has(g.id)) extraData.hidden = extraData.hidden.filter(x => x !== g.id);
+        else extraData.hidden.push(g.id);
+        saveExtraData(); syncGameTileFavoritesAndHidden(); renderGameManagerList();
+      });
+      list.appendChild(row);
+    });
+  }
+  const openGameMgr = () => { closeModal('modal-settings'); renderGameManagerList(); openModal('modal-game-mgr'); };
+  if($('btn-open-gmgr')) $('btn-open-gmgr').addEventListener('click', () => { playPop(); openGameMgr(); });
+  if($('btn-open-gmgr-hub')) $('btn-open-gmgr-hub').addEventListener('click', () => {
+    playPop(); openParentGate('Urus Kegemaran & Sembunyi Permainan', openGameMgr);
+  });
+  if($('gmgr-search')) $('gmgr-search').addEventListener('input', renderGameManagerList);
+  if($('btn-gmgr-showall')) $('btn-gmgr-showall').addEventListener('click', () => {
+    playPop(); extraData.hidden = []; saveExtraData(); syncGameTileFavoritesAndHidden(); renderGameManagerList();
+    showToast('👁️', 'Semua permainan dipaparkan semula.');
+  });
+  if($('btn-gmgr-clearfav')) $('btn-gmgr-clearfav').addEventListener('click', () => {
+    playPop(); extraData.favs = []; saveExtraData(); syncGameTileFavoritesAndHidden(); renderGameManagerList();
+  });
+
+  // --- J. EXPORT REPORT (WHATSAPP TEXT & PNG CARD) + JSON PROFILE BACKUP ---
+  function buildReportSummaryText(){
+    const p = getActiveProfile() || {name:'Anak 1', avatar:'👦', stars:state.stars||0, stats:emptyStats()};
+    const st = p.stats || emptyStats();
+    const today = stTodayKey();
+    const todayMin = (st.dailyMin && st.dailyMin[today]) || 0;
+    const domLines = DOMAIN_LABELS.map(d => `• ${d.lbl}: ${(st.byDomain && st.byDomain[d.k]) || 0} skor`).join('\n');
+    const topGames = Object.entries(st.byGame || {}).sort((a,b)=>(b[1].plays+b[1].stars)-(a[1].plays+a[1].stars)).slice(0,5)
+      .map(([g,i],idx)=>`${idx+1}. ${g} (${i.plays}× main, ${i.stars}⭐)`).join('\n') || 'Tiada rekod lagi';
+    return `🌱 *LAPORAN KEMAJUAN TUNASCILIK*\nTarikh: ${today}\nProfil: ${p.avatar} ${p.name}\n⭐ Jumlah Bintang: ${p.stars||0}\n🎮 Jumlah Sesi: ${st.plays||0}\n⏱️ Masa Hari Ini: ${todayMin} minit (Keseluruhan: ${st.totalMin||0}m)\n\n🧩 *Domain Kemahiran:*\n${domLines}\n\n🏆 *Top Permainan:*\n${topGames}`;
+  }
+  if($('btn-rep-copy')) $('btn-rep-copy').addEventListener('click', () => {
+    playPop();
+    const txt = buildReportSummaryText();
+    const box = $('rep-share-box');
+    if(box){ box.value = txt; box.style.display = 'block'; box.select(); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(() => showToast('📋', 'Laporan disalin! Sedia ditampal ke WhatsApp.')).catch(() => showToast('📋', 'Teks laporan sedia untuk disalin di kotak bawah.'));
+    } else {
+      try{ document.execCommand('copy'); showToast('📋', 'Laporan disalin untuk WhatsApp!'); }catch(e){ showToast('📋', 'Sila salin teks dari kotak di bawah.'); }
+    }
+  });
+  if($('btn-rep-png')) $('btn-rep-png').addEventListener('click', () => {
+    playPop();
+    const p = getActiveProfile() || {name:'Anak 1', avatar:'👦', stars:state.stars||0, stats:emptyStats()};
+    const st = p.stats || emptyStats();
+    const cv = document.createElement('canvas'); cv.width = 720; cv.height = 820;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#F0FDF4'; ctx.fillRect(0, 0, 720, 820);
+    ctx.fillStyle = '#16A34A'; ctx.fillRect(0, 0, 720, 128);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px sans-serif';
+    ctx.fillText('🌱 Laporan Kemajuan TunasCilik', 36, 58);
+    ctx.font = '700 22px sans-serif';
+    ctx.fillText(`${p.avatar} ${p.name}   •   Tarikh: ${stTodayKey()}`, 36, 100);
+    // KPI boxes
+    const kpis = [
+      ['⭐ Bintang', String(p.stars||0)],
+      ['🎮 Sesi', String(st.plays||0)],
+      ['⏱️ Hari Ini', `${(st.dailyMin&&st.dailyMin[stTodayKey()])||0}m`],
+      ['📅 Jumlah', `${st.totalMin||0}m`]
+    ];
+    kpis.forEach((k, i) => {
+      const x = 36 + i * 165;
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x, 152, 152, 86);
+      ctx.strokeStyle = '#BBF7D0'; ctx.lineWidth = 2; ctx.strokeRect(x, 152, 152, 86);
+      ctx.fillStyle = '#15803D'; ctx.font = '900 28px sans-serif'; ctx.fillText(k[1], x + 16, 198);
+      ctx.fillStyle = '#475569'; ctx.font = '700 16px sans-serif'; ctx.fillText(k[0], x + 16, 224);
+    });
+    // Domain bars
+    ctx.fillStyle = '#0F172A'; ctx.font = '900 22px sans-serif';
+    ctx.fillText('🧩 Pecahan 6 Domain Kemahiran', 36, 286);
+    const maxV = Math.max(5, ...DOMAIN_LABELS.map(d => (st.byDomain && st.byDomain[d.k]) || 0));
+    DOMAIN_LABELS.forEach((d, i) => {
+      const y = 316 + i * 68;
+      const v = (st.byDomain && st.byDomain[d.k]) || 0;
+      ctx.fillStyle = '#1E293B'; ctx.font = '800 18px sans-serif';
+      ctx.fillText(`${d.lbl}`, 36, y);
+      ctx.fillText(`${v} skor`, 610, y);
+      ctx.fillStyle = '#E2E8F0'; ctx.fillRect(36, y + 12, 648, 22);
+      ctx.fillStyle = d.col; ctx.fillRect(36, y + 12, Math.max(8, Math.round((v / maxV) * 648)), 22);
+    });
+    ctx.fillStyle = '#64748B'; ctx.font = '700 16px sans-serif';
+    ctx.fillText('Dijana secara luar talian oleh TunasCilik v1.3.0', 36, 786);
+    try{
+      const url = cv.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url; a.download = `Laporan_TunasCilik_${p.name.replace(/\s+/g,'_')}_${stTodayKey()}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      showToast('🖼️', 'Kad Laporan PNG disimpan!');
+    }catch(e){
+      showToast('ℹ️', 'Gunakan butang Salin Laporan WhatsApp pada peranti ini.');
+    }
+  });
+
+  if($('btn-backup-export')) $('btn-backup-export').addEventListener('click', () => {
+    playPop();
+    const payload = {
+      app: 'TunasCilik',
+      ver: '1.3.0',
+      exportedAt: new Date().toISOString(),
+      state: state,
+      profiles: profilesData,
+      aacCustom: loadCustomAAC(),
+      extra: extraData
+    };
+    const str = JSON.stringify(payload);
+    const box = $('backup-json-box'), applyBtn = $('btn-backup-apply');
+    if(box){ box.value = str; box.style.display = 'block'; box.select(); }
+    if(applyBtn) applyBtn.style.display = 'none';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(str).then(() => showToast('💾', 'Sandaran JSON disalin! Simpan di Nota/WhatsApp.')).catch(() => {});
+    }
+    try{
+      const blob = new Blob([str], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `TunasCilik_Backup_${stTodayKey()}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }catch(e){}
+  });
+  if($('btn-backup-import')) $('btn-backup-import').addEventListener('click', () => {
+    playPop();
+    const box = $('backup-json-box'), applyBtn = $('btn-backup-apply');
+    if(box){ box.value = ''; box.style.display = 'block'; box.focus(); }
+    if(applyBtn) applyBtn.style.display = 'inline-flex';
+  });
+  if($('btn-backup-apply')) $('btn-backup-apply').addEventListener('click', () => {
+    const box = $('backup-json-box');
+    if(!box || !box.value.trim()) return;
+    try{
+      const d = JSON.parse(box.value.trim());
+      if(!d || d.app !== 'TunasCilik') throw new Error('Format tidak sah');
+      if(d.state) Object.assign(state, d.state);
+      saveState();
+      if(d.profiles && Array.isArray(d.profiles.list)){
+        profilesData = d.profiles; saveProfiles();
+      }
+      if(Array.isArray(d.aacCustom)) saveCustomAAC(d.aacCustom);
+      if(d.extra && typeof d.extra === 'object'){
+        extraData = Object.assign(loadExtraData(), d.extra); saveExtraData();
+      }
+      syncSettingsUI(); syncStarsUI(); renderProfilesModal(); syncGameTileFavoritesAndHidden();
+      showToast('✅', 'Sandaran berjaya dipulihkan!');
+      box.style.display = 'none'; $('btn-backup-apply').style.display = 'none';
+    }catch(e){
+      showToast('❌', 'Kod JSON tidak sah. Sila semak semula.');
+    }
+  });
+
+  // --- K. ISLAMIC TOGGLE & BILINGUAL BM/EN UI SYNC ---
+  function applyBilingualUI(){
+    const en = state.lang === 'en';
+    if($('btn-home-lang')) $('btn-home-lang').textContent = en ? '🇬🇧 EN' : '🇲🇾 BM';
+    if($('home-cta-main')) $('home-cta-main').textContent = en ? '🎮 Start Playing (102 Games)' : '🎮 Mula Bermain (102 Permainan)';
+    if($('daily-title')) $('daily-title').textContent = en ? '🎯 10-Min Daily Mission' : '🎯 Misi Harian 10 Minit';
+    if($('sp-ttl-taman')) $('sp-ttl-taman').textContent = en ? 'Star Garden' : 'Taman Bintang';
+    if($('sp-ttl-pelekat')) $('sp-ttl-pelekat').textContent = en ? 'Sticker Book' : 'Buku Pelekat';
+    if($('sp-ttl-ft')) $('sp-ttl-ft').textContent = en ? 'First → Then' : 'Mula → Kemudian';
+    if($('sp-ttl-speech')) $('sp-ttl-speech').textContent = en ? 'Speech Therapy' : 'Terapi Pertuturan';
+    if($('sp-ttl-bedtime')) $('sp-ttl-bedtime').textContent = en ? 'Bedtime Mode' : 'Mod Tidur';
+    if($('home-feel-q')) $('home-feel-q').textContent = en ? 'How do you feel today?' : 'Bagaimana rasa hari ini?';
+    if($('aac-hdr-ttl')) $('aac-hdr-ttl').textContent = en ? '💬 AAC / PECS Voice Board' : '💬 Papan Suara AAC / PECS';
+    if($('aac-hdr-sub')) $('aac-hdr-sub').textContent = en ? 'Combine 2–3 cards to build a sentence!' : 'Gabung 2–3 kad untuk bina ayat!';
+    if($('card-islamik')) $('card-islamik').style.display = state.islamicMode !== false ? 'flex' : 'none';
+    renderDailyMission();
+    renderCalmNature();
+    if(currentView === 'aac') initAAC();
+    if(currentView === 'taman') initTaman();
+    if(currentView === 'firstthen') initFirstThen();
+    if(currentView === 'speech') initSpeech();
+  }
+  window.__applyBilingualUI = applyBilingualUI;
+
+  if($('set-islamic')) $('set-islamic').addEventListener('click', () => {
+    state.islamicMode = !(state.islamicMode !== false);
+    saveState(); syncSettingsUI(); applyBilingualUI(); playPop();
+  });
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+    state.lang = b.dataset.lang === 'en' ? 'en' : 'ms';
+    saveState(); syncSettingsUI(); applyBilingualUI(); playPop();
+    showToast('🌍', state.lang === 'en' ? 'Switched to English (Basic Mode)' : 'Ditukar ke Bahasa Melayu');
+  }));
+  if($('btn-home-lang')) $('btn-home-lang').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'ms' : 'en';
+    saveState(); syncSettingsUI(); applyBilingualUI(); playPop();
+    showToast('🌍', state.lang === 'en' ? 'English Mode Active' : 'Mod Bahasa Melayu Aktif');
+  });
+
+  // Teka Bunyi mode toggle (Words vs Real Nature/Instrument MP3s)
+  document.querySelectorAll('[data-dmode]').forEach(b => b.addEventListener('click', () => {
+    playPop();
+    window.__dengarMode = b.dataset.dmode === 'real' ? 'real' : 'word';
+    document.querySelectorAll('[data-dmode]').forEach(x => x.classList.toggle('active', x === b));
+    initDengar();
+  }));
+
+  // Cleanup all v1.3.0 timers when leaving views or locking screen
+  window.__stopV130Timers = () => {
+    stopFtTimer();
+    stopNatureLoop();
+    document.body.classList.remove('bedtime-dim');
+  };
+
+  // Bootstrap v1.3.0 UI on load
+  syncGameTileFavoritesAndHidden();
+  applyBilingualUI();
+
   // Responsive redraw on resize / orientation change across ALL active canvases
   let resizeDebounce = null;
   function handleResponsiveRedraw(){
@@ -16939,6 +18426,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(currentView === 'jejakot' && typeof drawJejakOt === 'function') drawJejakOt();
     if(currentView === 'botol' && typeof initBotol === 'function') initBotol();
     if(currentView === 'gunting' && typeof drawGunting === 'function') drawGunting();
+    if(currentView === 'islamik' && islTab === 'trace') drawHijCanvas();
   }
   window.addEventListener('resize', () => {
     clearTimeout(resizeDebounce);

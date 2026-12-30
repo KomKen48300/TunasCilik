@@ -1,10 +1,10 @@
 {
-  "otaVersion": 10,
+  "otaVersion": 11,
   "minApkVersionCode": 7,
-  "versionName": "1.3.0",
+  "versionName": "1.3.1",
   "apkUrl": "https://github.com/KomKen48300/TunasCilik/raw/main/dist/TunasCilik.apk",
   "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
-  "htmlSha256": "d7b5c67aa3194893d7401c99d63284e969fe0692cdc458e3070da44883232806",
+  "htmlSha256": "fd0e4b5336c00fccd3edae46e2de2d0159ec04d2bb552727f13aa1c2d77befd9",
   "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
   "sounds": [
     "bee",
@@ -45,5 +45,5 @@
     "veh_ship",
     "veh_train"
   ],
-  "notes": "Keluaran Mega v1.3.0: Taman Bintang, Misi Harian 10 Minit, Buku Pelekat, Mula->Kemudian, Jalur Ayat PECS, Modul Islamik (Hijaiyah & Doa), Terapi Pertuturan, Mod Tidur, +12 Bunyi Alam/Muzik Sebenar, Pin Kegemaran, Eksport Laporan & Dwibahasa BM/BI!"
+  "notes": "Puzzle Gambar: contoh gambar kini terpapar terus di dalam setiap kotak suai puzzle & sentiasa aktif untuk semua tahap kesukaran!"
 }

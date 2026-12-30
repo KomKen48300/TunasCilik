@@ -237,8 +237,11 @@ body.kid-simple .choice-btn .ce{font-size:3.1rem}
   width:100%;max-width:340px;aspect-ratio:1/1;margin:0 auto;
   display:grid;gap:2px;background:#CBD5E1;border:2px solid var(--brown);border-radius:12px;overflow:hidden;position:relative;
 }
-.puz-cell{background:#F1F5F9;position:relative;overflow:hidden;min-width:0;min-height:0}
-.puz-cell.filled canvas{width:100%;height:100%;display:block}
+.puz-cell{background:#F8FAFC;position:relative;overflow:hidden;min-width:0;min-height:0}
+.puz-cell canvas.puz-ghost{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.38;filter:saturate(.85);pointer-events:none;transition:opacity .2s ease}
+.puzzle-board.hide-guide .puz-cell canvas.puz-ghost{opacity:0}
+.puz-cell.puz-wrong::after{content:'';position:absolute;inset:0;background:rgba(239,68,68,.38);border:2px solid #EF4444;pointer-events:none;z-index:3}
+.puz-cell.filled canvas{position:relative;z-index:2;width:100%;height:100%;display:block}
 .puz-tray-col{display:flex;flex-direction:column;gap:6px;min-width:0}
 .puz-tray{
   display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:flex-start;
@@ -1576,7 +1579,7 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-sm" data-go="games">← Kembali</button>
         <span class="mod-title">🧩 Puzzle Gambar</span>
         <div style="display:flex;gap:6px">
-          <button type="button" class="btn btn-blue btn-sm" id="btn-puz-preview">👁️ Contoh</button>
+          <button type="button" class="btn btn-green btn-sm" id="btn-puz-preview">👁️ Contoh: Hidup</button>
           <button type="button" class="btn btn-orange btn-sm" id="btn-puz-reset">🔄 Semula</button>
         </div>
       </div>
@@ -1591,7 +1594,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
           <button type="button" class="chip" data-puzimg="ladang">🌻 Ladang</button>
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center" id="puz-size-row"></div>
-        <div id="puz-preview-box" style="display:none;text-align:center"><canvas id="puz-preview-canvas" width="160" height="160" style="border-radius:10px;border:2px solid var(--brown)"></canvas></div>
         <div class="puzzle-layout">
           <div id="puz-board" class="puzzle-board"></div>
           <div class="puz-tray-col">
@@ -3867,7 +3869,7 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
     </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.3.0)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.3.1)</small></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -5124,8 +5126,18 @@ function buildPuzzleSourceCanvas(theme){
   }
   return c;
 }
+let puzShowGuide = true;
+function syncPuzGuideUI(){
+  const board = $('puz-board'), btn = $('btn-puz-preview');
+  if(board) board.classList.toggle('hide-guide', !puzShowGuide);
+  if(btn){
+    btn.textContent = puzShowGuide ? '👁️ Contoh: Hidup' : '👁️ Contoh: Mati';
+    btn.className = 'btn btn-sm ' + (puzShowGuide ? 'btn-green' : 'btn-blue');
+  }
+}
 function initPuzzle(){
   clearAutoNext();
+  puzShowGuide = true;
   document.querySelectorAll('[data-puzimg]').forEach(b => b.classList.toggle('active', b.dataset.puzimg === puzImg));
   const sr = $('puz-size-row'); sr.innerHTML = '';
   for(let n=2;n<=8;n++){
@@ -5135,12 +5147,11 @@ function initPuzzle(){
     sr.appendChild(b);
   }
   const src = buildPuzzleSourceCanvas(puzImg);
-  const pc = $('puz-preview-canvas');
-  if(pc){ const px = pc.getContext('2d'); px.clearRect(0,0,160,160); px.drawImage(src,0,0,160,160); }
   const board = $('puz-board'), tray = $('puz-tray');
   board.innerHTML = ''; tray.innerHTML = '';
   board.style.gridTemplateColumns = `repeat(${puzN},1fr)`;
   board.style.gridTemplateRows = `repeat(${puzN},1fr)`;
+  syncPuzGuideUI();
   tray.scrollTop = 0;
   const scrollRow = $('puz-scroll-row');
   if(scrollRow) scrollRow.style.display = puzN >= 5 ? 'flex' : 'none';
@@ -5148,8 +5159,15 @@ function initPuzzle(){
   const total = puzN * puzN, cellSrc = 360 / puzN;
   const pieces = [];
   for(let i=0;i<total;i++){
+    const cr = Math.floor(i / puzN), cc = i % puzN;
     const cell = document.createElement('div');
     cell.className = 'puz-cell drop-zone'; cell.dataset.pidx = String(i);
+    // In-cell translucent example guide so child sees exact picture inside every box
+    const ghostCv = document.createElement('canvas');
+    ghostCv.className = 'puz-ghost';
+    ghostCv.width = 90; ghostCv.height = 90;
+    ghostCv.getContext('2d').drawImage(src, cc*cellSrc, cr*cellSrc, cellSrc, cellSrc, 0, 0, 90, 90);
+    cell.appendChild(ghostCv);
     board.appendChild(cell);
     pieces.push(i);
   }
@@ -5166,6 +5184,7 @@ function initPuzzle(){
       startCustomDrag(e, wrap, '#puz-board .puz-cell:not(.filled)', {idx, wrap, cv}, (pl, zone) => {
         if(Number(zone.dataset.pidx) === pl.idx){
           playPop(); zone.classList.add('filled');
+          zone.innerHTML = '';
           const placedCv = document.createElement('canvas'); placedCv.width = 90; placedCv.height = 90;
           placedCv.getContext('2d').drawImage(pl.cv, 0, 0);
           zone.appendChild(placedCv);
@@ -5181,8 +5200,8 @@ function initPuzzle(){
             });
           }
         } else {
-          playTone(230,0.12); zone.style.background = '#FFCDD2';
-          setTimeout(()=>zone.style.background = '', 320);
+          playTone(230,0.12); zone.classList.add('puz-wrong');
+          setTimeout(()=>zone.classList.remove('puz-wrong'), 340);
         }
       });
     });
@@ -15844,7 +15863,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-puzimg]').forEach(b => b.addEventListener('click', ()=>{ puzImg = b.dataset.puzimg; playPop(); initPuzzle(); }));
   $('btn-puz-reset').addEventListener('click', ()=>{ playPop(); initPuzzle(); });
   $('btn-puz-preview').addEventListener('click', ()=>{
-    const pb = $('puz-preview-box'); pb.style.display = pb.style.display==='none' ? 'block' : 'none';
+    playPop();
+    puzShowGuide = !puzShowGuide;
+    syncPuzGuideUI();
   });
   $('btn-puz-up').addEventListener('click', ()=>{ $('puz-tray').scrollBy({top:-140, behavior:'smooth'}); });
   $('btn-puz-down').addEventListener('click', ()=>{ $('puz-tray').scrollBy({top:140, behavior:'smooth'}); });

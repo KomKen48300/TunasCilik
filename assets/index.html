@@ -920,6 +920,31 @@ body.in-game #app-shell{padding-bottom:calc(18px + env(safe-area-inset-bottom,0p
   .lampu-grid,.gear-grid,.gaze-grid,.popit-board,.rel-board{max-width:420px}
   .bottom-nav{max-width:640px;left:50%;transform:translateX(-50%);border-radius:22px 22px 0 0;border-left:1.5px solid var(--border);border-right:1.5px solid var(--border)}
 }
+/* Pemasa Masa Skrin 2 Jam & Sekatan Penuh Ibu Bapa */
+.timer-pill{font-size:.82rem;font-weight:900;background:#E8F5E9;color:#1B5E20;border:1.5px solid #A5D6A7;padding:5px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.timer-pill.warn{background:#FEF3C7;color:#92400E;border-color:#F59E0B}
+.timer-pill.hidden{display:none !important}
+body.screen-locked{overflow:hidden !important;touch-action:none}
+#screentime-lock{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;background:linear-gradient(160deg,#0F172A 0%,#1E3A5F 52%,#14532D 100%);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#screentime-lock.open{display:flex}
+.st-card{width:100%;max-width:410px;background:#FFFFFF;color:#0F172A;border-radius:28px;padding:20px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center;display:flex;flex-direction:column;gap:12px}
+.st-moon{font-size:3.2rem;line-height:1}
+.st-title{font-size:1.28rem;font-weight:900;color:#1B5E20;line-height:1.25}
+.st-sub{font-size:.9rem;color:#475569;font-weight:700;line-height:1.4}
+.st-gate{background:#F1F5F9;border:2px solid #CBD5E1;border-radius:20px;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.st-gate-hdr{font-size:.82rem;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:.3px}
+.st-math-q{font-size:1.65rem;font-weight:900;color:#0F172A;background:#FFFFFF;border:2px solid #93C5FD;border-radius:16px;padding:10px 12px;letter-spacing:1px}
+.st-ans-box{min-height:48px;font-size:1.55rem;font-weight:900;color:#1E40AF;background:#EFF6FF;border:2.5px solid #3B82F6;border-radius:14px;display:flex;align-items:center;justify-content:center;letter-spacing:2px}
+.st-ans-box.err{border-color:#EF4444;background:#FEF2F2;color:#B91C1C;animation:stShake .35s ease}
+@keyframes stShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.st-err-msg{min-height:18px;font-size:.8rem;font-weight:800;color:#DC2626}
+.st-ext-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.st-ext-btn{flex:1;min-width:86px;padding:8px 6px;border-radius:12px;border:2px solid #CBD5E1;background:#FFFFFF;color:#334155;font-weight:900;font-size:.82rem;cursor:pointer}
+.st-ext-btn.active{background:#DCFCE7;border-color:#16A34A;color:#166534}
+.st-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st-key{min-height:48px;border-radius:14px;border:2px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:1.25rem;font-weight:900;cursor:pointer;box-shadow:0 2px 0 #CBD5E1}
+.st-key.fn{background:#E2E8F0;color:#334155;font-size:1.05rem}
+.st-submit-btn{width:100%;min-height:50px;border-radius:16px;border:none;background:linear-gradient(135deg,#16A34A,#15803D);color:#FFFFFF;font-size:1.02rem;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,.32)}
 </style>
 </head>
 <body>
@@ -930,6 +955,7 @@ body.in-game #app-shell{padding-bottom:calc(18px + env(safe-area-inset-bottom,0p
   <header class="top-bar">
     <div class="brand">🌱 TunasCilik</div>
     <div class="top-actions">
+      <span class="timer-pill" id="top-timer-pill" aria-label="Baki Masa Skrin">⏱️ <span id="top-timer-txt">2:00:00</span></span>
       <button type="button" class="top-pill star-pill" id="btn-top-stars" aria-label="Bintang">⭐ <span id="star-count">0</span></button>
       <button type="button" class="top-pill" id="btn-open-theme" aria-label="Tema">🎨</button>
       <button type="button" class="top-pill" id="btn-open-settings" aria-label="Tetapan">⚙️</button>
@@ -3229,9 +3255,19 @@ body.in-game #app-shell{padding-bottom:calc(18px + env(safe-area-inset-bottom,0p
     <div class="setting-row"><span>🧸 Mod Ringkas (Ikon Besar)</span><button type="button" class="btn btn-sm" id="set-kidmode">Mati</button></div>
     <div class="setting-row"><span>🐢 Kurangkan Animasi</span><button type="button" class="btn btn-sm" id="set-rm">Mati</button></div>
     <div class="setting-row"><span>⏭️ Auto ke Peringkat Seterusnya</span><button type="button" class="btn btn-sm btn-green" id="set-auto">Hidup</button></div>
+    <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span>⏱️ Pemasa Masa Skrin (2 Jam)</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn btn-sm btn-green" id="set-screentimer">Aktif</button>
+          <button type="button" class="btn btn-sm" id="btn-timer-reset" title="Set semula 2 jam">🔄 2j</button>
+        </div>
+      </div>
+      <div id="timer-setting-info" style="font-size:.78rem;color:var(--muted);line-height:1.35">Aktif • Baki masa: 2j 00m</div>
+    </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.1.1)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.1.2)</small></span>
         <div style="display:flex;gap:6px">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -3240,6 +3276,41 @@ body.in-game #app-shell{padding-bottom:calc(18px + env(safe-area-inset-bottom,0p
       <div id="ota-status-msg" style="font-size:.78rem;color:var(--muted);line-height:1.35">Automatik menyemak kemaskini apabila ada Internet.</div>
     </div>
     <button type="button" class="btn btn-red btn-sm" id="btn-reset-all" style="margin-top:6px">🗑️ Set Semula Bintang &amp; Kemajuan</button>
+  </div>
+</div>
+
+<!-- FULL-SCREEN LOCK OVERLAY: PEMASA MASA SKRIN 2 JAM -->
+<div id="screentime-lock" role="dialog" aria-modal="true" aria-labelledby="st-lock-title">
+  <div class="st-card">
+    <div class="st-moon">🌙</div>
+    <div class="st-title" id="st-lock-title">Masa Skrin 2 Jam Sudah Tamat</div>
+    <div class="st-sub">Jom rehatkan mata, minum air, atau bermain aktiviti luar dahulu ya! 🌿</div>
+    <div class="st-gate">
+      <div class="st-gate-hdr">🔐 Ibu Bapa: Jawab Soalan Matematik untuk Teruskan</div>
+      <div class="st-math-q" id="st-math-q">7 × 8 = ?</div>
+      <div class="st-ans-box" id="st-ans-display">?</div>
+      <div class="st-err-msg" id="st-err-msg"></div>
+      <div class="st-ext-row" id="st-ext-row">
+        <button type="button" class="st-ext-btn" data-st-ext="1800">+30 Minit</button>
+        <button type="button" class="st-ext-btn" data-st-ext="3600">+1 Jam</button>
+        <button type="button" class="st-ext-btn active" data-st-ext="7200">+2 Jam</button>
+      </div>
+      <div class="st-keypad" id="st-keypad">
+        <button type="button" class="st-key" data-st-key="1">1</button>
+        <button type="button" class="st-key" data-st-key="2">2</button>
+        <button type="button" class="st-key" data-st-key="3">3</button>
+        <button type="button" class="st-key" data-st-key="4">4</button>
+        <button type="button" class="st-key" data-st-key="5">5</button>
+        <button type="button" class="st-key" data-st-key="6">6</button>
+        <button type="button" class="st-key" data-st-key="7">7</button>
+        <button type="button" class="st-key" data-st-key="8">8</button>
+        <button type="button" class="st-key" data-st-key="9">9</button>
+        <button type="button" class="st-key fn" data-st-key="C">Padam</button>
+        <button type="button" class="st-key" data-st-key="0">0</button>
+        <button type="button" class="st-key fn" data-st-key="BS">⌫</button>
+      </div>
+      <button type="button" class="st-submit-btn" id="btn-st-unlock">✅ Sahkan &amp; Teruskan</button>
+    </div>
   </div>
 </div>
 
@@ -14600,6 +14671,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Android hardware/gesture Back button handler
   window.handleAndroidBack = () => {
+    if(screenTimer && screenTimer.locked) return 'exit';
     const openModals = document.querySelectorAll('.modal-backdrop.open');
     if(openModals.length){
       openModals.forEach(m => closeModal(m.id));
@@ -14621,6 +14693,286 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     showView('games');
     return 'handled';
+  };
+
+  // =========================================================
+  // PEMASA MASA SKRIN 2 JAM + GERBANG MATEMATIK IBU BAPA
+  // =========================================================
+  const SCREEN_TIMER_KEY = 'tb_screentimer_v1';
+  const SCREEN_TIMER_LIMIT_SEC = 7200; // 2 jam (7200 saat)
+  const screenTimer = {
+    enabled: true,
+    remainingSec: SCREEN_TIMER_LIMIT_SEC,
+    locked: false,
+    lastDate: '',
+    warned5m: false
+  };
+  let stCurrentMath = { text: '7 × 8 = ?', answer: 56 };
+  let stInputVal = '';
+  let stExtendSec = SCREEN_TIMER_LIMIT_SEC;
+  let stTickSaveCounter = 0;
+
+  function stTodayKey(){
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${m}-${day}`;
+  }
+  function formatTimerClock(sec){
+    const s = Math.max(0, Math.floor(sec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    return `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+  function formatTimerMalay(sec){
+    const s = Math.max(0, Math.floor(sec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    if(h > 0) return `${h}j ${String(m).padStart(2, '0')}m`;
+    if(m > 0) return `${m}m ${String(s % 60).padStart(2, '0')}s`;
+    return `${s} saat`;
+  }
+  function saveScreenTimer(){
+    try{
+      localStorage.setItem(SCREEN_TIMER_KEY, JSON.stringify({
+        enabled: !!screenTimer.enabled,
+        remainingSec: Math.max(0, Math.floor(screenTimer.remainingSec)),
+        locked: !!screenTimer.locked,
+        lastDate: screenTimer.lastDate || stTodayKey(),
+        warned5m: !!screenTimer.warned5m
+      }));
+    }catch(e){}
+  }
+  function loadScreenTimer(){
+    const today = stTodayKey();
+    try{
+      const raw = JSON.parse(localStorage.getItem(SCREEN_TIMER_KEY) || 'null');
+      if(raw && typeof raw === 'object'){
+        screenTimer.enabled = typeof raw.enabled === 'boolean' ? raw.enabled : true;
+        if(raw.lastDate === today){
+          screenTimer.remainingSec = typeof raw.remainingSec === 'number'
+            ? Math.max(0, Math.min(SCREEN_TIMER_LIMIT_SEC, Math.floor(raw.remainingSec)))
+            : SCREEN_TIMER_LIMIT_SEC;
+          screenTimer.locked = !!raw.locked || (screenTimer.enabled && screenTimer.remainingSec <= 0);
+          screenTimer.warned5m = !!raw.warned5m;
+        } else {
+          // Hari baharu: set semula 2 jam secara automatik
+          screenTimer.remainingSec = SCREEN_TIMER_LIMIT_SEC;
+          screenTimer.locked = false;
+          screenTimer.warned5m = false;
+        }
+      }
+    }catch(e){}
+    screenTimer.lastDate = today;
+    saveScreenTimer();
+  }
+  function generateParentMathQ(){
+    const type = Math.floor(Math.random() * 3);
+    let a, b, text, answer;
+    if(type === 0){
+      a = 6 + Math.floor(Math.random() * 4); // 6..9
+      b = 4 + Math.floor(Math.random() * 6); // 4..9
+      text = `${a} × ${b} = ?`;
+      answer = a * b;
+    } else if(type === 1){
+      a = 15 + Math.floor(Math.random() * 35); // 15..49
+      b = 14 + Math.floor(Math.random() * 26); // 14..39
+      text = `${a} + ${b} = ?`;
+      answer = a + b;
+    } else {
+      a = 45 + Math.floor(Math.random() * 45); // 45..89
+      b = 13 + Math.floor(Math.random() * 24); // 13..36
+      text = `${a} − ${b} = ?`;
+      answer = a - b;
+    }
+    stCurrentMath = { text, answer };
+    stInputVal = '';
+    if($('st-math-q')) $('st-math-q').textContent = text;
+    if($('st-ans-display')){
+      $('st-ans-display').textContent = '?';
+      $('st-ans-display').classList.remove('err');
+    }
+  }
+  function syncScreenTimerUI(){
+    const pill = $('top-timer-pill'), txt = $('top-timer-txt');
+    if(pill && txt){
+      pill.classList.toggle('hidden', !screenTimer.enabled);
+      pill.classList.toggle('warn', screenTimer.enabled && screenTimer.remainingSec <= 600);
+      txt.textContent = formatTimerClock(screenTimer.remainingSec);
+    }
+    const setBtn = $('set-screentimer'), info = $('timer-setting-info'), rstBtn = $('btn-timer-reset');
+    if(setBtn){
+      setBtn.textContent = screenTimer.enabled ? 'Aktif' : 'Nyahaktif';
+      setBtn.className = 'btn btn-sm' + (screenTimer.enabled ? ' btn-green' : '');
+    }
+    if(rstBtn){
+      rstBtn.style.display = screenTimer.enabled ? 'inline-flex' : 'none';
+    }
+    if(info){
+      info.textContent = screenTimer.enabled
+        ? `Aktif • Baki masa hari ini: ${formatTimerMalay(screenTimer.remainingSec)}`
+        : 'Nyahaktif • Tiada had masa skrin buat masa ini.';
+    }
+  }
+  function stopAllActiveMediaForLock(){
+    clearAutoNext(); cleanupActiveDrag(); cleanupSuaiLine(); cancelWriteAuto();
+    stopCalmLoop(); clearMemTimer(); stopMuzikDemo(); stopRentakDemo();
+    stopHartaTimer(); stopSentuhLoop(); stopNafasHold(); stopLampuTimers();
+    stopBotolLoop(); stopTuangHold(); stopIntipTimers(); cleanupLaluanDrag();
+    cleanupTitikDrag(); stopBuihLoop(); stopSimonTimers();
+    stopAnimalAudio(); stopSpeech();
+    document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
+  }
+  function activateScreenTimeLock(announce){
+    screenTimer.locked = true;
+    screenTimer.remainingSec = 0;
+    saveScreenTimer();
+    stopAllActiveMediaForLock();
+    generateParentMathQ();
+    if($('st-err-msg')) $('st-err-msg').textContent = '';
+    document.body.classList.add('screen-locked');
+    if($('screentime-lock')) $('screentime-lock').classList.add('open');
+    syncScreenTimerUI();
+    if(announce){
+      speakText('Masa skrin dua jam sudah tamat. Jom rehat dahulu ya.');
+    }
+  }
+  function unlockScreenTime(addSeconds){
+    screenTimer.locked = false;
+    screenTimer.remainingSec = Math.max(60, addSeconds || SCREEN_TIMER_LIMIT_SEC);
+    screenTimer.warned5m = screenTimer.remainingSec <= 300;
+    screenTimer.lastDate = stTodayKey();
+    saveScreenTimer();
+    document.body.classList.remove('screen-locked');
+    if($('screentime-lock')) $('screentime-lock').classList.remove('open');
+    syncScreenTimerUI();
+    playSuccess();
+    showToast('🔓', `Pemasa diteruskan (${formatTimerMalay(screenTimer.remainingSec)})!`);
+  }
+  function submitParentMath(){
+    const disp = $('st-ans-display'), errEl = $('st-err-msg');
+    if(stInputVal === ''){
+      if(errEl) errEl.textContent = 'Sila masukkan jawapan terlebih dahulu.';
+      return;
+    }
+    if(Number(stInputVal) === stCurrentMath.answer){
+      if(errEl) errEl.textContent = '';
+      unlockScreenTime(stExtendSec);
+    } else {
+      playTone(220, 0.14);
+      if(errEl) errEl.textContent = '❌ Jawapan kurang tepat. Cuba soalan baharu.';
+      if(disp){
+        disp.classList.remove('err');
+        void disp.offsetWidth;
+        disp.classList.add('err');
+      }
+      setTimeout(() => generateParentMathQ(), 520);
+    }
+  }
+
+  // Bind Settings & Parent Math Gate events
+  if($('set-screentimer')){
+    $('set-screentimer').addEventListener('click', () => {
+      playPop();
+      screenTimer.enabled = !screenTimer.enabled;
+      if(!screenTimer.enabled){
+        screenTimer.locked = false;
+        document.body.classList.remove('screen-locked');
+        if($('screentime-lock')) $('screentime-lock').classList.remove('open');
+        showToast('⏱️', 'Pemasa masa skrin dinyahaktifkan.');
+      } else {
+        if(screenTimer.remainingSec <= 0) screenTimer.remainingSec = SCREEN_TIMER_LIMIT_SEC;
+        screenTimer.locked = false;
+        showToast('⏱️', `Pemasa masa skrin diaktifkan (${formatTimerMalay(screenTimer.remainingSec)}).`);
+      }
+      saveScreenTimer();
+      syncScreenTimerUI();
+    });
+  }
+  if($('btn-timer-reset')){
+    $('btn-timer-reset').addEventListener('click', () => {
+      playPop();
+      screenTimer.remainingSec = SCREEN_TIMER_LIMIT_SEC;
+      screenTimer.locked = false;
+      screenTimer.warned5m = false;
+      screenTimer.lastDate = stTodayKey();
+      saveScreenTimer();
+      syncScreenTimerUI();
+      showToast('🔄', 'Pemasa diset semula kepada 2 jam penuh!');
+    });
+  }
+  document.querySelectorAll('[data-st-ext]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playPop();
+      stExtendSec = Number(btn.dataset.stExt) || SCREEN_TIMER_LIMIT_SEC;
+      document.querySelectorAll('[data-st-ext]').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+  document.querySelectorAll('[data-st-key]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playPop();
+      const k = btn.dataset.stKey;
+      if($('st-err-msg')) $('st-err-msg').textContent = '';
+      if(k === 'C'){
+        stInputVal = '';
+      } else if(k === 'BS'){
+        stInputVal = stInputVal.slice(0, -1);
+      } else if(stInputVal.length < 3){
+        stInputVal += k;
+      }
+      if($('st-ans-display')){
+        $('st-ans-display').textContent = stInputVal || '?';
+        $('st-ans-display').classList.remove('err');
+      }
+    });
+  });
+  if($('btn-st-unlock')){
+    $('btn-st-unlock').addEventListener('click', () => submitParentMath());
+  }
+
+  loadScreenTimer();
+  syncScreenTimerUI();
+  if(screenTimer.enabled && (screenTimer.locked || screenTimer.remainingSec <= 0)){
+    activateScreenTimeLock(false);
+  }
+  setInterval(() => {
+    if(!screenTimer.enabled || screenTimer.locked || document.hidden) return;
+    const today = stTodayKey();
+    if(screenTimer.lastDate && screenTimer.lastDate !== today){
+      screenTimer.lastDate = today;
+      screenTimer.remainingSec = SCREEN_TIMER_LIMIT_SEC;
+      screenTimer.warned5m = false;
+      saveScreenTimer();
+      syncScreenTimerUI();
+      return;
+    }
+    if(screenTimer.remainingSec > 0){
+      screenTimer.remainingSec -= 1;
+      syncScreenTimerUI();
+      stTickSaveCounter++;
+      if(stTickSaveCounter >= 5){
+        stTickSaveCounter = 0;
+        saveScreenTimer();
+      }
+      if(screenTimer.remainingSec === 300 && !screenTimer.warned5m){
+        screenTimer.warned5m = true;
+        saveScreenTimer();
+        showToast('⏱️', 'Masa skrin tinggal 5 minit lagi ya!');
+        speakText('Masa bermain tinggal lima minit lagi ya.');
+      }
+      if(screenTimer.remainingSec <= 0){
+        activateScreenTimeLock(true);
+      }
+    }
+  }, 1000);
+  document.addEventListener('visibilitychange', () => { saveScreenTimer(); });
+  window.addEventListener('pagehide', () => { saveScreenTimer(); });
+
+  // Expose safe testing hook for automated audit
+  window.__tunascilikTimer = {
+    getState: () => ({ ...screenTimer, mathQ: stCurrentMath.text }),
+    formatClock: formatTimerClock
   };
 
   // Child-Safe Multi-Hand / Multi-Finger Fast-Tap Touch Engine

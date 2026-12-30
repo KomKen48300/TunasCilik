@@ -1,8 +1,8 @@
 {
-  "otaVersion": 3,
-  "versionName": "1.1.1",
+  "otaVersion": 4,
+  "versionName": "1.1.2",
   "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
-  "htmlSha256": "64c68f816530b72b9a51aef9061f9680be4d45587c43024fdf22ad8b570970e2",
+  "htmlSha256": "d4e9ed575f6aecd5f4f9014d23c68f7ea032acafb4dd512e88046e93f781a80b",
   "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
   "sounds": [
     "bee",
@@ -22,5 +22,5 @@
     "snake",
     "tiger"
   ],
-  "notes": "Sentuhan multi-jari lebih responsif + sembunyikan menu tab bawah semasa bermain"
+  "notes": "Pemasa masa skrin 2 jam dengan sekatan penuh, kawalan Aktif/Nyahaktif & soalan matematik ibu bapa"
 }

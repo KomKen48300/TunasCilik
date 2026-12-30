@@ -1,10 +1,10 @@
 {
-  "otaVersion": 7,
+  "otaVersion": 8,
   "minApkVersionCode": 7,
-  "versionName": "1.2.0",
+  "versionName": "1.2.1",
   "apkUrl": "https://github.com/KomKen48300/TunasCilik/raw/main/dist/TunasCilik.apk",
   "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
-  "htmlSha256": "6645ca04ffa3d2e063abefa001d32ab6ae6d189465d77d36cef90e680655191b",
+  "htmlSha256": "db6f3edf2673f60508919bc240e0dcd1528474714d628b61ec50c5cc7a435212",
   "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
   "sounds": [
     "bee",
@@ -33,5 +33,5 @@
     "veh_ship",
     "veh_train"
   ],
-  "notes": "v1.2.0: Gerbang Ibu Bapa, Profil Anak, Laporan Kemajuan, Editor Kad AAC, Kawalan Sensori/Haptic/Orientasi, 9 Bunyi Kenderaan & Ikon Adaptif"
+  "notes": "Soalan matematik gerbang Tetapan dipermudah (tambah & tolak nombor kecil sahaja)"
 }

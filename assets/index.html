@@ -3387,7 +3387,7 @@ body.screen-locked{overflow:hidden !important;touch-action:none}
     </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.2.0)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.2.1)</small></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -3408,7 +3408,7 @@ body.screen-locked{overflow:hidden !important;touch-action:none}
       <button type="button" class="btn btn-sm" data-close-modal="modal-parent-gate">✕</button>
     </div>
     <div style="font-size:.84rem;color:#475569;font-weight:700" id="pg-subtitle">Jawab soalan matematik mudah untuk masuk ke kawalan ibu bapa.</div>
-    <div class="st-math-q" id="pg-math-q">8 × 7 = ?</div>
+    <div class="st-math-q" id="pg-math-q">4 + 5 = ?</div>
     <div class="st-ans-box" id="pg-ans-display">?</div>
     <div class="st-err-msg" id="pg-err-msg"></div>
     <div class="st-keypad">
@@ -15469,15 +15469,24 @@ document.addEventListener('DOMContentLoaded', () => {
   // v1.2.0: GERBANG IBU BAPA, PROFIL ANAK, LAPORAN, AAC EDITOR & SENSORI
   // =========================================================
   // 1. Reusable Parent Math Gate (protects Settings, Profiles, Report, AAC Editor)
-  let pgMath = { text: '8 × 7 = ?', answer: 56 };
+  let pgMath = { text: '4 + 5 = ?', answer: 9 };
   let pgInput = '';
   let pgOnPass = null;
   function genGateMath(){
-    const t = Math.floor(Math.random() * 3);
+    const isAdd = Math.random() < 0.5;
     let a, b, text, answer;
-    if(t === 0){ a = 6 + Math.floor(Math.random()*4); b = 4 + Math.floor(Math.random()*6); text = `${a} × ${b} = ?`; answer = a * b; }
-    else if(t === 1){ a = 16 + Math.floor(Math.random()*34); b = 15 + Math.floor(Math.random()*25); text = `${a} + ${b} = ?`; answer = a + b; }
-    else { a = 48 + Math.floor(Math.random()*42); b = 14 + Math.floor(Math.random()*24); text = `${a} − ${b} = ?`; answer = a - b; }
+    if(isAdd){
+      a = 2 + Math.floor(Math.random() * 8); // 2..9
+      b = 2 + Math.floor(Math.random() * 8); // 2..9
+      text = `${a} + ${b} = ?`;
+      answer = a + b;
+    } else {
+      a = 6 + Math.floor(Math.random() * 10); // 6..15
+      const maxB = Math.min(9, a - 2);
+      b = 2 + Math.floor(Math.random() * Math.max(1, maxB - 1)); // 2..maxB
+      text = `${a} − ${b} = ?`;
+      answer = a - b;
+    }
     pgMath = { text, answer };
     pgInput = '';
     if($('pg-math-q')) $('pg-math-q').textContent = text;

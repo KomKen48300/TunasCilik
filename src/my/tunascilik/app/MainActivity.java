@@ -46,8 +46,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
-    private static final int BUNDLED_OTA_VERSION = 2;
-    private static final String BUNDLED_VERSION_NAME = "1.1.0";
+    private static final int BUNDLED_OTA_VERSION = 3;
+    private static final String BUNDLED_VERSION_NAME = "1.1.1";
     private static final String OTA_MANIFEST_URL =
         "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/ota/version.json";
     private static final String PREFS_OTA = "tunascilik_ota";
@@ -85,6 +85,9 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setVerticalScrollBarEnabled(false);
         webView.setHorizontalScrollBarEnabled(false);
+        webView.setLongClickable(false);
+        webView.setOnLongClickListener(v -> true);
+        webView.setHapticFeedbackEnabled(false);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);

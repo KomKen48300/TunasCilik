@@ -1,8 +1,8 @@
 {
-  "otaVersion": 2,
-  "versionName": "1.1.0",
+  "otaVersion": 3,
+  "versionName": "1.1.1",
   "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
-  "htmlSha256": "8ea36a59c7090c99a97d81f9dc7f7cf51cd28e03077d2cc9b158bffde93319d2",
+  "htmlSha256": "64c68f816530b72b9a51aef9061f9680be4d45587c43024fdf22ad8b570970e2",
   "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
   "sounds": [
     "bee",
@@ -22,5 +22,5 @@
     "snake",
     "tiger"
   ],
-  "notes": "Bunyi 16 binatang sebenar + sistem Auto-Kemaskini OTA"
+  "notes": "Sentuhan multi-jari lebih responsif + sembunyikan menu tab bawah semasa bermain"
 }

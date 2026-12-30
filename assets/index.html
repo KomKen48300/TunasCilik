@@ -893,11 +893,16 @@ body.kid-simple .choice-btn .ce{font-size:3.1rem}
 .cop-spot.stamped{border-style:solid;transform:translate(-50%,-50%) scale(1.05)}
 .cop-pad{width:64px;height:64px;border-radius:18px;border:4px solid rgba(15,23,42,.2);font-size:2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .12s,box-shadow .15s}
 .cop-pad.active{transform:scale(1.12);box-shadow:0 0 0 5px rgba(15,23,42,.22);border-color:#0F172A}
-/* Android Mobile & Tablet Responsive Optimizations */
-html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+/* Android Mobile & Tablet Responsive & Multi-Hand Touch Optimizations */
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+button,[role="button"],.choice-btn,.animal-btn,.game-tile,.btn,.chip,.age-choice-card,.asd-pic-btn,.cop-spot,.cop-pad,.rel-tile,.popit-bubble,.lampu-cell,.mem-card{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.touch-active{transform:scale(0.95) !important;filter:brightness(0.95);transition:transform 60ms ease !important}
 .top-bar{padding-top:env(safe-area-inset-top,0px);height:calc(58px + env(safe-area-inset-top,0px))}
 .bottom-nav{padding-bottom:calc(5px + env(safe-area-inset-bottom,0px));height:calc(70px + env(safe-area-inset-bottom,0px))}
 #app-shell{padding-top:calc(60px + env(safe-area-inset-top,0px));padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+/* Hide bottom tab menu inside games for clean, distraction-free play */
+body.in-game .bottom-nav{display:none !important}
+body.in-game #app-shell{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 @media(min-width:720px){
   .main-wrap{max-width:1080px;padding:18px 24px 26px}
   .age-choice-grid{grid-template-columns:repeat(2,1fr);gap:14px}
@@ -3226,7 +3231,7 @@ html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
     <div class="setting-row"><span>⏭️ Auto ke Peringkat Seterusnya</span><button type="button" class="btn btn-sm btn-green" id="set-auto">Hidup</button></div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.1.0)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.1.1)</small></span>
         <div style="display:flex;gap:6px">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -3655,11 +3660,13 @@ function renderBackground(){
 }
 
 /* 5. NAVIGATION ROUTER */
+const HUB_VIEWS = new Set(['home', 'games', 'aac', 'calm']);
 let currentView = 'home';
 function showView(v){
   clearAutoNext(); cleanupActiveDrag(); cleanupSuaiLine(); cancelWriteAuto(); stopCalmLoop(); clearMemTimer(); stopMuzikDemo(); stopRentakDemo(); stopHartaTimer(); stopSentuhLoop(); stopNafasHold(); stopLampuTimers(); stopBotolLoop(); stopTuangHold(); stopIntipTimers(); cleanupLaluanDrag(); cleanupTitikDrag(); stopBuihLoop(); stopSimonTimers(); clearTimeout(ayatErrTimer); ayatErrTimer = null; stopAnimalAudio(); stopSpeech();
   if(currentView) missionJustCompleted[currentView] = false;
   currentView = v;
+  document.body.classList.toggle('in-game', !HUB_VIEWS.has(v));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
   const navMap = {
     home:'home',match:'home',emotion:'home',rutin:'home',
@@ -14615,6 +14622,115 @@ document.addEventListener('DOMContentLoaded', () => {
     showView('games');
     return 'handled';
   };
+
+  // Child-Safe Multi-Hand / Multi-Finger Fast-Tap Touch Engine
+  // Ensures buttons remain 100% responsive even when another hand/palm or multiple fingers touch the screen
+  (function initMultiHandTouch(){
+    const SKIP_SEL = 'canvas, svg, input, textarea, select, .drag-item, .xylo-key, .rentak-pad, .sentuh-arena, .suai-node, #btn-nafas-hold, #btn-tuang-hold, [data-no-fast-tap]';
+    const TAP_SEL = 'button:not(:disabled), [role="button"], .cop-spot, .cop-pad, .mem-card, .popit-bubble, .lampu-cell, .rel-tile, .gaze-item, .color-swatch, .shape-opt, .gear-btn, .bead-btn, .manik-btn';
+    const activeTouches = new Map();
+    const recentFastTap = new WeakMap();
+    let dispatchingFastTap = false;
+
+    function findTapTarget(node){
+      if(!node || !node.closest) return null;
+      if(node.closest(SKIP_SEL)) return null;
+      const el = node.closest(TAP_SEL);
+      if(!el || el.disabled || el.closest(SKIP_SEL)) return null;
+      return el;
+    }
+
+    document.addEventListener('touchstart', (e) => {
+      if(!e.changedTouches) return;
+      for(let i = 0; i < e.changedTouches.length; i++){
+        const t = e.changedTouches[i];
+        const el = findTapTarget(t.target);
+        if(!el) continue;
+        activeTouches.set(t.identifier, {
+          el,
+          x: t.clientX,
+          y: t.clientY,
+          scrollY: window.scrollY || 0,
+          t0: performance.now()
+        });
+        el.classList.add('touch-active');
+      }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if(!e.changedTouches || !activeTouches.size) return;
+      for(let i = 0; i < e.changedTouches.length; i++){
+        const t = e.changedTouches[i];
+        const rec = activeTouches.get(t.identifier);
+        if(!rec) continue;
+        if(Math.hypot(t.clientX - rec.x, t.clientY - rec.y) > 32){
+          rec.el.classList.remove('touch-active');
+          activeTouches.delete(t.identifier);
+        }
+      }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchend', (e) => {
+      if(!e.changedTouches || !activeTouches.size) return;
+      let triggeredAny = false;
+      for(let i = 0; i < e.changedTouches.length; i++){
+        const t = e.changedTouches[i];
+        const rec = activeTouches.get(t.identifier);
+        if(!rec) continue;
+        activeTouches.delete(t.identifier);
+        rec.el.classList.remove('touch-active');
+
+        const moved = Math.hypot(t.clientX - rec.x, t.clientY - rec.y);
+        const scrolled = Math.abs((window.scrollY || 0) - rec.scrollY);
+        if(moved > 32 || scrolled > 20) continue;
+        if(!rec.el.isConnected || rec.el.disabled) continue;
+
+        const now = performance.now();
+        const prev = recentFastTap.get(rec.el) || 0;
+        if(now - prev < 180) continue; // prevent simultaneous 2-finger slam on the exact same button double-firing
+
+        recentFastTap.set(rec.el, now);
+        triggeredAny = true;
+        try{
+          dispatchingFastTap = true;
+          rec.el.click();
+        } finally {
+          dispatchingFastTap = false;
+        }
+      }
+      if(triggeredAny && e.cancelable){
+        e.preventDefault();
+      }
+    }, { passive: false, capture: true });
+
+    document.addEventListener('touchcancel', (e) => {
+      if(!e.changedTouches) return;
+      for(let i = 0; i < e.changedTouches.length; i++){
+        const rec = activeTouches.get(e.changedTouches[i].identifier);
+        if(rec){
+          rec.el.classList.remove('touch-active');
+          activeTouches.delete(e.changedTouches[i].identifier);
+        }
+      }
+    }, { passive: true, capture: true });
+
+    // Deduplicate any delayed native browser synthetic click right after a Fast-Tap click
+    document.addEventListener('click', (e) => {
+      if(dispatchingFastTap) return;
+      const el = findTapTarget(e.target);
+      if(!el) return;
+      const last = recentFastTap.get(el);
+      if(last && (performance.now() - last) < 480){
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      }
+    }, { capture: true });
+
+    // Prevent browser context menu on long toddler finger holds
+    document.addEventListener('contextmenu', (e) => {
+      if(!e.target.closest('input, textarea')) e.preventDefault();
+    });
+  })();
 
   // Android OTA Auto-Update bridge UI
   function syncOtaUI(){

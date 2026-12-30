@@ -56,7 +56,9 @@ if os.path.isfile(ota_file):
 
 data = {
     "otaVersion": prev_ver,
+    "minApkVersionCode": vcode,
     "versionName": vname,
+    "apkUrl": "https://github.com/KomKen48300/TunasCilik/raw/main/dist/TunasCilik.apk",
     "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
     "htmlSha256": sha,
     "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",

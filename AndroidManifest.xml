@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="my.tunascilik.app"
-    android:versionCode="6"
-    android:versionName="1.1.4">
+    android:versionCode="7"
+    android:versionName="1.2.0">
 
     <uses-sdk
         android:minSdkVersion="24"
@@ -11,6 +11,8 @@
     <!-- Optional network access solely for silent OTA updates; app works 100% offline -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Optional gentle tactile haptic feedback (toggleable in Settings) -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <supports-screens
         android:smallScreens="true"

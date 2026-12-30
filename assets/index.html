@@ -980,6 +980,41 @@ body.screen-locked{overflow:hidden !important;touch-action:none}
 .st-key{min-height:48px;border-radius:14px;border:2px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:1.25rem;font-weight:900;cursor:pointer;box-shadow:0 2px 0 #CBD5E1}
 .st-key.fn{background:#E2E8F0;color:#334155;font-size:1.05rem}
 .st-submit-btn{width:100%;min-height:50px;border-radius:16px;border:none;background:linear-gradient(135deg,#16A34A,#15803D);color:#FFFFFF;font-size:1.02rem;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,.32)}
+/* Small Phone Top Bar Fit */
+@media(max-width:420px){
+  .top-bar{padding:0 8px}
+  .brand{font-size:.96rem;gap:4px}
+  .top-actions{gap:4px}
+  .top-pill{padding:4px 8px;font-size:.8rem;min-height:34px}
+  .timer-pill{padding:4px 7px;font-size:.74rem}
+}
+/* v1.2.0 Profiles, Progress Report, AAC Editor & Sensory Controls */
+.profile-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:2px solid #86EFAC;background:#F0FDF4;color:#166534;font-weight:900;font-size:.86rem;cursor:pointer;margin-top:4px}
+.seg-row{display:flex;gap:5px;flex-wrap:wrap}
+.seg-btn{padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-weight:800;font-size:.78rem;cursor:pointer;min-height:34px}
+.seg-btn.active{background:var(--green);border-color:var(--green-d);color:#fff}
+.parent-quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}
+.parent-quick-btn{padding:9px 6px;border-radius:14px;border:1.5px solid #BFDBFE;background:#EFF6FF;color:#1E40AF;font-weight:900;font-size:.78rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.rep-kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rep-kpi{background:#F8FAFC;border:1.5px solid var(--border);border-radius:14px;padding:10px;text-align:center}
+.rep-kpi-val{font-size:1.35rem;font-weight:900;color:var(--green-d)}
+.rep-kpi-lbl{font-size:.74rem;font-weight:800;color:var(--muted)}
+.rep-bar-row{display:flex;flex-direction:column;gap:3px;margin-bottom:7px}
+.rep-bar-hdr{display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;color:var(--text)}
+.rep-bar-track{height:10px;border-radius:999px;background:#E2E8F0;overflow:hidden}
+.rep-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#16A34A,#4ADE80);transition:width .3s ease}
+.rep-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:end;height:86px;padding:8px 4px 2px;background:#F8FAFC;border-radius:14px;border:1.5px solid var(--border)}
+.rep-day-col{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+.rep-day-bar{width:100%;max-width:26px;min-height:4px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#3B82F6,#1D4ED8)}
+.rep-day-lbl{font-size:.66rem;font-weight:800;color:var(--muted)}
+.prof-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;border:2px solid var(--border);background:#fff}
+.prof-card.active{border-color:#16A34A;background:#F0FDF4}
+.prof-ava-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.prof-ava-btn{width:42px;height:42px;border-radius:12px;border:2px solid var(--border);background:#fff;font-size:1.45rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.prof-ava-btn.active{border-color:#16A34A;background:#DCFCE7;transform:scale(1.08)}
+.aac-ed-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--border);background:#F8FAFC}
+.tc-input{width:100%;padding:10px 12px;border-radius:12px;border:2px solid #CBD5E1;font-size:.95rem;font-weight:700;color:#0F172A;background:#fff}
+#modal-parent-gate{z-index:99990}
 </style>
 </head>
 <body>
@@ -1003,8 +1038,9 @@ body.screen-locked{overflow:hidden !important;touch-action:none}
       <div class="card home-hero">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
           <div>
-            <div style="font-size:1.3rem;font-weight:900;color:var(--green-d)">Hai Kawan! 👋</div>
+            <div style="font-size:1.3rem;font-weight:900;color:var(--green-d)" id="home-greeting">Hai Kawan! 👋</div>
             <div id="badge-text" style="font-size:.86rem;color:var(--muted);font-weight:700">Kumpul bintang sambil belajar dengan seronok!</div>
+            <button type="button" class="profile-pill" id="btn-home-profile"><span id="home-prof-ava">👦</span> <span id="home-prof-name">Anak 1</span> <span>▾</span></button>
           </div>
           <div style="background:#FFF8E1;border:2px solid #FBC02D;border-radius:999px;padding:7px 14px;font-size:1.15rem;font-weight:900;color:#8D6E00">⭐ <span id="home-stars">0</span></div>
         </div>
@@ -1263,6 +1299,7 @@ body.screen-locked{overflow:hidden !important;touch-action:none}
           <button type="button" class="btn btn-green btn-sm" id="aac-speak">🔊 Sebut Ayat</button>
           <button type="button" class="btn btn-sm" id="aac-undo">↩️ Padam Satu</button>
           <button type="button" class="btn btn-red btn-sm" id="aac-clear">🗑️ Kosongkan</button>
+          <button type="button" class="btn btn-blue btn-sm" id="btn-aac-manage">✏️ Kad Sendiri</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap" id="aac-cats"></div>
         <div id="aac-grid" class="aac-grid"></div>
@@ -3285,11 +3322,45 @@ body.screen-locked{overflow:hidden !important;touch-action:none}
       <strong style="font-size:1.05rem">⚙️ Tetapan Ibu Bapa</strong>
       <button type="button" class="btn btn-sm" data-close-modal="modal-settings">✕</button>
     </div>
+    <div class="parent-quick-grid">
+      <button type="button" class="parent-quick-btn" id="btn-open-report"><span style="font-size:1.3rem">📊</span><span>Laporan</span></button>
+      <button type="button" class="parent-quick-btn" id="btn-open-profiles"><span style="font-size:1.3rem">👶</span><span>Profil Anak</span></button>
+      <button type="button" class="parent-quick-btn" id="btn-open-aac-ed"><span style="font-size:1.3rem">💬</span><span>Kad AAC</span></button>
+    </div>
     <div class="setting-row"><span>🔊 Kesan Bunyi</span><button type="button" class="btn btn-sm btn-green" id="set-sfx">Hidup</button></div>
     <div class="setting-row"><span>🗣️ Suara Bahasa Melayu (TTS)</span><button type="button" class="btn btn-sm btn-green" id="set-tts">Hidup</button></div>
+    <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:5px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span>🐢 Kelajuan Suara TTS</span>
+        <div class="seg-row">
+          <button type="button" class="seg-btn" data-ttsrate="0.72">Perlahan</button>
+          <button type="button" class="seg-btn active" data-ttsrate="0.88">Biasa</button>
+          <button type="button" class="seg-btn" data-ttsrate="1.06">Cepat</button>
+        </div>
+      </div>
+    </div>
+    <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:4px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span>🔉 Kelantangan Bunyi</span>
+        <strong id="vol-pct-lbl" style="font-size:.84rem;color:var(--green-d)">90%</strong>
+      </div>
+      <input type="range" id="set-volume" min="30" max="100" step="5" value="90" style="width:100%;accent-color:#16A34A">
+    </div>
+    <div class="setting-row"><span>📳 Getaran Sentuhan Lembut</span><button type="button" class="btn btn-sm btn-green" id="set-haptic">Hidup</button></div>
+    <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:5px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span>📱 Orientasi Skrin</span>
+        <div class="seg-row">
+          <button type="button" class="seg-btn active" data-orient="auto">Auto</button>
+          <button type="button" class="seg-btn" data-orient="landscape">Melintang</button>
+          <button type="button" class="seg-btn" data-orient="portrait">Menegak</button>
+        </div>
+      </div>
+    </div>
     <div class="setting-row"><span>🧸 Mod Ringkas (Ikon Besar)</span><button type="button" class="btn btn-sm" id="set-kidmode">Mati</button></div>
-    <div class="setting-row"><span>🐢 Kurangkan Animasi</span><button type="button" class="btn btn-sm" id="set-rm">Mati</button></div>
+    <div class="setting-row"><span>✨ Kurangkan Animasi</span><button type="button" class="btn btn-sm" id="set-rm">Mati</button></div>
     <div class="setting-row"><span>⏭️ Auto ke Peringkat Seterusnya</span><button type="button" class="btn btn-sm btn-green" id="set-auto">Hidup</button></div>
+    <div class="setting-row"><span>🔐 Kunci Tetapan (Matematik)</span><button type="button" class="btn btn-sm btn-green" id="set-parentgate">Hidup</button></div>
     <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span>⏱️ Pemasa Masa Skrin (2 Jam)</span>
@@ -3316,15 +3387,124 @@ body.screen-locked{overflow:hidden !important;touch-action:none}
     </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.1.4)</small></span>
-        <div style="display:flex;gap:6px">
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.2.0)</small></span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
+          <button type="button" class="btn btn-sm btn-orange" id="btn-ota-apk" style="display:none">Muat Turun APK</button>
         </div>
       </div>
       <div id="ota-status-msg" style="font-size:.78rem;color:var(--muted);line-height:1.35">Automatik menyemak kemaskini apabila ada Internet.</div>
     </div>
     <button type="button" class="btn btn-red btn-sm" id="btn-reset-all" style="margin-top:6px">🗑️ Set Semula Bintang &amp; Kemajuan</button>
+  </div>
+</div>
+
+<!-- MODAL: GERBANG MATEMATIK IBU BAPA (UNTUK TETAPAN / PROFIL / LAPORAN / AAC) -->
+<div id="modal-parent-gate" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="st-card" style="max-width:380px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:1rem;color:#1E3A8A">🔐 Gerbang Ibu Bapa</strong>
+      <button type="button" class="btn btn-sm" data-close-modal="modal-parent-gate">✕</button>
+    </div>
+    <div style="font-size:.84rem;color:#475569;font-weight:700" id="pg-subtitle">Jawab soalan matematik mudah untuk masuk ke kawalan ibu bapa.</div>
+    <div class="st-math-q" id="pg-math-q">8 × 7 = ?</div>
+    <div class="st-ans-box" id="pg-ans-display">?</div>
+    <div class="st-err-msg" id="pg-err-msg"></div>
+    <div class="st-keypad">
+      <button type="button" class="st-key" data-pg-key="1">1</button>
+      <button type="button" class="st-key" data-pg-key="2">2</button>
+      <button type="button" class="st-key" data-pg-key="3">3</button>
+      <button type="button" class="st-key" data-pg-key="4">4</button>
+      <button type="button" class="st-key" data-pg-key="5">5</button>
+      <button type="button" class="st-key" data-pg-key="6">6</button>
+      <button type="button" class="st-key" data-pg-key="7">7</button>
+      <button type="button" class="st-key" data-pg-key="8">8</button>
+      <button type="button" class="st-key" data-pg-key="9">9</button>
+      <button type="button" class="st-key fn" data-pg-key="C">Padam</button>
+      <button type="button" class="st-key" data-pg-key="0">0</button>
+      <button type="button" class="st-key fn" data-pg-key="BS">⌫</button>
+    </div>
+    <button type="button" class="st-submit-btn" id="btn-pg-confirm">✅ Sahkan &amp; Masuk</button>
+  </div>
+</div>
+
+<!-- MODAL: PROFIL BERBILANG ANAK -->
+<div id="modal-profiles" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box" style="gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:1.05rem">👶 Profil Berbilang Anak</strong>
+      <button type="button" class="btn btn-sm" data-close-modal="modal-profiles">✕</button>
+    </div>
+    <div style="font-size:.8rem;color:var(--muted)">Setiap anak mempunyai bintang, had masa 2 jam, dan laporan kemajuan sendiri.</div>
+    <div id="profiles-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div style="border-top:1.5px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px">
+      <strong style="font-size:.9rem;color:var(--green-d)">➕ Tambah Profil Anak Baharu</strong>
+      <input type="text" id="prof-new-name" class="tc-input" maxlength="20" placeholder="Nama anak (cth: Adam, Aisyah)">
+      <div class="prof-ava-row" id="prof-ava-row">
+        <button type="button" class="prof-ava-btn active" data-pava="👦">👦</button>
+        <button type="button" class="prof-ava-btn" data-pava="👧">👧</button>
+        <button type="button" class="prof-ava-btn" data-pava="🧒">🧒</button>
+        <button type="button" class="prof-ava-btn" data-pava="🐣">🐣</button>
+        <button type="button" class="prof-ava-btn" data-pava="🦊">🦊</button>
+        <button type="button" class="prof-ava-btn" data-pava="🐼">🐼</button>
+        <button type="button" class="prof-ava-btn" data-pava="🦄">🦄</button>
+        <button type="button" class="prof-ava-btn" data-pava="🚀">🚀</button>
+      </div>
+      <div class="seg-row" id="prof-age-row" style="justify-content:center">
+        <button type="button" class="seg-btn" data-page="1-3">1–3 Thn</button>
+        <button type="button" class="seg-btn active" data-page="4-5">4–5 Thn</button>
+        <button type="button" class="seg-btn" data-page="6-7">6–7 Thn</button>
+        <button type="button" class="seg-btn" data-page="autisme">🧩 Autisme</button>
+      </div>
+      <button type="button" class="btn btn-green btn-sm" id="btn-prof-add">💾 Simpan Profil Baharu</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: LAPORAN KEMAJUAN IBU BAPA & TERAPIS -->
+<div id="modal-report" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box" style="gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:1.05rem" id="rep-title">📊 Laporan Kemajuan</strong>
+      <button type="button" class="btn btn-sm" data-close-modal="modal-report">✕</button>
+    </div>
+    <div class="rep-kpi-grid" id="rep-kpis"></div>
+    <div>
+      <div style="font-weight:900;font-size:.86rem;color:var(--green-d);margin-bottom:6px">🧩 Pecahan Domain Kemahiran</div>
+      <div id="rep-domains"></div>
+    </div>
+    <div>
+      <div style="font-weight:900;font-size:.86rem;color:var(--blue-d);margin-bottom:6px">📅 Aktiviti 7 Hari Terakhir (Minit)</div>
+      <div class="rep-days" id="rep-days"></div>
+    </div>
+    <div>
+      <div style="font-weight:900;font-size:.86rem;color:#7C3AED;margin-bottom:6px">🏆 Permainan Paling Digemari</div>
+      <div id="rep-top-games" style="display:flex;flex-direction:column;gap:5px;font-size:.82rem"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: EDITOR KAD AAC / PECS TERSUAI IBU BAPA -->
+<div id="modal-aac-editor" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box" style="gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:1.05rem">💬 Urus Kad AAC / PECS Sendiri</strong>
+      <button type="button" class="btn btn-sm" data-close-modal="modal-aac-editor">✕</button>
+    </div>
+    <div style="font-size:.8rem;color:var(--muted)">Tambah kad komunikasi khas anak anda (cth: nama makanan kegemaran, Ibu, Ayah, sekolah) dengan suara Bahasa Melayu natif.</div>
+    <div style="display:flex;gap:6px">
+      <input type="text" id="aac-ed-emoji" class="tc-input" style="width:74px;text-align:center;font-size:1.3rem" maxlength="4" value="❤️" placeholder="❤️">
+      <input type="text" id="aac-ed-text" class="tc-input" maxlength="28" placeholder="Perkataan / Ayat (cth: Ibu, Nasi Ayam)">
+    </div>
+    <div class="seg-row" id="aac-ed-cat-row" style="justify-content:center">
+      <button type="button" class="seg-btn active" data-aaccat="Khas">⭐ Khas</button>
+      <button type="button" class="seg-btn" data-aaccat="Asas">Asas</button>
+      <button type="button" class="seg-btn" data-aaccat="Makan">Makan</button>
+      <button type="button" class="seg-btn" data-aaccat="Aktiviti">Aktiviti</button>
+    </div>
+    <button type="button" class="btn btn-green btn-sm" id="btn-aac-ed-add">➕ Tambah Kad AAC</button>
+    <div id="aac-ed-list" style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto"></div>
   </div>
 </div>
 
@@ -3379,7 +3559,9 @@ const $ = id => document.getElementById(id);
 /* 1. SAFE STATE & STORAGE */
 const state = {
   stars: 0, theme: 'hutan', sfx: true, tts: true, rm: false,
-  kidMode: false, autoAdvance: true, childLock: true, gender: 'boy', writeDone: {}
+  kidMode: false, autoAdvance: true, childLock: true,
+  ttsRate: 0.88, volume: 0.9, haptic: true, orientation: 'auto', parentGate: true,
+  gender: 'boy', writeDone: {}
 };
 function loadState(){
   try{
@@ -3388,11 +3570,31 @@ function loadState(){
     if(typeof state.autoAdvance !== 'boolean') state.autoAdvance = true;
     if(typeof state.childLock !== 'boolean') state.childLock = true;
     if(typeof state.kidMode !== 'boolean') state.kidMode = false;
+    if(typeof state.haptic !== 'boolean') state.haptic = true;
+    if(typeof state.parentGate !== 'boolean') state.parentGate = true;
+    if(typeof state.ttsRate !== 'number' || state.ttsRate < 0.5 || state.ttsRate > 1.4) state.ttsRate = 0.88;
+    if(typeof state.volume !== 'number' || state.volume < 0.2 || state.volume > 1.0) state.volume = 0.9;
+    if(!['auto','landscape','portrait'].includes(state.orientation)) state.orientation = 'auto';
     if(!state.writeDone || typeof state.writeDone !== 'object') state.writeDone = {};
   }catch(e){}
 }
 function saveState(){
   try{ localStorage.setItem('tb_state_v3', JSON.stringify(state)); }catch(e){}
+}
+function triggerHaptic(ms=16){
+  if(!state.haptic) return;
+  try{
+    if(window.AndroidUI && typeof window.AndroidUI.haptic === 'function'){
+      window.AndroidUI.haptic(ms);
+      return;
+    }
+    if(navigator.vibrate) navigator.vibrate(ms);
+  }catch(e){}
+}
+function applyNativeSensorySettings(){
+  try{ if(window.AndroidTTS && typeof window.AndroidTTS.setRate === 'function') window.AndroidTTS.setRate(state.ttsRate); }catch(e){}
+  try{ if(window.AndroidAudio && typeof window.AndroidAudio.setVolume === 'function') window.AndroidAudio.setVolume(state.volume); }catch(e){}
+  try{ if(window.AndroidUI && typeof window.AndroidUI.setOrientation === 'function') window.AndroidUI.setOrientation(state.orientation); }catch(e){}
 }
 
 /* 2. AUDIO, TTS & TOAST */
@@ -3409,15 +3611,16 @@ function playTone(freq, dur, type='sine', vol=0.14, force=false){
   try{
     const ctx = getAudioCtx(); if(!ctx) return;
     const o = ctx.createOscillator(), g = ctx.createGain();
+    const scaledVol = Math.max(0.01, vol * (state.volume || 0.9));
     o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(vol, ctx.currentTime);
+    g.gain.setValueAtTime(scaledVol, ctx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
     o.connect(g); g.connect(ctx.destination);
     o.start(); o.stop(ctx.currentTime + dur);
   }catch(e){}
 }
-function playPop(){ playTone(540, 0.08, 'sine', 0.12); }
-function playSuccess(){ playTone(523, 0.12); setTimeout(()=>playTone(659, 0.14), 90); setTimeout(()=>playTone(784, 0.2), 180); }
+function playPop(){ playTone(540, 0.08, 'sine', 0.12); triggerHaptic(14); }
+function playSuccess(){ playTone(523, 0.12); setTimeout(()=>playTone(659, 0.14), 90); setTimeout(()=>playTone(784, 0.2), 180); triggerHaptic(28); }
 let animalAudioEl = null;
 let animalAudioTimer = null;
 function stopAnimalAudio(){
@@ -3437,13 +3640,14 @@ function playRealAnimalAudio(id, fallbackText){
   stopSpeech();
   try{
     if(window.AndroidAudio && typeof window.AndroidAudio.play === 'function'){
+      if(typeof window.AndroidAudio.setVolume === 'function') window.AndroidAudio.setVolume(state.volume || 0.9);
       if(window.AndroidAudio.play(String(id))) return true;
     }
   }catch(e){}
   try{
     if(!animalAudioEl) animalAudioEl = new Audio();
     animalAudioEl.src = 'sounds/' + encodeURIComponent(id) + '.mp3';
-    animalAudioEl.volume = 0.92;
+    animalAudioEl.volume = Math.max(0.2, Math.min(1.0, state.volume || 0.9));
     const p = animalAudioEl.play();
     if(p && typeof p.catch === 'function'){
       p.catch(() => { if(fallbackText) speakText(fallbackText); });
@@ -3462,13 +3666,15 @@ function speakText(txt){
   if(!state.tts || !txt) return;
   try{
     if(window.AndroidTTS && typeof window.AndroidTTS.speak === 'function'){
+      if(typeof window.AndroidTTS.setRate === 'function') window.AndroidTTS.setRate(state.ttsRate || 0.88);
       window.AndroidTTS.speak(String(txt));
       return;
     }
     if('speechSynthesis' in window){
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(String(txt));
-      u.lang = 'ms-MY'; u.rate = 0.92; u.pitch = 1.05;
+      u.lang = 'ms-MY'; u.rate = state.ttsRate || 0.88; u.pitch = 1.05;
+      u.volume = Math.max(0.2, Math.min(1.0, state.volume || 0.9));
       window.speechSynthesis.speak(u);
     }
   }catch(e){}
@@ -3484,6 +3690,7 @@ function showToast(ico, msg){
 }
 function addStars(n, msg, skipMission=false){
   state.stars += n; saveState(); syncStarsUI(); playSuccess();
+  if(typeof window.__recordProgressStar === 'function') window.__recordProgressStar(currentView, n);
   if(msg) showToast('⭐', msg);
   if(!skipMission && typeof recordMissionStep === 'function') recordMissionStep(currentView);
 }
@@ -3789,6 +3996,7 @@ function showView(v){
   currentView = v;
   const isInGame = !HUB_VIEWS.has(v);
   document.body.classList.toggle('in-game', isInGame);
+  if(isInGame && typeof window.__recordProgressPlay === 'function') window.__recordProgressPlay(v);
   try{ if(window.AndroidUI && typeof window.AndroidUI.setFullscreen === 'function') window.AndroidUI.setFullscreen(isInGame); }catch(e){}
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
   if(isInGame){ requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); }
@@ -4212,22 +4420,52 @@ function checkRoutineComplete(autoTriggered){
 }
 
 /* 10. AAC / PECS BOARD */
+const AAC_CUSTOM_KEY = 'tb_aac_custom_v1';
 const AAC_DATA = {
   'Asas':[{e:'🙋',t:'Saya'},{e:'👍',t:'Mahu'},{e:'👎',t:'Tidak mahu'},{e:'🙏',t:'Tolong'},{e:'😊',t:'Terima kasih'},{e:'✅',t:'Ya'}],
   'Makan':[{e:'🍚',t:'Nasi'},{e:'💧',t:'Air'},{e:'🍎',t:'Buah'},{e:'🍞',t:'Roti'},{e:'🥛',t:'Susu'},{e:'🍪',t:'Biskut'}],
   'Aktiviti':[{e:'🚽',t:'Tandas'},{e:'🎮',t:'Main'},{e:'📖',t:'Baca'},{e:'😴',t:'Tidur'},{e:'🏠',t:'Balik'},{e:'🌿',t:'Rehat'}]
 };
+function loadCustomAAC(){
+  try{
+    const arr = JSON.parse(localStorage.getItem(AAC_CUSTOM_KEY) || '[]');
+    return Array.isArray(arr) ? arr.filter(x => x && x.t) : [];
+  }catch(e){ return []; }
+}
+function saveCustomAAC(arr){
+  try{ localStorage.setItem(AAC_CUSTOM_KEY, JSON.stringify(arr || [])); }catch(e){}
+}
+function getMergedAACData(){
+  const merged = {
+    'Asas': [...AAC_DATA['Asas']],
+    'Makan': [...AAC_DATA['Makan']],
+    'Aktiviti': [...AAC_DATA['Aktiviti']]
+  };
+  const custom = loadCustomAAC();
+  const khas = [];
+  custom.forEach(c => {
+    const cat = c.cat || 'Khas';
+    if(cat === 'Khas'){ khas.push({e: c.e || '⭐', t: c.t}); }
+    else if(merged[cat]){ merged[cat].push({e: c.e || '⭐', t: c.t}); }
+    else { khas.push({e: c.e || '⭐', t: c.t}); }
+  });
+  if(khas.length) return { '⭐ Khas': khas, ...merged };
+  return merged;
+}
 let aacCat = 'Asas', aacWords = [];
 function initAAC(){
+  const data = getMergedAACData();
+  const cats = Object.keys(data);
+  if(!data[aacCat]) aacCat = cats[0];
   const cr = $('aac-cats'); cr.innerHTML = '';
-  Object.keys(AAC_DATA).forEach(k => {
+  cats.forEach(k => {
     const b = document.createElement('button'); b.type='button'; b.className = 'chip' + (k===aacCat?' active':'');
     b.textContent = k;
     b.addEventListener('click', ()=>{ aacCat = k; initAAC(); });
     cr.appendChild(b);
   });
   const gr = $('aac-grid'); gr.innerHTML = '';
-  AAC_DATA[aacCat].forEach(it => {
+  (data[aacCat] || []).forEach(it => {
     const b = document.createElement('button'); b.type='button'; b.className='aac-tile';
     b.innerHTML = `<span class="ae">${it.e}</span><span>${it.t}</span>`;
     b.addEventListener('click', ()=>{
@@ -10391,31 +10629,31 @@ function renderBuahSayurExplore(){
 
 /* 20AW. GAME 57: MENGENAL KENDERAAN & FUNGSINYA (20 KENDERAAN) */
 const KENDERAAN_DATA = [
-  {e:'🚑',n:'Ambulans',grp:'darat',fn:'Membawa pesakit dengan segera ke hospital.'},
-  {e:'🚒',n:'Trak Bomba',grp:'darat',fn:'Membawa air dan anggota bomba untuk memadamkan api.'},
-  {e:'🚓',n:'Kereta Polis',grp:'darat',fn:'Membantu polis meronda dan menjaga keselamatan jalan.'},
-  {e:'🚌',n:'Bas Sekolah',grp:'darat',fn:'Membawa ramai murid pergi dan pulang dari sekolah.'},
-  {e:'🚕',n:'Teksi',grp:'darat',fn:'Membawa penumpang ke destinasi yang dituju di bandar.'},
-  {e:'🚗',n:'Kereta',grp:'darat',fn:'Kenderaan keluarga beroda empat di jalan raya.'},
-  {e:'🚲',n:'Basikal',grp:'darat',fn:'Kenderaan beroda dua yang dikayuh menggunakan kaki.'},
-  {e:'🏍️',n:'Motosikal',grp:'darat',fn:'Kenderaan beroda dua yang laju dan menggunakan enjin.'},
+  {e:'🚑',n:'Ambulans',snd:'veh_ambulance',grp:'darat',fn:'Membawa pesakit dengan segera ke hospital.'},
+  {e:'🚒',n:'Trak Bomba',snd:'veh_fire',grp:'darat',fn:'Membawa air dan anggota bomba untuk memadamkan api.'},
+  {e:'🚓',n:'Kereta Polis',snd:'veh_police',grp:'darat',fn:'Membantu polis meronda dan menjaga keselamatan jalan.'},
+  {e:'🚌',n:'Bas Sekolah',snd:'veh_car',grp:'darat',fn:'Membawa ramai murid pergi dan pulang dari sekolah.'},
+  {e:'🚕',n:'Teksi',snd:'veh_car',grp:'darat',fn:'Membawa penumpang ke destinasi yang dituju di bandar.'},
+  {e:'🚗',n:'Kereta',snd:'veh_car',grp:'darat',fn:'Kenderaan keluarga beroda empat di jalan raya.'},
+  {e:'🚲',n:'Basikal',snd:'veh_bike',grp:'darat',fn:'Kenderaan beroda dua yang dikayuh menggunakan kaki.'},
+  {e:'🏍️',n:'Motosikal',snd:'veh_car',grp:'darat',fn:'Kenderaan beroda dua yang laju dan menggunakan enjin.'},
   {e:'🚜',n:'Traktor',grp:'darat',fn:'Membantu petani membajak tanah di ladang dan sawah.'},
-  {e:'🚂',n:'Kereta Api',grp:'darat',fn:'Bergerak laju di atas landasan besi membawa penumpang.'},
-  {e:'🚚',n:'Lori',grp:'darat',fn:'Mengangkut barang berat dan bekalan dari satu tempat ke tempat lain.'},
-  {e:'🛵',n:'Skuter',grp:'darat',fn:'Kenderaan ringan untuk perjalanan jarak dekat di bandar.'},
+  {e:'🚂',n:'Kereta Api',snd:'veh_train',grp:'darat',fn:'Bergerak laju di atas landasan besi membawa penumpang.'},
+  {e:'🚚',n:'Lori',snd:'veh_car',grp:'darat',fn:'Mengangkut barang berat dan bekalan dari satu tempat ke tempat lain.'},
+  {e:'🛵',n:'Skuter',snd:'veh_bike',grp:'darat',fn:'Kenderaan ringan untuk perjalanan jarak dekat di bandar.'},
   {e:'⛵',n:'Bot Layar',grp:'air',fn:'Bergerak di permukaan laut menggunakan tiupan angin.'},
-  {e:'🚢',n:'Kapal Besar',grp:'air',fn:'Belayar jauh merentasi lautan membawa penumpang atau kontena.'},
-  {e:'🚤',n:'Bot Laju',grp:'air',fn:'Bergerak pantas di permukaan sungai dan laut.'},
+  {e:'🚢',n:'Kapal Besar',snd:'veh_ship',grp:'air',fn:'Belayar jauh merentasi lautan membawa penumpang atau kontena.'},
+  {e:'🚤',n:'Bot Laju',snd:'veh_ship',grp:'air',fn:'Bergerak pantas di permukaan sungai dan laut.'},
   {e:'🛶',n:'Sampan',grp:'air',fn:'Perahu kayu kecil yang didayung menggunakan pengayuh.'},
-  {e:'✈️',n:'Kapal Terbang',grp:'udara',fn:'Terbang tinggi di langit membawa penumpang ke negara jauh.'},
-  {e:'🚁',n:'Helikopter',grp:'udara',fn:'Terbang menggunakan bilah kipas di atas dan boleh mendarat tegak.'},
+  {e:'✈️',n:'Kapal Terbang',snd:'veh_plane',grp:'udara',fn:'Terbang tinggi di langit membawa penumpang ke negara jauh.'},
+  {e:'🚁',n:'Helikopter',snd:'veh_heli',grp:'udara',fn:'Terbang menggunakan bilah kipas di atas dan boleh mendarat tegak.'},
   {e:'🚀',n:'Roket',grp:'udara',fn:'Membawa angkasawan terbang tinggi menembusi ruang angkasa.'},
   {e:'🎈',n:'Belon Udara Panas',grp:'udara',fn:'Terapung perlahan di langit menggunakan udara panas.'}
 ];
 let kdMode = 'quiz', kdIdx = 0, kdCur = null, kdLocked = false, kdGrp = 'all';
 const kdOrder = KENDERAAN_DATA.map((_, i) => i).sort(() => Math.random() - 0.5);
 function initKenderaan(){
-  clearAutoNext(); kdLocked = false;
+  clearAutoNext(); stopAnimalAudio(); kdLocked = false;
   $('btn-kd-quiz').className = 'btn btn-sm' + (kdMode === 'quiz' ? ' btn-blue' : '');
   $('btn-kd-explore').className = 'btn btn-sm' + (kdMode === 'explore' ? ' btn-green' : '');
   $('kd-quiz-wrap').style.display = kdMode === 'quiz' ? 'flex' : 'none';
@@ -10461,9 +10699,14 @@ function initKenderaan(){
         $('kd-fact').style.display = 'block';
         const rew = d === 'pro' ? 4 : d === 'hard' ? 3 : d === 'med' ? 2 : 1;
         addStars(rew, `Tepat! Itu ${kdCur.n}! +${rew}⭐`);
-        speakText(`Betul! Ini ${kdCur.n}. ${kdCur.fn}`);
+        if(kdCur.snd){
+          playRealAnimalAudio(kdCur.snd);
+          animalAudioTimer = setTimeout(() => speakText(`Betul! Ini ${kdCur.n}. ${kdCur.fn}`), 1200);
+        } else {
+          speakText(`Betul! Ini ${kdCur.n}. ${kdCur.fn}`);
+        }
         kdIdx++;
-        scheduleAutoNext(2400, '✨ Syabas! Automatik ke kenderaan seterusnya...', () => initKenderaan());
+        scheduleAutoNext(3100, '✨ Syabas! Automatik ke kenderaan seterusnya...', () => initKenderaan());
       } else {
         b.classList.add('err'); playTone(230, 0.12);
         showToast('🚑', 'Cuba pilih kenderaan yang tepat ya!');
@@ -10488,12 +10731,17 @@ function renderKenderaanExplore(){
     const b = document.createElement('button'); b.type='button'; b.className='animal-btn';
     b.innerHTML = `<span>${x.e}</span><span>${x.n}</span>`;
     b.addEventListener('click', () => {
-      playPop();
       $('kd-info-ico').textContent = x.e;
       $('kd-info-name').textContent = x.n;
       $('kd-info-meta').textContent = `Kenderaan ${x.grp === 'darat' ? 'Darat' : x.grp === 'air' ? 'Air' : 'Udara'}`;
       $('kd-info-fact').textContent = x.fn;
-      speakText(`${x.n}. ${x.fn}`);
+      if(x.snd){
+        playRealAnimalAudio(x.snd);
+        animalAudioTimer = setTimeout(() => speakText(`${x.n}. ${x.fn}`), 1250);
+      } else {
+        playPop();
+        speakText(`${x.n}. ${x.fn}`);
+      }
     });
     grid.appendChild(b);
   });
@@ -13912,6 +14160,13 @@ function syncSettingsUI(){
   setBtn('set-kidmode', state.kidMode);
   setBtn('set-rm', state.rm); setBtn('set-auto', state.autoAdvance);
   setBtn('set-childlock', state.childLock);
+  setBtn('set-haptic', state.haptic);
+  setBtn('set-parentgate', state.parentGate);
+  if($('set-volume')) $('set-volume').value = String(Math.round((state.volume || 0.9) * 100));
+  if($('vol-pct-lbl')) $('vol-pct-lbl').textContent = Math.round((state.volume || 0.9) * 100) + '%';
+  document.querySelectorAll('[data-ttsrate]').forEach(b => b.classList.toggle('active', Math.abs(Number(b.dataset.ttsrate) - (state.ttsRate || 0.88)) < 0.05));
+  document.querySelectorAll('[data-orient]').forEach(b => b.classList.toggle('active', b.dataset.orient === (state.orientation || 'auto')));
+  applyNativeSensorySettings();
   if($('btn-write-auto')){
     $('btn-write-auto').textContent = state.autoAdvance ? '⏭️ Auto: Hidup' : '⏸️ Auto: Mati';
     $('btn-write-auto').className = 'btn btn-sm' + (state.autoAdvance ? ' btn-green' : '');
@@ -14171,7 +14426,15 @@ document.addEventListener('DOMContentLoaded', () => {
       info.textContent = 'Tersedia pada aplikasi Android TunasCilik v1.1.4+.';
     }
   }
-  $('btn-open-settings').addEventListener('click', ()=>{ playPop(); syncPinAppUI(); openModal('modal-settings'); });
+  $('btn-open-settings').addEventListener('click', ()=>{
+    playPop();
+    const openSettingsNow = () => { syncPinAppUI(); openModal('modal-settings'); };
+    if(typeof window.__requireParentGate === 'function'){
+      window.__requireParentGate('Jawab soalan matematik mudah untuk masuk ke Tetapan Ibu Bapa.', openSettingsNow);
+    } else {
+      openSettingsNow();
+    }
+  });
   $('btn-top-stars').addEventListener('click', ()=>{ playPop(); showToast('⭐', `Kamu telah kumpul ${state.stars} bintang!`); });
   document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', ()=>closeModal(b.dataset.closeModal)));
   document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); }));
@@ -15202,9 +15465,486 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   })();
 
-  // Android OTA Auto-Update bridge UI
+  // =========================================================
+  // v1.2.0: GERBANG IBU BAPA, PROFIL ANAK, LAPORAN, AAC EDITOR & SENSORI
+  // =========================================================
+  // 1. Reusable Parent Math Gate (protects Settings, Profiles, Report, AAC Editor)
+  let pgMath = { text: '8 × 7 = ?', answer: 56 };
+  let pgInput = '';
+  let pgOnPass = null;
+  function genGateMath(){
+    const t = Math.floor(Math.random() * 3);
+    let a, b, text, answer;
+    if(t === 0){ a = 6 + Math.floor(Math.random()*4); b = 4 + Math.floor(Math.random()*6); text = `${a} × ${b} = ?`; answer = a * b; }
+    else if(t === 1){ a = 16 + Math.floor(Math.random()*34); b = 15 + Math.floor(Math.random()*25); text = `${a} + ${b} = ?`; answer = a + b; }
+    else { a = 48 + Math.floor(Math.random()*42); b = 14 + Math.floor(Math.random()*24); text = `${a} − ${b} = ?`; answer = a - b; }
+    pgMath = { text, answer };
+    pgInput = '';
+    if($('pg-math-q')) $('pg-math-q').textContent = text;
+    if($('pg-ans-display')){ $('pg-ans-display').textContent = '?'; $('pg-ans-display').classList.remove('err'); }
+    if($('pg-err-msg')) $('pg-err-msg').textContent = '';
+  }
+  window.__requireParentGate = (subtitle, onPass) => {
+    if(!state.parentGate){
+      if(typeof onPass === 'function') onPass();
+      return;
+    }
+    pgOnPass = onPass;
+    if($('pg-subtitle') && subtitle) $('pg-subtitle').textContent = subtitle;
+    genGateMath();
+    openModal('modal-parent-gate');
+  };
+  document.querySelectorAll('[data-pg-key]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playPop();
+      const k = btn.dataset.pgKey;
+      if($('pg-err-msg')) $('pg-err-msg').textContent = '';
+      if(k === 'C') pgInput = '';
+      else if(k === 'BS') pgInput = pgInput.slice(0, -1);
+      else if(pgInput.length < 3) pgInput += k;
+      if($('pg-ans-display')){ $('pg-ans-display').textContent = pgInput || '?'; $('pg-ans-display').classList.remove('err'); }
+    });
+  });
+  if($('btn-pg-confirm')){
+    $('btn-pg-confirm').addEventListener('click', () => {
+      const disp = $('pg-ans-display'), err = $('pg-err-msg');
+      if(pgInput === ''){ if(err) err.textContent = 'Sila masukkan jawapan.'; return; }
+      if(Number(pgInput) === pgMath.answer){
+        closeModal('modal-parent-gate');
+        const cb = pgOnPass; pgOnPass = null;
+        if(typeof cb === 'function') cb();
+      } else {
+        playTone(220, 0.14);
+        if(err) err.textContent = '❌ Jawapan salah. Cuba soalan baharu.';
+        if(disp){ disp.classList.remove('err'); void disp.offsetWidth; disp.classList.add('err'); }
+        setTimeout(genGateMath, 450);
+      }
+    });
+  }
+
+  // 2. Multi-Child Profiles + Per-Profile Progress Stats
+  const PROFILES_KEY = 'tb_profiles_v1';
+  const DOMAIN_MAP = {
+    motor: new Set(['draw','write','laluan','titik','jejakot','sepit','manik','gunting','gelang','kunci','tuang','baju','rel','cop','menara','cantum']),
+    sensori: new Set(['buih','muzik','rentak','sentuh','nafas','lampu','gosok','popit','botol','tekstur','calm']),
+    visual: new Set(['match','puzzle','memory','sort','beza','hilang','simon','warna','ispy','tangram','cermin','spot','bayang','padangambar','asingwarna','lubangbentuk','bayangasd','gear','ulat','intip']),
+    komunikasi: new Set(['emotion','rutin','sosial','wajah','mahu','tunjuk','pasangan','aac','karakter','kerjaya','selamat','sihat']),
+    bahasa: new Set(['suku','awal','lawan','ayat','dengar','hurufbk','eja','kamus','cerita','suai','animal','kenalhaiwan','buahsayur','kenderaan','makanhaiwan','deria','body']),
+    nombor: new Set(['count','corak','math','saiz','jam','kedai','banding','kitar','arah','kategori','timbang','pecahan','cuaca','hari','campur','sudoku','kitaran','habitat','malaysia','planet','biak','aiskrim','harta','darab'])
+  };
+  const DOMAIN_LABELS = [
+    {k:'motor', lbl:'✋ Motor Halus & OT', col:'#16A34A'},
+    {k:'sensori', lbl:'🫧 Sensori & Tenang', col:'#0284C7'},
+    {k:'visual', lbl:'🧩 Visual & Padanan', col:'#7C3AED'},
+    {k:'komunikasi', lbl:'💬 Komunikasi, Emosi & PECS', col:'#EA580C'},
+    {k:'bahasa', lbl:'📖 Bahasa, Bunyi & Haiwan', col:'#DB2777'},
+    {k:'nombor', lbl:'🔢 Nombor, Logik & Dunia', col:'#CA8A04'}
+  ];
+  function emptyStats(){
+    return { plays: 0, totalMin: 0, byGame: {}, byDomain: {}, dailyMin: {} };
+  }
+  function createDefaultProfiles(){
+    return {
+      activeId: 'p1',
+      list: [{
+        id: 'p1',
+        name: 'Anak 1',
+        avatar: '👦',
+        defaultAge: 'all',
+        stars: state.stars || 0,
+        timerRemainingSec: screenTimer.remainingSec,
+        timerLocked: screenTimer.locked,
+        timerLastDate: screenTimer.lastDate || stTodayKey(),
+        stats: emptyStats()
+      }]
+    };
+  }
+  let profileStore = createDefaultProfiles();
+  function loadProfiles(){
+    try{
+      const raw = JSON.parse(localStorage.getItem(PROFILES_KEY) || 'null');
+      if(raw && Array.isArray(raw.list) && raw.list.length){
+        raw.list.forEach(p => { if(!p.stats) p.stats = emptyStats(); });
+        profileStore = raw;
+        if(!profileStore.list.some(p => p.id === profileStore.activeId)){
+          profileStore.activeId = profileStore.list[0].id;
+        }
+      } else {
+        profileStore = createDefaultProfiles();
+      }
+    }catch(e){ profileStore = createDefaultProfiles(); }
+    saveProfiles();
+  }
+  function saveProfiles(){
+    try{ localStorage.setItem(PROFILES_KEY, JSON.stringify(profileStore)); }catch(e){}
+  }
+  function getActiveProfile(){
+    return profileStore.list.find(p => p.id === profileStore.activeId) || profileStore.list[0];
+  }
+  function syncActiveProfileFromLive(){
+    const p = getActiveProfile();
+    if(!p) return;
+    p.stars = state.stars;
+    p.timerRemainingSec = screenTimer.remainingSec;
+    p.timerLocked = screenTimer.locked;
+    p.timerLastDate = screenTimer.lastDate;
+    saveProfiles();
+  }
+  function applyActiveProfileToLive(){
+    const p = getActiveProfile();
+    if(!p) return;
+    const today = stTodayKey();
+    state.stars = p.stars || 0;
+    saveState(); syncStarsUI();
+    if(p.timerLastDate !== today){
+      p.timerRemainingSec = SCREEN_TIMER_LIMIT_SEC;
+      p.timerLocked = false;
+      p.timerLastDate = today;
+    }
+    screenTimer.remainingSec = typeof p.timerRemainingSec === 'number' ? p.timerRemainingSec : SCREEN_TIMER_LIMIT_SEC;
+    screenTimer.locked = !!p.timerLocked;
+    screenTimer.lastDate = today;
+    screenTimer.warned5m = screenTimer.remainingSec <= 300;
+    saveScreenTimer(); syncScreenTimerUI();
+    if(screenTimer.enabled && (screenTimer.locked || screenTimer.remainingSec <= 0)){
+      activateScreenTimeLock(false);
+    } else {
+      document.body.classList.remove('screen-locked');
+      if($('screentime-lock')) $('screentime-lock').classList.remove('open');
+    }
+    if($('home-prof-ava')) $('home-prof-ava').textContent = p.avatar || '👦';
+    if($('home-prof-name')) $('home-prof-name').textContent = p.name || 'Anak 1';
+    if($('home-greeting')) $('home-greeting').textContent = `Hai ${p.name || 'Kawan'}! 👋`;
+    saveProfiles();
+  }
+  function findGameDomain(gid){
+    for(const [dom, set] of Object.entries(DOMAIN_MAP)){
+      if(set.has(gid)) return dom;
+    }
+    return 'visual';
+  }
+  function getGameTitleById(gid){
+    const tile = document.querySelector(`.game-tile[data-go="${gid}"] .gt`);
+    if(tile) return tile.textContent.trim();
+    const map = { match:'Padankan Gambar', emotion:'Kenal Emosi', rutin:'Susun Rutin' };
+    return map[gid] || gid;
+  }
+  window.__recordProgressPlay = (gid) => {
+    const p = getActiveProfile(); if(!p) return;
+    if(!p.stats) p.stats = emptyStats();
+    p.stats.plays = (p.stats.plays || 0) + 1;
+    if(!p.stats.byGame[gid]) p.stats.byGame[gid] = { plays: 0, stars: 0 };
+    p.stats.byGame[gid].plays += 1;
+    const dom = findGameDomain(gid);
+    p.stats.byDomain[dom] = (p.stats.byDomain[dom] || 0) + 1;
+    saveProfiles();
+  };
+  window.__recordProgressStar = (gid, n) => {
+    const p = getActiveProfile(); if(!p) return;
+    p.stars = state.stars;
+    if(!p.stats) p.stats = emptyStats();
+    if(gid && !HUB_VIEWS.has(gid)){
+      if(!p.stats.byGame[gid]) p.stats.byGame[gid] = { plays: 0, stars: 0 };
+      p.stats.byGame[gid].stars += (n || 1);
+      const dom = findGameDomain(gid);
+      p.stats.byDomain[dom] = (p.stats.byDomain[dom] || 0) + (n || 1);
+    }
+    saveProfiles();
+  };
+  // Track active play minutes per day for Progress Report (every 60s while visible)
+  setInterval(() => {
+    if(document.hidden || screenTimer.locked) return;
+    const p = getActiveProfile(); if(!p) return;
+    if(!p.stats) p.stats = emptyStats();
+    const d = stTodayKey();
+    p.stats.totalMin = (p.stats.totalMin || 0) + 1;
+    p.stats.dailyMin[d] = (p.stats.dailyMin[d] || 0) + 1;
+    syncActiveProfileFromLive();
+  }, 60000);
+
+  let newProfAvatar = '👦', newProfAge = '4-5';
+  function renderProfilesModal(){
+    const box = $('profiles-list'); if(!box) return;
+    box.innerHTML = '';
+    profileStore.list.forEach(p => {
+      const isAct = p.id === profileStore.activeId;
+      const row = document.createElement('div');
+      row.className = 'prof-card' + (isAct ? ' active' : '');
+      const ageLbl = p.defaultAge === 'autisme' ? '🧩 Autisme' : (p.defaultAge === 'all' ? 'Semua Umur' : `${p.defaultAge} Thn`);
+      row.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:1.85rem">${p.avatar || '👦'}</span>
+          <div>
+            <div style="font-weight:900;font-size:.95rem">${p.name} ${isAct ? '<span style="color:#16A34A;font-size:.76rem">(Aktif)</span>' : ''}</div>
+            <div style="font-size:.76rem;color:var(--muted);font-weight:700">⭐ ${p.stars || 0} • ${ageLbl} • ⏱️ ${formatTimerMalay(p.timerRemainingSec ?? SCREEN_TIMER_LIMIT_SEC)}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:5px">
+          ${isAct ? '' : `<button type="button" class="btn btn-sm btn-green" data-pswitch="${p.id}">Pilih</button>`}
+          ${profileStore.list.length > 1 ? `<button type="button" class="btn btn-sm btn-red" data-pdel="${p.id}">🗑️</button>` : ''}
+        </div>
+      `;
+      box.appendChild(row);
+    });
+    box.querySelectorAll('[data-pswitch]').forEach(b => {
+      b.addEventListener('click', () => {
+        playPop();
+        syncActiveProfileFromLive();
+        profileStore.activeId = b.dataset.pswitch;
+        applyActiveProfileToLive();
+        const act = getActiveProfile();
+        if(act && act.defaultAge && act.defaultAge !== 'all' && typeof applyAgeFilter === 'function'){
+          try{ applyAgeFilter(act.defaultAge); }catch(e){}
+        }
+        renderProfilesModal();
+        showToast(act.avatar || '👦', `Bertukar ke profil ${act.name}!`);
+      });
+    });
+    box.querySelectorAll('[data-pdel]').forEach(b => {
+      b.addEventListener('click', () => {
+        if(profileStore.list.length <= 1) return;
+        playPop();
+        const id = b.dataset.pdel;
+        profileStore.list = profileStore.list.filter(x => x.id !== id);
+        if(profileStore.activeId === id){
+          profileStore.activeId = profileStore.list[0].id;
+          applyActiveProfileToLive();
+        }
+        saveProfiles();
+        renderProfilesModal();
+        showToast('🗑️', 'Profil telah dipadam.');
+      });
+    });
+  }
+  document.querySelectorAll('[data-pava]').forEach(b => {
+    b.addEventListener('click', () => {
+      playPop(); newProfAvatar = b.dataset.pava;
+      document.querySelectorAll('[data-pava]').forEach(x => x.classList.toggle('active', x === b));
+    });
+  });
+  document.querySelectorAll('[data-page]').forEach(b => {
+    b.addEventListener('click', () => {
+      playPop(); newProfAge = b.dataset.page;
+      document.querySelectorAll('[data-page]').forEach(x => x.classList.toggle('active', x === b));
+    });
+  });
+  if($('btn-prof-add')){
+    $('btn-prof-add').addEventListener('click', () => {
+      const inp = $('prof-new-name');
+      const name = (inp ? inp.value : '').trim();
+      if(!name){ showToast('✏️', 'Sila taip nama anak dahulu.'); return; }
+      if(profileStore.list.length >= 6){ showToast('ℹ️', 'Had maksimum 6 profil anak.'); return; }
+      playPop();
+      syncActiveProfileFromLive();
+      const np = {
+        id: 'p_' + Date.now(),
+        name,
+        avatar: newProfAvatar,
+        defaultAge: newProfAge,
+        stars: 0,
+        timerRemainingSec: SCREEN_TIMER_LIMIT_SEC,
+        timerLocked: false,
+        timerLastDate: stTodayKey(),
+        stats: emptyStats()
+      };
+      profileStore.list.push(np);
+      profileStore.activeId = np.id;
+      if(inp) inp.value = '';
+      applyActiveProfileToLive();
+      renderProfilesModal();
+      showToast(np.avatar, `Profil ${np.name} berjaya ditambah & diaktifkan!`);
+    });
+  }
+
+  // 3. Parent & Therapist Progress Report Dashboard
+  function renderProgressReport(){
+    const p = getActiveProfile(); if(!p) return;
+    const st = p.stats || emptyStats();
+    const today = stTodayKey();
+    const todayMin = (st.dailyMin && st.dailyMin[today]) || 0;
+    if($('rep-title')) $('rep-title').textContent = `📊 Laporan: ${p.avatar} ${p.name}`;
+    if($('rep-kpis')){
+      $('rep-kpis').innerHTML = `
+        <div class="rep-kpi"><div class="rep-kpi-val">⭐ ${p.stars || 0}</div><div class="rep-kpi-lbl">Jumlah Bintang</div></div>
+        <div class="rep-kpi"><div class="rep-kpi-val">🎮 ${st.plays || 0}</div><div class="rep-kpi-lbl">Sesi Permainan</div></div>
+        <div class="rep-kpi"><div class="rep-kpi-val">⏱️ ${todayMin}m</div><div class="rep-kpi-lbl">Masa Hari Ini</div></div>
+        <div class="rep-kpi"><div class="rep-kpi-val">📅 ${st.totalMin || 0}m</div><div class="rep-kpi-lbl">Jumlah Masa Aktif</div></div>
+      `;
+    }
+    if($('rep-domains')){
+      const vals = DOMAIN_LABELS.map(d => (st.byDomain && st.byDomain[d.k]) || 0);
+      const maxV = Math.max(5, ...vals);
+      $('rep-domains').innerHTML = DOMAIN_LABELS.map(d => {
+        const v = (st.byDomain && st.byDomain[d.k]) || 0;
+        const pct = Math.min(100, Math.round((v / maxV) * 100));
+        return `<div class="rep-bar-row">
+          <div class="rep-bar-hdr"><span>${d.lbl}</span><span>${v} skor</span></div>
+          <div class="rep-bar-track"><div class="rep-bar-fill" style="width:${pct}%;background:${d.col}"></div></div>
+        </div>`;
+      }).join('');
+    }
+    if($('rep-days')){
+      const days = [];
+      const dayNames = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
+      for(let i = 6; i >= 0; i--){
+        const dt = new Date(); dt.setDate(dt.getDate() - i);
+        const key = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+        days.push({ lbl: dayNames[dt.getDay()], m: (st.dailyMin && st.dailyMin[key]) || 0 });
+      }
+      const maxM = Math.max(10, ...days.map(x => x.m));
+      $('rep-days').innerHTML = days.map(d => {
+        const h = Math.max(6, Math.round((d.m / maxM) * 58));
+        return `<div class="rep-day-col"><div style="font-size:.65rem;font-weight:800;color:#1E40AF">${d.m}</div><div class="rep-day-bar" style="height:${h}px"></div><div class="rep-day-lbl">${d.lbl}</div></div>`;
+      }).join('');
+    }
+    if($('rep-top-games')){
+      const entries = Object.entries(st.byGame || {}).sort((a,b) => (b[1].plays + b[1].stars) - (a[1].plays + a[1].stars)).slice(0, 5);
+      if(!entries.length){
+        $('rep-top-games').innerHTML = '<div style="color:var(--muted)">Belum ada rekod permainan lagi. Cuba main beberapa permainan!</div>';
+      } else {
+        $('rep-top-games').innerHTML = entries.map(([gid, info], idx) => `
+          <div style="display:flex;justify-content:space-between;padding:6px 10px;background:#F8FAFC;border-radius:10px;border:1px solid var(--border)">
+            <strong>${idx+1}. ${getGameTitleById(gid)}</strong>
+            <span style="color:var(--muted);font-weight:800">${info.plays}× main • ⭐${info.stars}</span>
+          </div>
+        `).join('');
+      }
+    }
+  }
+
+  // 4. Custom AAC / PECS Card Editor
+  let aacEdCat = 'Khas';
+  function renderAacEditorList(){
+    const list = loadCustomAAC();
+    const box = $('aac-ed-list'); if(!box) return;
+    if(!list.length){
+      box.innerHTML = '<div style="font-size:.8rem;color:var(--muted);text-align:center;padding:8px">Tiada kad tersuai lagi. Tambah kad pertama anak anda di atas!</div>';
+      return;
+    }
+    box.innerHTML = '';
+    list.forEach((c, idx) => {
+      const row = document.createElement('div');
+      row.className = 'aac-ed-item';
+      row.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:1.5rem">${c.e || '⭐'}</span>
+          <div><div style="font-weight:900;font-size:.9rem">${c.t}</div><div style="font-size:.72rem;color:var(--muted)">Kategori: ${c.cat || 'Khas'}</div></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-red" data-aacdel="${idx}">🗑️</button>
+      `;
+      box.appendChild(row);
+    });
+    box.querySelectorAll('[data-aacdel]').forEach(b => {
+      b.addEventListener('click', () => {
+        playPop();
+        const cur = loadCustomAAC();
+        cur.splice(Number(b.dataset.aacdel), 1);
+        saveCustomAAC(cur);
+        renderAacEditorList();
+        initAAC();
+        showToast('🗑️', 'Kad AAC dipadam.');
+      });
+    });
+  }
+  document.querySelectorAll('[data-aaccat]').forEach(b => {
+    b.addEventListener('click', () => {
+      playPop(); aacEdCat = b.dataset.aaccat;
+      document.querySelectorAll('[data-aaccat]').forEach(x => x.classList.toggle('active', x === b));
+    });
+  });
+  if($('btn-aac-ed-add')){
+    $('btn-aac-ed-add').addEventListener('click', () => {
+      const em = ($('aac-ed-emoji') ? $('aac-ed-emoji').value : '⭐').trim() || '⭐';
+      const txt = ($('aac-ed-text') ? $('aac-ed-text').value : '').trim();
+      if(!txt){ showToast('✏️', 'Sila masukkan perkataan/ayat kad.'); return; }
+      playPop();
+      const cur = loadCustomAAC();
+      cur.push({ e: em, t: txt, cat: aacEdCat });
+      saveCustomAAC(cur);
+      if($('aac-ed-text')) $('aac-ed-text').value = '';
+      renderAacEditorList();
+      initAAC();
+      speakText(txt);
+      showToast('✅', `Kad "${txt}" ditambah ke papan AAC!`);
+    });
+  }
+
+  // 5. Bind Quick Buttons & Sensory / Orientation / Parent Gate Controls
+  if($('btn-home-profile')){
+    $('btn-home-profile').addEventListener('click', () => {
+      playPop();
+      window.__requireParentGate('Jawab soalan matematik untuk menukar atau menambah Profil Anak.', () => {
+        renderProfilesModal(); openModal('modal-profiles');
+      });
+    });
+  }
+  if($('btn-open-profiles')){
+    $('btn-open-profiles').addEventListener('click', () => {
+      playPop(); closeModal('modal-settings'); renderProfilesModal(); openModal('modal-profiles');
+    });
+  }
+  if($('btn-open-report')){
+    $('btn-open-report').addEventListener('click', () => {
+      playPop(); closeModal('modal-settings'); renderProgressReport(); openModal('modal-report');
+    });
+  }
+  if($('btn-open-aac-ed')){
+    $('btn-open-aac-ed').addEventListener('click', () => {
+      playPop(); closeModal('modal-settings'); renderAacEditorList(); openModal('modal-aac-editor');
+    });
+  }
+  if($('btn-aac-manage')){
+    $('btn-aac-manage').addEventListener('click', () => {
+      playPop();
+      window.__requireParentGate('Jawab soalan matematik untuk mengurus Kad AAC Sendiri.', () => {
+        renderAacEditorList(); openModal('modal-aac-editor');
+      });
+    });
+  }
+  document.querySelectorAll('[data-ttsrate]').forEach(b => {
+    b.addEventListener('click', () => {
+      state.ttsRate = Number(b.dataset.ttsrate) || 0.88;
+      saveState(); syncSettingsUI(); playPop();
+      speakText('Ini kelajuan suara TunasCilik.');
+    });
+  });
+  if($('set-volume')){
+    $('set-volume').addEventListener('input', (e) => {
+      state.volume = Math.max(0.3, Math.min(1.0, Number(e.target.value) / 100));
+      if($('vol-pct-lbl')) $('vol-pct-lbl').textContent = Math.round(state.volume * 100) + '%';
+      applyNativeSensorySettings();
+    });
+    $('set-volume').addEventListener('change', () => { saveState(); playPop(); });
+  }
+  if($('set-haptic')){
+    $('set-haptic').addEventListener('click', () => {
+      state.haptic = !state.haptic; saveState(); syncSettingsUI();
+      if(state.haptic) triggerHaptic(26);
+    });
+  }
+  document.querySelectorAll('[data-orient]').forEach(b => {
+    b.addEventListener('click', () => {
+      state.orientation = b.dataset.orient;
+      saveState(); syncSettingsUI(); playPop();
+      showToast('📱', `Orientasi skrin ditetapkan: ${b.textContent}`);
+    });
+  });
+  if($('set-parentgate')){
+    $('set-parentgate').addEventListener('click', () => {
+      state.parentGate = !state.parentGate; saveState(); syncSettingsUI(); playPop();
+      showToast('🔐', state.parentGate ? 'Kunci Tetapan Ibu Bapa diaktifkan.' : 'Kunci Tetapan dimatikan.');
+    });
+  }
+
+  // Initialize Profiles & Native Sensory Settings on boot
+  loadProfiles();
+  applyActiveProfileToLive();
+  applyNativeSensorySettings();
+
+  // Android OTA Auto-Update bridge UI (with APK Upgrade Notice)
+  let otaApkUrl = '';
   function syncOtaUI(){
-    const verLbl = $('ota-ver-label'), msgEl = $('ota-status-msg'), applyBtn = $('btn-ota-apply'), chkBtn = $('btn-ota-check');
+    const verLbl = $('ota-ver-label'), msgEl = $('ota-status-msg'), applyBtn = $('btn-ota-apply'), chkBtn = $('btn-ota-check'), apkBtn = $('btn-ota-apk');
     if(window.AndroidOTA && typeof window.AndroidOTA.getInfo === 'function'){
       try{
         const info = JSON.parse(window.AndroidOTA.getInfo() || '{}');
@@ -15215,6 +15955,11 @@ document.addEventListener('DOMContentLoaded', () => {
           applyBtn.style.display = 'inline-flex';
           if(msgEl) msgEl.textContent = `✨ Kemaskini v${info.pendingVersion} sedia dipasang. Ketik Muat Semula!`;
         }
+        if(info.needsApkUpdate && info.apkUrl && apkBtn){
+          otaApkUrl = info.apkUrl;
+          apkBtn.style.display = 'inline-flex';
+          if(msgEl) msgEl.textContent = '📲 Versi APK baharu tersedia dengan ciri Android terkini!';
+        }
       }catch(e){}
     } else if(chkBtn && msgEl){
       chkBtn.style.display = 'none';
@@ -15222,11 +15967,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   window.onOtaStatus = (status, message) => {
-    const msgEl = $('ota-status-msg'), applyBtn = $('btn-ota-apply');
+    const msgEl = $('ota-status-msg'), applyBtn = $('btn-ota-apply'), apkBtn = $('btn-ota-apk');
     if(msgEl && message) msgEl.textContent = message;
     if(status === 'ready' && applyBtn) applyBtn.style.display = 'inline-flex';
-    if(status === 'uptodate' || status === 'offline' || status === 'error'){
-      showToast(status === 'uptodate' ? '✅' : 'ℹ️', message || '');
+    if(status === 'apk_update' && apkBtn){
+      syncOtaUI();
+      apkBtn.style.display = 'inline-flex';
+    }
+    if(status === 'uptodate' || status === 'offline' || status === 'error' || status === 'apk_update'){
+      showToast(status === 'uptodate' ? '✅' : (status === 'apk_update' ? '📲' : 'ℹ️'), message || '');
     }
   };
   window.onOtaUpdateReady = (ver, notes) => {
@@ -15251,14 +16000,36 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+  if($('btn-ota-apk')){
+    $('btn-ota-apk').addEventListener('click', () => {
+      playPop();
+      if(otaApkUrl && window.AndroidOTA && typeof window.AndroidOTA.openApkDownload === 'function'){
+        window.AndroidOTA.openApkDownload(otaApkUrl);
+      }
+    });
+  }
   syncOtaUI();
 
-  // Responsive redraw on resize / orientation change
-  window.addEventListener('resize', () => {
+  // Responsive redraw on resize / orientation change across ALL active canvases
+  let resizeDebounce = null;
+  function handleResponsiveRedraw(){
     renderBackground();
-    if(currentView === 'suai') redrawSuaiLines();
-    if(currentView === 'write') drawTraceCanvas();
-    if(currentView === 'laluan') drawLaluanCanvas();
+    if(currentView === 'suai' && typeof redrawSuaiLines === 'function') redrawSuaiLines();
+    if(currentView === 'draw' && typeof resizeDrawCanvas === 'function') resizeDrawCanvas();
+    if(currentView === 'write' && typeof drawTraceCanvas === 'function') drawTraceCanvas();
+    if(currentView === 'laluan' && typeof drawLaluanCanvas === 'function') drawLaluanCanvas();
+    if(currentView === 'buih' && typeof resizeBuihCanvas === 'function') resizeBuihCanvas();
+    if(currentView === 'gosok' && typeof initGosok === 'function') initGosok();
+    if(currentView === 'jejakot' && typeof drawJejakOt === 'function') drawJejakOt();
+    if(currentView === 'botol' && typeof initBotol === 'function') initBotol();
+    if(currentView === 'gunting' && typeof drawGunting === 'function') drawGunting();
+  }
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeDebounce);
+    resizeDebounce = setTimeout(handleResponsiveRedraw, 120);
+  });
+  window.addEventListener('orientationchange', () => {
+    setTimeout(handleResponsiveRedraw, 220);
   });
 });
 </script>

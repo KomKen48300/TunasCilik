@@ -4,7 +4,9 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.Rect;
@@ -12,10 +14,14 @@ import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.view.WindowInsets;
@@ -23,6 +29,7 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -37,7 +44,6 @@ import org.json.JSONObject;
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -53,8 +59,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
-    private static final int BUNDLED_OTA_VERSION = 6;
-    private static final String BUNDLED_VERSION_NAME = "1.1.4";
+    private static final int APK_VERSION_CODE = 7;
+    private static final int BUNDLED_OTA_VERSION = 7;
+    private static final String BUNDLED_VERSION_NAME = "1.2.0";
     private static final String OTA_MANIFEST_URL =
         "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/ota/version.json";
     private static final String PREFS_OTA = "tunascilik_ota";
@@ -65,6 +72,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private WebView webView;
     private TextToSpeech tts;
     private boolean ttsReady = false;
+    private volatile float ttsRate = 0.88f;
+    private volatile float audioVolume = 0.92f;
     private MediaPlayer animalPlayer;
     private long lastBackPressMs = 0L;
     private OnBackInvokedCallback backCallback;
@@ -76,6 +85,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private volatile String activeSource = "bundled";
     private volatile String pendingVersionName = "";
     private volatile String pendingNotes = "";
+    private volatile boolean needsApkUpdate = false;
+    private volatile String remoteApkUrl = "";
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -133,6 +144,15 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 String otaPrefix = "file://" + getOtaDir().getAbsolutePath();
                 return !(url.startsWith("file:///android_asset/") || url.startsWith(otaPrefix));
             }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                super.onReceivedError(view, request, error);
+                // Automatic OTA rollback if a downloaded OTA HTML fails to load
+                if (request != null && request.isForMainFrame() && "ota".equals(activeSource)) {
+                    rollbackOtaToBundled();
+                }
+            }
         });
 
         setContentView(webView);
@@ -150,6 +170,20 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         mainHandler.postDelayed(() -> checkForOtaUpdate(false), 2500L);
     }
 
+    private void rollbackOtaToBundled() {
+        try {
+            File otaHtml = getOtaHtmlFile();
+            if (otaHtml.exists()) otaHtml.delete();
+            getSharedPreferences(PREFS_OTA, MODE_PRIVATE).edit().clear().apply();
+        } catch (Exception ignored) {}
+        activeSource = "bundled";
+        runOnUiThread(() -> {
+            if (webView != null) {
+                webView.loadUrl("file:///android_asset/index.html");
+            }
+        });
+    }
+
     private void updateGestureExclusionRects(final boolean exclude) {
         if (Build.VERSION.SDK_INT < 29 || webView == null) return;
         webView.post(() -> {
@@ -163,7 +197,6 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 if (w <= 0 || h <= 0) return;
                 float density = getResources().getDisplayMetrics().density;
                 int edgeW = Math.round(48f * density);
-                // Android caps edge gesture exclusion height at 200dp per vertical edge
                 int maxH = Math.min(h, Math.round(200f * density));
                 int top = Math.max(0, (h - maxH) / 2);
                 int bottom = Math.min(h, top + maxH);
@@ -315,6 +348,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 JSONObject manifest = new JSONObject(new String(manifestBytes, StandardCharsets.UTF_8));
 
                 int remoteVer = manifest.optInt("otaVersion", 0);
+                int minApk = manifest.optInt("minApkVersionCode", 0);
+                String apkUrl = manifest.optString("apkUrl", "");
                 String remoteVerName = manifest.optString("versionName", "");
                 String htmlUrl = manifest.optString("htmlUrl", "");
                 String expectedSha = manifest.optString("htmlSha256", "").trim().toLowerCase(Locale.US);
@@ -322,10 +357,22 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 String soundsBaseUrl = manifest.optString("soundsBaseUrl", "");
                 JSONArray soundsArr = manifest.optJSONArray("sounds");
 
+                if (minApk > APK_VERSION_CODE && apkUrl.startsWith("https://")) {
+                    needsApkUpdate = true;
+                    remoteApkUrl = apkUrl;
+                } else {
+                    needsApkUpdate = false;
+                    remoteApkUrl = apkUrl;
+                }
+
                 int currentVer = getActiveOtaVersion();
                 if (remoteVer <= currentVer || htmlUrl.isEmpty() || !htmlUrl.startsWith("https://")) {
                     if (userInitiated) {
-                        notifyJsOtaStatus("uptodate", "TunasCilik sudah berada pada versi terkini (v" + getActiveVersionName() + ").");
+                        if (needsApkUpdate) {
+                            notifyJsOtaStatus("apk_update", "Versi APK baharu (v" + remoteVerName + ") tersedia dengan ciri Android terkini!");
+                        } else {
+                            notifyJsOtaStatus("uptodate", "TunasCilik sudah berada pada versi terkini (v" + getActiveVersionName() + ").");
+                        }
                     }
                     return;
                 }
@@ -334,7 +381,6 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                     notifyJsOtaStatus("downloading", "Memuat turun kemaskini v" + remoteVerName + "...");
                 }
 
-                // Download HTML to temporary file and validate integrity before replacing
                 File otaDir = getOtaDir();
                 if (!otaDir.exists()) otaDir.mkdirs();
                 File tmpHtml = new File(otaDir, "index.html.tmp");
@@ -360,7 +406,6 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                     fos.flush();
                 }
 
-                // Download any new animal sounds listed in manifest that aren't bundled or cached yet
                 if (!soundsBaseUrl.isEmpty() && soundsBaseUrl.startsWith("https://") && soundsArr != null) {
                     File soundsDir = new File(otaDir, "sounds");
                     if (!soundsDir.exists()) soundsDir.mkdirs();
@@ -481,7 +526,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                     tts.setLanguage(Locale.getDefault());
                 }
             }
-            tts.setSpeechRate(0.88f);
+            tts.setSpeechRate(ttsRate);
             tts.setPitch(1.04f);
             ttsReady = true;
         }
@@ -581,9 +626,20 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             runOnUiThread(() -> {
                 try {
                     tts.stop();
+                    tts.setSpeechRate(ttsRate);
                     tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "tunascilik_tts");
                 } catch (Exception ignored) {}
             });
+        }
+
+        @JavascriptInterface
+        public void setRate(final float rate) {
+            ttsRate = Math.max(0.55f, Math.min(1.35f, rate));
+            if (ttsReady && tts != null) {
+                runOnUiThread(() -> {
+                    try { tts.setSpeechRate(ttsRate); } catch (Exception ignored) {}
+                });
+            }
         }
 
         @JavascriptInterface
@@ -598,6 +654,11 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     }
 
     private class AudioBridge {
+        @JavascriptInterface
+        public void setVolume(final float vol) {
+            audioVolume = Math.max(0.15f, Math.min(1.0f, vol));
+        }
+
         @JavascriptInterface
         public boolean play(final String id) {
             if (id == null || !id.matches("[a-z0-9_]+")) return false;
@@ -618,7 +679,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                         mp.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
                         afd.close();
                     }
-                    mp.setVolume(0.95f, 0.95f);
+                    float v = audioVolume;
+                    mp.setVolume(v, v);
                     mp.setOnCompletionListener(player -> releaseAnimalPlayer());
                     mp.setOnErrorListener((player, what, extra) -> {
                         releaseAnimalPlayer();
@@ -648,9 +710,12 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 o.put("versionName", getActiveVersionName());
                 o.put("otaVersion", getActiveOtaVersion());
                 o.put("bundledVersion", BUNDLED_OTA_VERSION);
+                o.put("apkVersionCode", APK_VERSION_CODE);
                 o.put("source", activeSource);
                 o.put("pendingVersion", pendingVersionName);
                 o.put("pendingNotes", pendingNotes);
+                o.put("needsApkUpdate", needsApkUpdate);
+                o.put("apkUrl", remoteApkUrl);
                 return o.toString();
             } catch (Exception e) {
                 return "{}";
@@ -670,12 +735,63 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 loadBestAvailableHtml();
             });
         }
+
+        @JavascriptInterface
+        public void openApkDownload(final String url) {
+            if (url == null) return;
+            if (!(url.startsWith("https://github.com/KomKen48300/TunasCilik/")
+                    || url.startsWith("https://drive.google.com/"))) {
+                return;
+            }
+            runOnUiThread(() -> {
+                try {
+                    Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    startActivity(i);
+                } catch (Exception ignored) {}
+            });
+        }
     }
 
     private class UiBridge {
         @JavascriptInterface
         public void setFullscreen(final boolean enabled) {
             applySystemBars(enabled);
+        }
+
+        @JavascriptInterface
+        public void setOrientation(final String mode) {
+            runOnUiThread(() -> {
+                try {
+                    if ("landscape".equals(mode)) {
+                        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+                    } else if ("portrait".equals(mode)) {
+                        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
+                    } else {
+                        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+                    }
+                } catch (Exception ignored) {}
+            });
+        }
+
+        @JavascriptInterface
+        @SuppressWarnings("deprecation")
+        public void haptic(final int ms) {
+            final int dur = Math.max(8, Math.min(60, ms));
+            try {
+                Vibrator v = null;
+                if (Build.VERSION.SDK_INT >= 31) {
+                    VibratorManager vm = (VibratorManager) getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                    if (vm != null) v = vm.getDefaultVibrator();
+                } else {
+                    v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                }
+                if (v == null || !v.hasVibrator()) return;
+                if (Build.VERSION.SDK_INT >= 26) {
+                    v.vibrate(VibrationEffect.createOneShot(dur, 72));
+                } else {
+                    v.vibrate(dur);
+                }
+            } catch (Exception ignored) {}
         }
 
         @JavascriptInterface

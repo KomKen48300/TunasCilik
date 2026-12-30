@@ -1,8 +1,10 @@
 {
-  "otaVersion": 6,
-  "versionName": "1.1.4",
+  "otaVersion": 7,
+  "minApkVersionCode": 7,
+  "versionName": "1.2.0",
+  "apkUrl": "https://github.com/KomKen48300/TunasCilik/raw/main/dist/TunasCilik.apk",
   "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
-  "htmlSha256": "0a5274e19e2e703038f0d626ce5415d3fbba6c8b7c9edaf01243cb8df3774899",
+  "htmlSha256": "6645ca04ffa3d2e063abefa001d32ab6ae6d189465d77d36cef90e680655191b",
   "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
   "sounds": [
     "bee",
@@ -20,7 +22,16 @@
     "monkey",
     "owl",
     "snake",
-    "tiger"
+    "tiger",
+    "veh_ambulance",
+    "veh_bike",
+    "veh_car",
+    "veh_fire",
+    "veh_heli",
+    "veh_plane",
+    "veh_police",
+    "veh_ship",
+    "veh_train"
   ],
-  "notes": "Anti-ghost touch (tolak tapak tangan/tepi), kunci 2x leret Back, zon larangan gesture & Pin Skrin Android"
+  "notes": "v1.2.0: Gerbang Ibu Bapa, Profil Anak, Laporan Kemajuan, Editor Kad AAC, Kawalan Sensori/Haptic/Orientasi, 9 Bunyi Kenderaan & Ikon Adaptif"
 }

@@ -2,10 +2,12 @@ package my.tunascilik.app;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.net.ConnectivityManager;
@@ -42,14 +44,17 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
-    private static final int BUNDLED_OTA_VERSION = 5;
-    private static final String BUNDLED_VERSION_NAME = "1.1.3";
+    private static final int BUNDLED_OTA_VERSION = 6;
+    private static final String BUNDLED_VERSION_NAME = "1.1.4";
     private static final String OTA_MANIFEST_URL =
         "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/ota/version.json";
     private static final String PREFS_OTA = "tunascilik_ota";
@@ -96,6 +101,11 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         webView.setLongClickable(false);
         webView.setOnLongClickListener(v -> true);
         webView.setHapticFeedbackEnabled(false);
+        webView.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or_, ob) -> {
+            if (immersiveFullscreen) {
+                updateGestureExclusionRects(true);
+            }
+        });
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -140,9 +150,35 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         mainHandler.postDelayed(() -> checkForOtaUpdate(false), 2500L);
     }
 
+    private void updateGestureExclusionRects(final boolean exclude) {
+        if (Build.VERSION.SDK_INT < 29 || webView == null) return;
+        webView.post(() -> {
+            try {
+                if (!exclude) {
+                    webView.setSystemGestureExclusionRects(Collections.emptyList());
+                    return;
+                }
+                int w = webView.getWidth();
+                int h = webView.getHeight();
+                if (w <= 0 || h <= 0) return;
+                float density = getResources().getDisplayMetrics().density;
+                int edgeW = Math.round(48f * density);
+                // Android caps edge gesture exclusion height at 200dp per vertical edge
+                int maxH = Math.min(h, Math.round(200f * density));
+                int top = Math.max(0, (h - maxH) / 2);
+                int bottom = Math.min(h, top + maxH);
+                List<Rect> rects = new ArrayList<>(2);
+                rects.add(new Rect(0, top, edgeW, bottom));
+                rects.add(new Rect(Math.max(0, w - edgeW), top, w, bottom));
+                webView.setSystemGestureExclusionRects(rects);
+            } catch (Exception ignored) {}
+        });
+    }
+
     @SuppressWarnings("deprecation")
     private void applySystemBars(final boolean fullscreen) {
         immersiveFullscreen = fullscreen;
+        updateGestureExclusionRects(fullscreen);
         runOnUiThread(() -> {
             try {
                 if (Build.VERSION.SDK_INT >= 30) {
@@ -640,6 +676,40 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         @JavascriptInterface
         public void setFullscreen(final boolean enabled) {
             applySystemBars(enabled);
+        }
+
+        @JavascriptInterface
+        public boolean isPinned() {
+            try {
+                ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+                return am != null && am.getLockTaskModeState() != ActivityManager.LOCK_TASK_MODE_NONE;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public void pinApp() {
+            runOnUiThread(() -> {
+                try {
+                    startLockTask();
+                } catch (Exception e) {
+                    Toast.makeText(
+                        MainActivity.this,
+                        "Aktifkan 'App Pinning' dalam Tetapan Android > Keselamatan terlebih dahulu.",
+                        Toast.LENGTH_LONG
+                    ).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void unpinApp() {
+            runOnUiThread(() -> {
+                try {
+                    stopLockTask();
+                } catch (Exception ignored) {}
+            });
         }
     }
 }

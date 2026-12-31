@@ -4017,7 +4017,7 @@ body.in-game .kd-big-card{max-width:min(94vw,540px);min-height:clamp(280px,48dvh
     </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.4.1)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.4.2)</small></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -18094,30 +18094,35 @@ document.addEventListener('DOMContentLoaded', () => {
     playPop(); speechSlow = !speechSlow; initSpeech();
   });
 
-  // --- G. ISLAMIC CORNER (HIJAIYAH, TRACING & DOA HARIAN) ---
+  // --- G. ISLAMIC CORNER (HIJAIYAH, TRACING & DOA HARIAN — 36 AUTHENTIC ARABIC MP3s) ---
   const HIJAIYAH = [
-    {ar:'ا', rm:'Alif'},{ar:'ب', rm:'Ba'},{ar:'ت', rm:'Ta'},{ar:'ث', rm:'Tha'},
-    {ar:'ج', rm:'Jim'},{ar:'ح', rm:'Ha'},{ar:'خ', rm:'Kha'},{ar:'د', rm:'Dal'},
-    {ar:'ذ', rm:'Dzal'},{ar:'ر', rm:'Ra'},{ar:'ز', rm:'Zai'},{ar:'س', rm:'Sin'},
-    {ar:'ش', rm:'Syin'},{ar:'ص', rm:'Sod'},{ar:'ض', rm:'Dhod'},{ar:'ط', rm:'Tho'},
-    {ar:'ظ', rm:'Zho'},{ar:'ع', rm:'Ain'},{ar:'غ', rm:'Ghain'},{ar:'ف', rm:'Fa'},
-    {ar:'ق', rm:'Qaf'},{ar:'ك', rm:'Kaf'},{ar:'ل', rm:'Lam'},{ar:'م', rm:'Mim'},
-    {ar:'ن', rm:'Nun'},{ar:'و', rm:'Wau'},{ar:'ه', rm:'Ha'},{ar:'ي', rm:'Ya'}
+    {ar:'ا', rm:'Alif', snd:'hij_01'},{ar:'ب', rm:'Ba', snd:'hij_02'},{ar:'ت', rm:'Ta', snd:'hij_03'},{ar:'ث', rm:'Tsa', snd:'hij_04'},
+    {ar:'ج', rm:'Jim', snd:'hij_05'},{ar:'ح', rm:'Ha', snd:'hij_06'},{ar:'خ', rm:'Kha', snd:'hij_07'},{ar:'د', rm:'Dal', snd:'hij_08'},
+    {ar:'ذ', rm:'Dzal', snd:'hij_09'},{ar:'ر', rm:'Ra', snd:'hij_10'},{ar:'ز', rm:'Zai', snd:'hij_11'},{ar:'س', rm:'Sin', snd:'hij_12'},
+    {ar:'ش', rm:'Syin', snd:'hij_13'},{ar:'ص', rm:'Sod', snd:'hij_14'},{ar:'ض', rm:'Dhod', snd:'hij_15'},{ar:'ط', rm:'Tho', snd:'hij_16'},
+    {ar:'ظ', rm:'Zho', snd:'hij_17'},{ar:'ع', rm:"'Ain", snd:'hij_18'},{ar:'غ', rm:'Ghain', snd:'hij_19'},{ar:'ف', rm:'Fa', snd:'hij_20'},
+    {ar:'ق', rm:'Qaf', snd:'hij_21'},{ar:'ك', rm:'Kaf', snd:'hij_22'},{ar:'ل', rm:'Lam', snd:'hij_23'},{ar:'م', rm:'Mim', snd:'hij_24'},
+    {ar:'ن', rm:'Nun', snd:'hij_25'},{ar:'و', rm:'Wau', snd:'hij_26'},{ar:'ه', rm:'Ha', snd:'hij_27'},{ar:'ي', rm:'Ya', snd:'hij_28'}
   ];
   const DOA_HARIAN = [
-    {ico:'🍽️', ttl:'Doa Sebelum Makan', ar:'اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ', rm:'Allahumma barik lana fima razaqtana wa qina azabannar.', ms:'Ya Allah, berkatilah rezeki yang Engkau kurniakan kepada kami dan jauhkanlah kami daripada azab api neraka.'},
-    {ico:'😋', ttl:'Doa Selepas Makan', ar:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ', rm:'Alhamdulillahillazi at-amana wa saqana wa ja-alana muslimin.', ms:'Segala puji bagi Allah yang telah memberi kami makan dan minum serta menjadikan kami orang Islam.'},
-    {ico:'🌙', ttl:'Doa Sebelum Tidur', ar:'بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ', rm:'Bismika Allahumma ahya wa bismika amut.', ms:'Dengan nama-Mu ya Allah, aku hidup dan dengan nama-Mu aku mati.'},
-    {ico:'☀️', ttl:'Doa Bangun Tidur', ar:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', rm:'Alhamdulillahillazi ahyana ba-da ma amatana wa ilaihin nusyur.', ms:'Segala puji bagi Allah yang menghidupkan kami semula selepas tidur.'},
-    {ico:'📚', ttl:'Doa Belajar', ar:'رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا', rm:'Rabbi zidni ilma, warzuqni fahma.', ms:'Ya Tuhanku, tambahkanlah ilmuku dan kurniakanlah kefahaman kepadaku.'},
-    {ico:'🚗', ttl:'Doa Naik Kenderaan', ar:'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ', rm:'Subhanallazi sakh-khara lana haza wa ma kunna lahu muqrinin.', ms:'Maha Suci Allah yang telah memudahkan kenderaan ini untuk kami.'},
-    {ico:'👨‍👩‍👧', ttl:'Doa Untuk Ibu Bapa', ar:'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', rm:'Rabbighfirli waliwalidayya warhamhuma kama rabbayani saghira.', ms:'Ya Allah, ampunilah dosaku dan dosa kedua ibu bapaku serta kasihanilah mereka.'},
-    {ico:'🚿', ttl:'Doa Masuk Tandas', ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ', rm:'Allahumma inni a-uzubika minal khubusi wal khaba-is.', ms:'Ya Allah, aku berlindung dengan-Mu daripada syaitan yang jahat.'}
+    {ico:'🍽️', snd:'doa_01', ttl:'Doa Sebelum Makan', ar:'اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا، وَقِنَا عَذَابَ النَّارِ', rm:"Allahumma barik lana fima razaqtana, wa qina 'azabannar.", ms:'Ya Allah, berkatilah rezeki yang Engkau kurniakan kepada kami dan peliharalah kami daripada azab api neraka.'},
+    {ico:'😋', snd:'doa_02', ttl:'Doa Selepas Makan', ar:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَجَعَلَنَا مِنَ الْمُسْلِمِينَ', rm:"Alhamdulillahillazi at'amana wa saqana, wa ja'alana minal muslimin.", ms:'Segala puji bagi Allah yang telah memberi kami makan dan minum serta menjadikan kami golongan orang Islam.'},
+    {ico:'🌙', snd:'doa_03', ttl:'Doa Sebelum Tidur', ar:'بِاسْمِكَ اللَّهُمَّ أَحْيَا، وَبِاسْمِكَ أَمُوتُ', rm:'Bismika Allahumma ahya, wa bismika amut.', ms:'Dengan nama-Mu ya Allah, aku hidup dan dengan nama-Mu aku mati.'},
+    {ico:'☀️', snd:'doa_04', ttl:'Doa Bangun Tidur', ar:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ', rm:"Alhamdulillahillazi ahyana ba'da ma amatana, wa ilaihin nusyur.", ms:'Segala puji bagi Allah yang menghidupkan kami semula selepas mematikan kami (tidur), dan kepada-Nya kami dikembalikan.'},
+    {ico:'📚', snd:'doa_05', ttl:'Doa Belajar', ar:'رَبِّ زِدْنِي عِلْمًا، وَارْزُقْنِي فَهْمًا', rm:"Rabbi zidni 'ilma, warzuqni fahma.", ms:'Ya Tuhanku, tambahkanlah ilmuku dan kurniakanlah kefahaman yang baik kepadaku.'},
+    {ico:'🚗', snd:'doa_06', ttl:'Doa Naik Kenderaan', ar:'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ', rm:'Subhanallazi sakhkhara lana haza wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun.', ms:'Maha Suci Allah yang telah memudahkan kenderaan ini untuk kami sedangkan kami tidak mampu menguasainya, dan sesungguhnya kepada Tuhan kami, kami akan kembali.'},
+    {ico:'👨‍👩‍👧', snd:'doa_07', ttl:'Doa Untuk Ibu Bapa', ar:'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ، وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', rm:'Rabbighfirli waliwalidayya, warhamhuma kama rabbayani saghira.', ms:'Ya Allah, ampunilah dosaku dan dosa kedua ibu bapaku, serta kasihanilah mereka sebagaimana mereka mendidikku sejak kecil.'},
+    {ico:'🚿', snd:'doa_08', ttl:'Doa Masuk Tandas', ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ', rm:"Allahumma inni a'uzu bika minal khubusi wal khaba-is.", ms:'Ya Allah, sesungguhnya aku berlindung dengan-Mu daripada syaitan jantan dan syaitan betina.'}
   ];
+  function playHijAudio(h){
+    if(!h) return;
+    playRealAnimalAudio(h.snd, h.rm);
+  }
   let islTab = 'hij', islQuizMode = false, islQuizTarget = null, hijTraceIdx = 0, hijStrokes = 0;
   function initIslamik(){
     const box = $('isl-content'), qBtn = $('btn-isl-quiz');
     if(!box) return;
+    stopAnimalAudio();
     document.querySelectorAll('[data-isltab]').forEach(b => b.classList.toggle('active', b.dataset.isltab === islTab));
     if(qBtn){
       qBtn.style.display = islTab === 'hij' ? 'inline-flex' : 'none';
@@ -18131,21 +18136,24 @@ document.addEventListener('DOMContentLoaded', () => {
         const hdr = document.createElement('div');
         hdr.innerHTML = `<button type="button" class="btn btn-green" id="btn-hij-qplay" style="font-size:1.1rem">🔊 Cari Huruf: ${islQuizTarget.rm}</button>`;
         box.appendChild(hdr);
-        if($('btn-hij-qplay')) $('btn-hij-qplay').addEventListener('click', () => speakText('Huruf ' + islQuizTarget.rm));
-        speakText('Cari huruf ' + islQuizTarget.rm);
+        if($('btn-hij-qplay')) $('btn-hij-qplay').addEventListener('click', () => playHijAudio(islQuizTarget));
+        setTimeout(() => { if(currentView === 'islamik' && islTab === 'hij' && islQuizMode) playHijAudio(islQuizTarget); }, 160);
         const gr = document.createElement('div'); gr.className = 'hij-grid';
+        let qLocked = false;
         opts.forEach(h => {
           const b = document.createElement('button'); b.type='button'; b.className='hij-card';
           b.innerHTML = `<span class="hc-ar" style="font-size:2.8rem">${h.ar}</span>`;
           b.addEventListener('click', () => {
+            if(qLocked) return;
             if(h.ar === islQuizTarget.ar){
+              qLocked = true;
               b.classList.add('active');
               addStars(1, `Masya-Allah! Itu huruf ${h.rm}! +1⭐`, true);
-              speakText('Betul! Huruf ' + h.rm);
-              setTimeout(() => { if(currentView === 'islamik' && islTab === 'hij' && islQuizMode) initIslamik(); }, 1350);
+              playHijAudio(h);
+              setTimeout(() => { if(currentView === 'islamik' && islTab === 'hij' && islQuizMode) initIslamik(); }, 1450);
             } else {
               playTone(230, 0.1);
-              speakText('Cuba lagi. Cari huruf ' + islQuizTarget.rm);
+              setTimeout(() => { if(currentView === 'islamik' && islTab === 'hij' && islQuizMode && !qLocked) playHijAudio(islQuizTarget); }, 240);
             }
           });
           gr.appendChild(b);
@@ -18154,7 +18162,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         const tip = document.createElement('div');
         tip.style.cssText = 'font-size:.84rem;font-weight:800;color:var(--muted)';
-        tip.textContent = 'Ketik mana-mana huruf Hijaiyah (kanan ke kiri) untuk dengar sebutannya!';
+        tip.textContent = 'Ketik mana-mana huruf Hijaiyah (kanan ke kiri) untuk dengar sebutan Arab yang tepat!';
         box.appendChild(tip);
         const gr = document.createElement('div'); gr.className = 'hij-grid';
         HIJAIYAH.forEach(h => {
@@ -18162,7 +18170,7 @@ document.addEventListener('DOMContentLoaded', () => {
           b.innerHTML = `<span class="hc-ar">${h.ar}</span><span class="hc-rm">${h.rm}</span>`;
           b.addEventListener('click', () => {
             gr.querySelectorAll('.hij-card.active').forEach(x => x.classList.remove('active'));
-            b.classList.add('active'); playPop(); speakText(h.rm);
+            b.classList.add('active'); triggerHaptic(14); playHijAudio(h);
           });
           gr.appendChild(b);
         });
@@ -18181,16 +18189,16 @@ document.addEventListener('DOMContentLoaded', () => {
           <canvas id="hij-canvas" style="width:100%;height:100%;display:block;touch-action:none"></canvas>
         </div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-          <button type="button" class="btn btn-sm" id="btn-hij-speak">🔊 Sebut</button>
+          <button type="button" class="btn btn-sm btn-green" id="btn-hij-speak">🔊 Sebut Arab</button>
           <button type="button" class="btn btn-sm btn-red" id="btn-hij-clear">🧹 Padam</button>
-          <button type="button" class="btn btn-sm btn-green" id="btn-hij-done">✅ Siap (+1⭐)</button>
+          <button type="button" class="btn btn-sm btn-blue" id="btn-hij-done">✅ Siap (+1⭐)</button>
         </div>`;
-      speakText('Tulis huruf ' + cur.rm);
+      setTimeout(() => { if(currentView === 'islamik' && islTab === 'trace') playHijAudio(cur); }, 150);
       drawHijCanvas();
       bindHijCanvas();
       $('btn-hij-prev').addEventListener('click', () => { playPop(); hijTraceIdx = (hijTraceIdx + HIJAIYAH.length - 1) % HIJAIYAH.length; initIslamik(); });
       $('btn-hij-next').addEventListener('click', () => { playPop(); hijTraceIdx = (hijTraceIdx + 1) % HIJAIYAH.length; initIslamik(); });
-      $('btn-hij-speak').addEventListener('click', () => { playPop(); speakText(cur.rm); });
+      $('btn-hij-speak').addEventListener('click', () => { triggerHaptic(14); playHijAudio(cur); });
       $('btn-hij-clear').addEventListener('click', () => { playPop(); hijStrokes = 0; drawHijCanvas(); });
       $('btn-hij-done').addEventListener('click', () => {
         if(hijStrokes < 6){ showToast('✍️', 'Lukis mengikut garis huruf dahulu ya!'); return; }
@@ -18202,15 +18210,21 @@ document.addEventListener('DOMContentLoaded', () => {
       DOA_HARIAN.forEach(d => {
         const card = document.createElement('div'); card.className = 'doa-card';
         card.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
             <strong style="font-size:.96rem;color:#065F46">${d.ico} ${d.ttl}</strong>
-            <button type="button" class="btn btn-sm btn-green">🔊 Baca</button>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm btn-green" data-doa-ar="1">🔊 Baca Doa</button>
+              <button type="button" class="btn btn-sm btn-blue" data-doa-ms="1">📖 Maksud</button>
+            </div>
           </div>
           <div class="doa-ar">${d.ar}</div>
           <div class="doa-rm">${d.rm}</div>
           <div class="doa-ms">Maksud: ${d.ms}</div>`;
-        card.querySelector('button').addEventListener('click', () => {
-          playPop(); speakText(`${d.ttl}. ${d.rm}. Maksudnya, ${d.ms}`, 0.78);
+        card.querySelector('[data-doa-ar]').addEventListener('click', () => {
+          triggerHaptic(14); playRealAnimalAudio(d.snd, d.rm);
+        });
+        card.querySelector('[data-doa-ms]').addEventListener('click', () => {
+          playPop(); stopAnimalAudio(); speakText(`${d.ttl}. Maksudnya, ${d.ms}`, 0.84);
         });
         box.appendChild(card);
       });

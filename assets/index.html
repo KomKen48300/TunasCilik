@@ -1152,6 +1152,37 @@ body.bedtime-dim::after{content:'';position:fixed;inset:0;background:rgba(120,53
 .gmgr-row.is-hidden{opacity:.55;background:#F1F5F9}
 body.in-game .garden-stage{height:clamp(280px,46dvh,460px)}
 body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
+
+/* v1.3.4 Bigger, Clearer Visuals for 1-3 Tahun Games (No Difficulty Bar) */
+#view-kereta .kereta-track{height:126px;border-radius:24px}
+#view-kereta .kereta-runner{font-size:5.1rem}
+#view-kereta .kereta-grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
+#view-kereta .kereta-btn{min-height:124px;border-radius:24px;padding:10px 8px;gap:6px}
+#view-kereta .kereta-btn .ki{font-size:4.4rem;line-height:1}
+#view-kereta .kereta-btn .kn{font-size:.95rem;font-weight:900}
+#view-animal .animal-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+#view-animal .animal-btn{min-height:120px;padding:14px 8px;border-radius:22px}
+#view-animal .animal-btn span:first-child{font-size:4.2rem;line-height:1}
+#view-animal .animal-btn span:last-child{font-size:.95rem;font-weight:900}
+#view-cilukba .cilukba-spot .cb-cover{font-size:4.4rem}
+#view-cilukba .cilukba-spot .cb-animal{font-size:5.1rem}
+#view-makanbayi .makan-animal{font-size:6.2rem}
+#view-makanbayi .makan-bubble{font-size:3.8rem;padding:10px 22px}
+#view-makanbayi .makan-food-btn{min-width:112px;min-height:108px;font-size:4rem;border-radius:26px}
+#view-basuh .basuh-pet{font-size:9.4rem}
+#view-basuh .basuh-mud{width:72px;height:72px;font-size:2rem}
+#view-ketuk .ketuk-critter{font-size:4.6rem}
+#view-dengar .choice-btn,#view-bayang .choice-btn,#view-saiz .choice-btn,#view-banding .choice-btn,#view-sort .choice-btn{min-height:112px;border-radius:22px}
+#view-dengar .choice-btn .ce,#view-bayang .choice-btn .ce,#view-saiz .choice-btn .ce,#view-banding .choice-btn .ce,#view-sort .choice-btn .ce{font-size:3.9rem}
+#view-memory .mem-card{font-size:3.3rem;border-radius:18px}
+@media(min-width:720px){
+  #view-kereta .kereta-track{height:142px}
+  #view-kereta .kereta-runner{font-size:5.8rem}
+  #view-kereta .kereta-grid{grid-template-columns:repeat(auto-fit,minmax(154px,1fr));gap:14px}
+  #view-kereta .kereta-btn{min-height:142px}
+  #view-kereta .kereta-btn .ki{font-size:5.1rem}
+  #view-animal .animal-btn span:first-child{font-size:4.8rem}
+}
 </style>
 </head>
 <body>
@@ -1349,14 +1380,14 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
             <button type="button" class="game-tile" data-go="ketuk" data-gcat="sensori" data-age="1-3" data-starter="1"><span class="gi">🔨</span><span class="gt">Ketuk Haiwan Comel</span><span class="gs">Ketik haiwan yang mengintai</span></button>
             <button type="button" class="game-tile" data-go="makanbayi" data-gcat="hidup" data-age="1-3" data-starter="1"><span class="gi">🍼</span><span class="gt">Suap Haiwan Lapar</span><span class="gs">Beri makanan kegemaran haiwan</span></button>
             <button type="button" class="game-tile" data-go="basuh" data-gcat="sensori" data-age="1-3" data-starter="1"><span class="gi">🛁</span><span class="gt">Mandikan Haiwan</span><span class="gs">Ketik buih sabun hingga bersih</span></button>
-            <button type="button" class="game-tile" data-go="kereta" data-gcat="hidup" data-age="1-3" data-starter="1"><span class="gi">🚗</span><span class="gt">Hon Kenderaan!</span><span class="gs">Tekan kenderaan dengar bunyi sebenar</span></button>
+            <button type="button" class="game-tile" data-go="kereta" data-gcat="hidup" data-age="1-3" data-starter="1"><span class="gi">🚗</span><span class="gt">Hon Kenderaan!</span><span class="gs">12 kenderaan besar &amp; bunyi realistik</span></button>
             <button type="button" class="game-tile" data-go="bintangtidur" data-gcat="sensori" data-age="1-3" data-starter="1"><span class="gi">🌟</span><span class="gt">Tangkap Bintang</span><span class="gs">Nyalakan bintang dengan muzik lembut</span></button>
             <button type="button" class="game-tile" data-go="buih" data-gcat="sensori" data-age="1-3" data-starter="1"><span class="gi">🫧</span><span class="gt">Buih Tenang</span><span class="gs">Pecah buih warna &amp; huruf</span></button>
             <button type="button" class="game-tile" data-go="muzik" data-gcat="sensori" data-age="1-3"><span class="gi">🎹</span><span class="gt">Xilofon Pelangi</span><span class="gs">17 lagu &amp; kekunci bercahaya</span></button>
             <button type="button" class="game-tile" data-go="rentak" data-gcat="sensori" data-age="1-3"><span class="gi">🥁</span><span class="gt">Rentak Kompang</span><span class="gs">Pad ritma lembut &amp; lampu</span></button>
             <button type="button" class="game-tile" data-go="draw" data-gcat="sensori" data-age="1-3"><span class="gi">🖌️</span><span class="gt">Lukis &amp; Cop</span><span class="gs">Kanvas lukis bebas besar</span></button>
             <button type="button" class="game-tile" data-go="warna" data-gcat="sensori" data-age="1-3" data-starter="1"><span class="gi">🎨</span><span class="gt">Warnakan Gambar</span><span class="gs">Ketik warna bebas &amp; nombor</span></button>
-            <button type="button" class="game-tile" data-go="animal" data-gcat="hidup" data-age="1-3" data-starter="1"><span class="gi">🐾</span><span class="gt">Bunyi Binatang</span><span class="gs">Dengar bunyi 4–12 haiwan</span></button>
+            <button type="button" class="game-tile" data-go="animal" data-gcat="hidup" data-age="1-3" data-starter="1"><span class="gi">🐾</span><span class="gt">Bunyi Binatang</span><span class="gs">12 haiwan besar &amp; bunyi sebenar</span></button>
             <button type="button" class="game-tile" data-go="body" data-gcat="hidup" data-age="1-3"><span class="gi">🧍</span><span class="gt">Tubuh Badan</span><span class="gs">Sentuh &amp; kenal anggota badan</span></button>
             <button type="button" class="game-tile" data-go="dengar" data-gcat="bahasa" data-age="1-3" data-starter="1"><span class="gi">🎧</span><span class="gt">Teka Bunyi</span><span class="gs">Dengar &amp; pilih gambar</span></button>
             <button type="button" class="game-tile" data-go="sort" data-gcat="logik" data-age="1-3"><span class="gi">🎨</span><span class="gt">Warna &amp; Bentuk</span><span class="gs">Asing warna &amp; bentuk</span></button>
@@ -1629,7 +1660,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <span style="font-weight:900;font-size:.84rem;color:var(--muted)">Langkah: <span id="mem-moves">0</span></span>
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <div class="diff-bar" data-diffbar="memory"></div>
         <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
           <button type="button" class="btn btn-blue btn-sm" data-memsize="2x2">2×2</button>
           <button type="button" class="btn btn-sm" data-memsize="2x3">2×3</button>
@@ -1653,7 +1683,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         </div>
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <div class="diff-bar" data-diffbar="animal"></div>
         <div id="animal-banner" style="text-align:center;font-weight:900;color:var(--green-d)">Ketik gambar binatang untuk dengar bunyinya!</div>
         <div id="animal-quiz-controls" style="display:none;gap:8px;justify-content:center;flex-wrap:wrap">
           <button type="button" class="btn btn-blue btn-sm" id="btn-animal-replay">🔊 Ulang Bunyi</button>
@@ -1671,7 +1700,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-orange btn-sm" id="btn-sort-reset">🔄 Semula</button>
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <div class="diff-bar" data-diffbar="sort"></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
           <button type="button" class="btn btn-sm btn-green" data-sortmode="color">🎨 Ikut Warna</button>
           <button type="button" class="btn btn-sm" data-sortmode="shape">🔷 Ikut Bentuk</button>
@@ -1717,7 +1745,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         </div>
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <div class="diff-bar" data-diffbar="draw"></div>
         <div id="draw-guide" style="text-align:center;font-weight:900;font-size:.88rem;color:var(--green-d)">🖌️ Mod Bebas: lukis apa sahaja yang kamu suka!</div>
         <div class="draw-canvas-wrap"><canvas id="draw-canvas"></canvas></div>
         <div class="swatch-row" id="draw-colors"></div>
@@ -1769,7 +1796,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         </div>
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <div class="diff-bar" data-diffbar="body"></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
           <button type="button" class="btn btn-sm btn-green" data-bmode="explore">🔍 Teroka</button>
           <button type="button" class="btn btn-sm" data-bmode="find">🎯 Cari Bahagian</button>
@@ -1912,7 +1938,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         </div>
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <div class="diff-bar" data-diffbar="saiz"></div>
         <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-green" data-saizdir="asc">⬆️ Kecil → Besar</button>
           <button type="button" class="btn btn-sm" data-saizdir="desc">⬇️ Besar → Kecil</button>
@@ -2065,7 +2090,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-buih-next">🔄 Sasaran Lain</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px">
-        <div class="diff-bar" data-diffbar="buih"></div>
         <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-green" data-buihmode="color">🎨 Warna</button>
           <button type="button" class="btn btn-sm" data-buihmode="num">🔢 Nombor</button>
@@ -2123,7 +2147,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-banding-next">🔄 Lain</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:12px">
-        <div class="diff-bar" data-diffbar="banding"></div>
         <div id="banding-prompt" style="font-size:1.08rem;font-weight:900;color:var(--green-d)">Kotak manakah LEBIH BANYAK?</div>
         <div class="banding-boxes">
           <button type="button" class="banding-box" id="banding-left">
@@ -2243,7 +2266,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-orange btn-sm" id="btn-warna-clear">🔄 Semula</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px">
-        <div class="diff-bar" data-diffbar="warna"></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
           <button type="button" class="chip active" data-warnapic="rumah">🏡 Rumah</button>
           <button type="button" class="chip" data-warnapic="rama">🦋 Rama-rama</button>
@@ -2263,7 +2285,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-dengar-next">🔄 Lain</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:12px">
-        <div class="diff-bar" data-diffbar="dengar"></div>
         <div class="seg-row" style="justify-content:center" id="dengar-mode-row">
           <button type="button" class="seg-btn active" data-dmode="word">🗣️ Perkataan</button>
           <button type="button" class="seg-btn" data-dmode="real">🌧️ Bunyi Alam &amp; Muzik</button>
@@ -3014,7 +3035,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-bayang-next">🔄 Lain</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px">
-        <div class="diff-bar" data-diffbar="bayang"></div>
         <div id="bayang-guide" style="font-weight:900;font-size:.96rem;color:var(--green-d)">Siapakah atau apakah pemilik bayang hitam ini?</div>
         <div id="bayang-sil" style="font-size:5rem;line-height:1.1;filter:brightness(0) contrast(1.2);transition:filter .3s;user-select:none">🎸</div>
         <div id="bayang-clue" style="font-weight:800;font-size:.84rem;color:var(--muted)">Perhatikan bentuk bayangnya dengan teliti!</div>
@@ -3513,7 +3533,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-cilukba-next">🔄</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px;justify-content:center">
-        <div class="diff-bar" data-diffbar="cilukba"></div>
         <div id="cilukba-bar" class="toddler-visual-bar"></div>
         <div id="cilukba-dots" class="asd-prog-dots"></div>
         <div id="cilukba-grid" class="cilukba-grid"></div>
@@ -3528,7 +3547,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-belon-next">🔄</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:8px">
-        <div class="diff-bar" data-diffbar="belon"></div>
         <div id="belon-bar" class="toddler-visual-bar"></div>
         <div id="belon-dots" class="asd-prog-dots"></div>
         <div class="mini-canvas-wrap" style="border-color:#F9A8D4;background:linear-gradient(180deg,#E0F2FE,#FFF1F2)">
@@ -3545,7 +3563,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-ketuk-next">🔄</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px;justify-content:center">
-        <div class="diff-bar" data-diffbar="ketuk"></div>
         <div id="ketuk-dots" class="asd-prog-dots"></div>
         <div id="ketuk-grid" class="ketuk-grid"></div>
       </div>
@@ -3559,7 +3576,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-makanbayi-next">🔄</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px;justify-content:center">
-        <div class="diff-bar" data-diffbar="makanbayi"></div>
         <div id="makanbayi-dots" class="asd-prog-dots"></div>
         <div class="makan-stage">
           <div id="makanbayi-bubble" class="makan-bubble">🐟</div>
@@ -3577,7 +3593,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-basuh-next">🔄</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px;justify-content:center">
-        <div class="diff-bar" data-diffbar="basuh"></div>
         <div id="basuh-dots" class="asd-prog-dots"></div>
         <div id="basuh-tub" class="basuh-tub">
           <div id="basuh-pet" class="basuh-pet">🐘</div>
@@ -3593,7 +3608,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-kereta-mode">🎧 Teka</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px">
-        <div class="diff-bar" data-diffbar="kereta"></div>
         <div id="kereta-bar" class="toddler-visual-bar"></div>
         <div class="kereta-track">
           <div id="kereta-runner" class="kereta-runner">🚗</div>
@@ -3610,7 +3624,6 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         <button type="button" class="btn btn-blue btn-sm" id="btn-bintang-next">🔄</button>
       </div>
       <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px;justify-content:center">
-        <div class="diff-bar" data-diffbar="bintangtidur"></div>
         <div id="bintang-dots" class="asd-prog-dots"></div>
         <div id="bintang-sky" class="bintang-sky">
           <button type="button" id="bintang-moon" class="bintang-moon" aria-label="Bulan">🌙</button>
@@ -3883,7 +3896,7 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
     </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.3.3)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.3.4)</small></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -4768,8 +4781,9 @@ function onDragCancel(e){
 const DIFF = {};
 const MISSIONS = {}; // key: gameKey|diff -> {cur, trophies}
 const MISSION_GOALS = {easy: 5, med: 7, hard: 9, pro: 12};
-function getDiff(k){ return DIFF[k] || 'easy'; }
-function setDiff(k, lvl){ DIFF[k] = lvl; missionJustCompleted[k] = false; syncDiffBars(k); }
+const NO_DIFF_13 = new Set(['cilukba','belon','ketuk','makanbayi','basuh','kereta','bintangtidur','buih','muzik','rentak','draw','warna','animal','body','dengar','sort','bayang','saiz','banding','memory']);
+function getDiff(k){ return NO_DIFF_13.has(k) ? 'easy' : (DIFF[k] || 'easy'); }
+function setDiff(k, lvl){ if(NO_DIFF_13.has(k)) return; DIFF[k] = lvl; missionJustCompleted[k] = false; syncDiffBars(k); }
 function getMissionState(k){
   const d = getDiff(k);
   const mk = `${k}|${d}`;
@@ -4777,7 +4791,7 @@ function getMissionState(k){
   return {st: MISSIONS[mk], goal: MISSION_GOALS[d] || 5};
 }
 function recordMissionStep(k){
-  if(!k || !document.querySelector(`[data-diffbar="${k}"]`)) return;
+  if(!k || NO_DIFF_13.has(k) || !document.querySelector(`[data-diffbar="${k}"]`)) return;
   const {st, goal} = getMissionState(k);
   if(st.cur >= goal) st.cur = 0;
   st.cur++;
@@ -5265,8 +5279,7 @@ const ANIMALS = [
   {id:'monkey',e:'🐒',n:'Monyet',s:'Uuu aaa',f:490},{id:'snake',e:'🐍',n:'Ular',s:'Ssssss',f:700}
 ];
 function getAnimalPool(){
-  const d = getDiff('animal');
-  return ANIMALS.slice(0, d === 'easy' ? 4 : d === 'med' ? 8 : 12);
+  return ANIMALS;
 }
 let animalMode = 'explore', animalQuizTarget = null, animalQuizLocked = false;
 function syncAnimalModeUI(){
@@ -11216,22 +11229,22 @@ const KENDERAAN_DATA = [
   {e:'🚑',n:'Ambulans',snd:'veh_ambulance',grp:'darat',fn:'Membawa pesakit dengan segera ke hospital.'},
   {e:'🚒',n:'Trak Bomba',snd:'veh_fire',grp:'darat',fn:'Membawa air dan anggota bomba untuk memadamkan api.'},
   {e:'🚓',n:'Kereta Polis',snd:'veh_police',grp:'darat',fn:'Membantu polis meronda dan menjaga keselamatan jalan.'},
-  {e:'🚌',n:'Bas Sekolah',snd:'veh_car',grp:'darat',fn:'Membawa ramai murid pergi dan pulang dari sekolah.'},
+  {e:'🚌',n:'Bas Sekolah',snd:'veh_bus',grp:'darat',fn:'Membawa ramai murid pergi dan pulang dari sekolah.'},
   {e:'🚕',n:'Teksi',snd:'veh_car',grp:'darat',fn:'Membawa penumpang ke destinasi yang dituju di bandar.'},
   {e:'🚗',n:'Kereta',snd:'veh_car',grp:'darat',fn:'Kenderaan keluarga beroda empat di jalan raya.'},
   {e:'🚲',n:'Basikal',snd:'veh_bike',grp:'darat',fn:'Kenderaan beroda dua yang dikayuh menggunakan kaki.'},
-  {e:'🏍️',n:'Motosikal',snd:'veh_car',grp:'darat',fn:'Kenderaan beroda dua yang laju dan menggunakan enjin.'},
-  {e:'🚜',n:'Traktor',grp:'darat',fn:'Membantu petani membajak tanah di ladang dan sawah.'},
+  {e:'🏍️',n:'Motosikal',snd:'veh_moto',grp:'darat',fn:'Kenderaan beroda dua yang laju dan menggunakan enjin.'},
+  {e:'🚜',n:'Traktor',snd:'veh_tractor',grp:'darat',fn:'Membantu petani membajak tanah di ladang dan sawah.'},
   {e:'🚂',n:'Kereta Api',snd:'veh_train',grp:'darat',fn:'Bergerak laju di atas landasan besi membawa penumpang.'},
-  {e:'🚚',n:'Lori',snd:'veh_car',grp:'darat',fn:'Mengangkut barang berat dan bekalan dari satu tempat ke tempat lain.'},
+  {e:'🚚',n:'Lori',snd:'veh_truck',grp:'darat',fn:'Mengangkut barang berat dan bekalan dari satu tempat ke tempat lain.'},
   {e:'🛵',n:'Skuter',snd:'veh_bike',grp:'darat',fn:'Kenderaan ringan untuk perjalanan jarak dekat di bandar.'},
   {e:'⛵',n:'Bot Layar',grp:'air',fn:'Bergerak di permukaan laut menggunakan tiupan angin.'},
   {e:'🚢',n:'Kapal Besar',snd:'veh_ship',grp:'air',fn:'Belayar jauh merentasi lautan membawa penumpang atau kontena.'},
-  {e:'🚤',n:'Bot Laju',snd:'veh_ship',grp:'air',fn:'Bergerak pantas di permukaan sungai dan laut.'},
+  {e:'🚤',n:'Bot Laju',snd:'veh_boat',grp:'air',fn:'Bergerak pantas di permukaan sungai dan laut.'},
   {e:'🛶',n:'Sampan',grp:'air',fn:'Perahu kayu kecil yang didayung menggunakan pengayuh.'},
   {e:'✈️',n:'Kapal Terbang',snd:'veh_plane',grp:'udara',fn:'Terbang tinggi di langit membawa penumpang ke negara jauh.'},
   {e:'🚁',n:'Helikopter',snd:'veh_heli',grp:'udara',fn:'Terbang menggunakan bilah kipas di atas dan boleh mendarat tegak.'},
-  {e:'🚀',n:'Roket',grp:'udara',fn:'Membawa angkasawan terbang tinggi menembusi ruang angkasa.'},
+  {e:'🚀',n:'Roket',snd:'veh_rocket',grp:'udara',fn:'Membawa angkasawan terbang tinggi menembusi ruang angkasa.'},
   {e:'🎈',n:'Belon Udara Panas',grp:'udara',fn:'Terapung perlahan di langit menggunakan udara panas.'}
 ];
 let kdMode = 'quiz', kdIdx = 0, kdCur = null, kdLocked = false, kdGrp = 'all';
@@ -15037,8 +15050,8 @@ function initKetuk(){
   ketukScore = 0;
   ketukUpIdx = -1;
   const d = getDiff('ketuk');
-  const holeCount = d === 'pro' ? 9 : d === 'hard' ? 6 : d === 'med' ? 4 : 3;
-  ketukGoal = d === 'pro' ? 10 : d === 'hard' ? 8 : d === 'med' ? 6 : 4;
+  const holeCount = 4;
+  ketukGoal = 5;
   renderAsdDots('ketuk-dots', 0, ketukGoal);
   const grid = $('ketuk-grid');
   if(!grid) return;
@@ -15130,7 +15143,7 @@ function renderMakanBayi(){
   pet.textContent = cur.pet;
   pet.classList.remove('happy');
   const d = getDiff('makanbayi');
-  const optCnt = d === 'pro' ? 5 : d === 'hard' ? 4 : d === 'med' ? 3 : 2;
+  const optCnt = 3;
   const distractors = ALL_BABY_FOODS.filter(f => f !== cur.food).sort(() => Math.random() - 0.5).slice(0, optCnt - 1);
   const opts = [cur.food, ...distractors].sort(() => Math.random() - 0.5);
   foodsEl.innerHTML = '';
@@ -15188,7 +15201,7 @@ function initBasuh(){
   basuhDone = false;
   basuhCleaned = 0;
   const d = getDiff('basuh');
-  basuhTotal = d === 'pro' ? 10 : d === 'hard' ? 8 : d === 'med' ? 6 : 4;
+  basuhTotal = 5;
   let pickIdx = Math.floor(Math.random() * BASUH_PETS.length);
   if(pickIdx === basuhLastIdx) pickIdx = (pickIdx + 1) % BASUH_PETS.length;
   basuhLastIdx = pickIdx;
@@ -15263,11 +15276,14 @@ const KERETA_DATA = [
   {ico:'🚑', n:'Ambulans', snd:'veh_ambulance'},
   {ico:'🚒', n:'Bomba', snd:'veh_fire'},
   {ico:'🚓', n:'Polis', snd:'veh_police'},
+  {ico:'🚌', n:'Bas', snd:'veh_bus'},
+  {ico:'🚚', n:'Lori', snd:'veh_truck'},
+  {ico:'🏍️', n:'Motosikal', snd:'veh_moto'},
+  {ico:'🚜', n:'Traktor', snd:'veh_tractor'},
   {ico:'🚆', n:'Kereta Api', snd:'veh_train'},
   {ico:'✈️', n:'Kapal Terbang', snd:'veh_plane'},
   {ico:'🚁', n:'Helikopter', snd:'veh_heli'},
-  {ico:'🚢', n:'Kapal', snd:'veh_ship'},
-  {ico:'🚲', n:'Basikal', snd:'veh_bike'}
+  {ico:'🚢', n:'Kapal', snd:'veh_ship'}
 ];
 let keretaMode = 'explore', keretaTarget = null, keretaExploreTaps = 0, keretaLocked = false, keretaZoomSide = false;
 function zoomKeretaRunner(ico){
@@ -15282,7 +15298,7 @@ function zoomKeretaRunner(ico){
 function initKereta(){
   keretaLocked = false;
   const d = getDiff('kereta');
-  const cnt = d === 'easy' ? 4 : d === 'med' ? 6 : 9;
+  const cnt = KERETA_DATA.length;
   const modeBtn = $('btn-kereta-mode');
   if(modeBtn) modeBtn.textContent = keretaMode === 'explore' ? '🎧 Teka' : '🎵 Bebas';
   const list = [...KERETA_DATA].slice(0, cnt);
@@ -15353,7 +15369,7 @@ function initBintangTidur(){
   bintangDone = false;
   bintangLit = 0;
   const d = getDiff('bintangtidur');
-  bintangTotal = d === 'pro' ? 10 : d === 'hard' ? 8 : d === 'med' ? 6 : 4;
+  bintangTotal = 6;
   bintangNeedMoon = (d === 'pro');
   renderAsdDots('bintang-dots', 0, bintangTotal);
   const sky = $('bintang-sky'), moon = $('bintang-moon');

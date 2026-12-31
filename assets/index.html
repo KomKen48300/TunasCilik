@@ -887,10 +887,14 @@ body.kid-simple .choice-btn .ce{font-size:3.1rem}
 .baju-zone{width:104px;height:66px;border-radius:16px;border:3px dashed #64748B;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:2.4rem;transition:transform .12s,background .15s}
 .baju-zone.drag-over{transform:scale(1.06);border-color:#0D9488;background:#CCFBF1}
 .baju-zone.filled{border:3px solid #22C55E;background:#DCFCE7}
-.rel-board{display:grid;gap:6px;align-items:center;justify-items:center;background:#ECFCCB;border:3px solid #84CC16;border-radius:22px;padding:12px;max-width:340px;width:100%;margin:0 auto}
-.rel-tile{width:76px;height:76px;border-radius:14px;border:3px solid #94A3B8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;overflow:hidden;transition:border-color .15s,background .15s}
-.rel-tile.ok{border-color:#22C55E;background:#DCFCE7}
-.rel-tile.fixed{cursor:default;background:#FEF9C3;border-color:#FACC15;font-size:2.4rem}
+.rel-board{--rel-sz:clamp(80px,22vw,116px);display:grid;gap:2px;align-items:center;justify-items:center;justify-content:center;background:#ECFCCB;border:4px solid #84CC16;border-radius:22px;padding:10px;width:fit-content;max-width:100%;margin:auto;box-shadow:0 6px 18px rgba(101,163,13,.15)}
+.rel-tile{width:var(--rel-sz);height:var(--rel-sz);border-radius:10px;border:2.5px solid #94A3B8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;overflow:hidden;position:relative;transition:border-color .15s,background .15s}
+.rel-tile.aligned{border-color:#4ADE80;background:#F0FDF4}
+.rel-tile.ok{border-color:#16A34A;background:#DCFCE7}
+.rel-tile.fixed{cursor:default;background:#FEF9C3;border-color:#EAB308;font-size:calc(var(--rel-sz) * 0.52)}
+.rel-tile.fixed .rel-ico{position:relative;z-index:2;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.rel-tile.fixed .rel-stub{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.rel-empty{width:var(--rel-sz);height:var(--rel-sz)}
 .cop-paper{position:relative;width:100%;max-width:340px;height:230px;margin:0 auto;background:#fff;border:3px solid #CBD5E1;border-radius:22px;overflow:hidden}
 .cop-spot{position:absolute;width:64px;height:64px;border-radius:50%;border:4px dashed;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:2.2rem;cursor:pointer;background:rgba(255,255,255,.8);transition:transform .14s}
 .cop-spot.stamped{border-style:solid;transform:translate(-50%,-50%) scale(1.05)}
@@ -937,7 +941,7 @@ body.in-game .cop-paper{max-width:min(96vw,700px);height:clamp(270px,46dvh,500px
 body.in-game .intip-stage{max-width:min(96vw,680px);height:clamp(220px,38dvh,390px)}
 body.in-game .gosok-wrap{max-width:min(94vw,580px);height:clamp(280px,48dvh,500px)}
 body.in-game .write-stage{max-width:min(92vw,500px)}
-body.in-game .lampu-grid,body.in-game .gear-grid,body.in-game .gaze-grid,body.in-game .popit-board,body.in-game .rel-board{max-width:min(94vw,580px)}
+body.in-game .lampu-grid,body.in-game .gear-grid,body.in-game .gaze-grid,body.in-game .popit-board{max-width:min(94vw,580px)}
 body.in-game .xylo-wrap{min-height:clamp(230px,44dvh,420px)}
 body.in-game #titik-svg{max-width:min(94vw,600px)}
 body.in-game .botol-canvas{width:min(76vw,340px);height:clamp(290px,50dvh,480px)}
@@ -955,7 +959,7 @@ body.in-game .botol-canvas{width:min(76vw,340px);height:clamp(290px,50dvh,480px)
   .ot-canvas,.gunting-canvas{max-width:480px;height:300px}
   .cop-paper{max-width:460px;height:280px}
   .intip-stage{max-width:440px;height:220px}
-  .lampu-grid,.gear-grid,.gaze-grid,.popit-board,.rel-board{max-width:420px}
+  .lampu-grid,.gear-grid,.gaze-grid,.popit-board{max-width:420px}
   .bottom-nav{max-width:640px;left:50%;transform:translateX(-50%);border-radius:22px 22px 0 0;border-left:1.5px solid var(--border);border-right:1.5px solid var(--border)}
 }
 /* Pemasa Masa Skrin 2 Jam & Sekatan Penuh Ibu Bapa */
@@ -4013,7 +4017,7 @@ body.in-game .kd-big-card{max-width:min(94vw,540px);min-height:clamp(280px,48dvh
     </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.4.0)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.4.1)</small></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -14679,16 +14683,36 @@ const REL_THEMES = [
 ];
 function makeRelSvg(type, deg){
   const inner = type === 'H'
-    ? `<rect x="0" y="28" width="100" height="44" fill="#A3E635" opacity=".2"/>
+    ? `<rect x="0" y="26" width="100" height="48" fill="#A3E635" opacity=".22"/>
        <line x1="16" y1="22" x2="16" y2="78" stroke="#92400E" stroke-width="8" stroke-linecap="round"/>
        <line x1="50" y1="22" x2="50" y2="78" stroke="#92400E" stroke-width="8" stroke-linecap="round"/>
        <line x1="84" y1="22" x2="84" y2="78" stroke="#92400E" stroke-width="8" stroke-linecap="round"/>
        <line x1="0" y1="34" x2="100" y2="34" stroke="#334155" stroke-width="7"/>
        <line x1="0" y1="66" x2="100" y2="66" stroke="#334155" stroke-width="7"/>`
-    : `<path d="M 0 34 Q 66 34 66 100" fill="none" stroke="#92400E" stroke-width="40" stroke-dasharray="9 11"/>
+    : `<path d="M 0 50 Q 50 50 50 100" fill="none" stroke="#A3E635" stroke-width="48" opacity=".22"/>
+       <path d="M 0 50 Q 50 50 50 100" fill="none" stroke="#92400E" stroke-width="54" stroke-dasharray="9 11"/>
        <path d="M 0 34 Q 66 34 66 100" fill="none" stroke="#334155" stroke-width="7"/>
        <path d="M 0 66 Q 34 66 34 100" fill="none" stroke="#334155" stroke-width="7"/>`;
-  return `<svg width="70" height="70" viewBox="0 0 100 100" style="transform:rotate(${deg}deg);transition:transform .2s ease;display:block" aria-hidden="true">${inner}</svg>`;
+  return `<svg width="100%" height="100%" viewBox="0 0 100 100" style="transform:rotate(${deg}deg);transition:transform .18s ease;display:block" aria-hidden="true">${inner}</svg>`;
+}
+function relPorts(type, deg){
+  const a = ((deg % 360) + 360) % 360;
+  if(type === 'H') return (a === 0 || a === 180) ? ['L','R'] : ['T','B'];
+  if(a === 0) return ['L','B'];
+  if(a === 90) return ['T','L'];
+  if(a === 180) return ['R','T'];
+  return ['B','R'];
+}
+function makeRelStubSvg(dir){
+  if(!dir) return '';
+  const rot = dir === 'R' ? 0 : dir === 'B' ? 90 : dir === 'L' ? 180 : 270;
+  return `<svg class="rel-stub" viewBox="0 0 100 100" style="transform:rotate(${rot}deg);display:block" aria-hidden="true">
+    <rect x="52" y="26" width="48" height="48" fill="#A3E635" opacity=".25"/>
+    <line x1="68" y1="22" x2="68" y2="78" stroke="#92400E" stroke-width="8" stroke-linecap="round"/>
+    <line x1="88" y1="22" x2="88" y2="78" stroke="#92400E" stroke-width="8" stroke-linecap="round"/>
+    <line x1="52" y1="34" x2="100" y2="34" stroke="#334155" stroke-width="7"/>
+    <line x1="52" y1="66" x2="100" y2="66" stroke="#334155" stroke-width="7"/>
+  </svg>`;
 }
 // Corner base (0=LD, 90=TL, 180=RT, 270=BR); Straight base (0/180=LR, 90/270=TB)
 const REL_PLANS = {
@@ -14725,9 +14749,21 @@ function initRel(){
   const plans = REL_PLANS[d] || REL_PLANS.easy;
   const p = plans[asdNextIdx('rel_p_' + d, plans.length)];
   relCols = p.cols;
-  relGrid = p.cells.map(c => {
-    if(c.k === 'S') return {kind:'fixed', ico:relTheme.s};
-    if(c.k === 'G') return {kind:'fixed', ico:relTheme.g};
+  const rows = Math.ceil(p.cells.length / relCols);
+  const dirs = [['T',-1,0,'B'],['R',0,1,'L'],['B',1,0,'T'],['L',0,-1,'R']];
+  relGrid = p.cells.map((c, idx) => {
+    if(c.k === 'S' || c.k === 'G'){
+      const r = Math.floor(idx / relCols), col = idx % relCols;
+      let stubDir = '';
+      for(const [dn, dr, dc, opp] of dirs){
+        const nr = r + dr, nc = col + dc;
+        if(nr >= 0 && nr < rows && nc >= 0 && nc < relCols){
+          const nb = p.cells[nr * relCols + nc];
+          if(nb && nb.k === 'T' && relPorts(nb.t, nb.ok[0]).includes(opp)){ stubDir = dn; break; }
+        }
+      }
+      return {kind:'fixed', ico: c.k === 'S' ? relTheme.s : relTheme.g, stubDir};
+    }
     if(c.k === 'E') return {kind:'empty'};
     return {kind:'track', type:c.t, ang:c.a, ok:c.ok};
   });
@@ -14735,19 +14771,23 @@ function initRel(){
 }
 function renderRel(){
   const board = $('rel-board'); board.innerHTML = '';
-  board.style.gridTemplateColumns = `repeat(${relCols},1fr)`;
+  const tileSz = relCols >= 4 ? 'clamp(68px, 20vw, 114px)' : 'clamp(86px, 25vw, 128px)';
+  board.style.setProperty('--rel-sz', tileSz);
+  board.style.gridTemplateColumns = `repeat(${relCols}, var(--rel-sz))`;
   const allOk = relGrid.filter(c => c.kind === 'track').every(c => c.ok.includes(c.ang));
   relGrid.forEach(cell => {
     if(cell.kind === 'empty'){
-      const sp = document.createElement('div'); sp.style.width = '76px'; sp.style.height = '76px';
+      const sp = document.createElement('div'); sp.className = 'rel-empty';
       board.appendChild(sp);
     } else if(cell.kind === 'fixed'){
-      const dv = document.createElement('div'); dv.className = 'rel-tile fixed';
-      dv.textContent = cell.ico;
+      const dv = document.createElement('div');
+      dv.className = 'rel-tile fixed' + (allOk ? ' ok' : '');
+      dv.innerHTML = `${makeRelStubSvg(cell.stubDir)}<span class="rel-ico">${cell.ico}</span>`;
       board.appendChild(dv);
     } else {
       const b = document.createElement('button'); b.type = 'button';
-      b.className = 'rel-tile' + (allOk ? ' ok' : '');
+      const pieceOk = cell.ok.includes(cell.ang);
+      b.className = 'rel-tile' + (allOk ? ' ok' : (pieceOk ? ' aligned' : ''));
       b.innerHTML = makeRelSvg(cell.type, cell.ang);
       b.addEventListener('click', () => {
         if(relLocked) return;

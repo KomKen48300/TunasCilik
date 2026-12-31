@@ -1,10 +1,10 @@
 {
-  "otaVersion": 15,
+  "otaVersion": 16,
   "minApkVersionCode": 7,
-  "versionName": "1.4.0",
+  "versionName": "1.4.1",
   "apkUrl": "https://github.com/KomKen48300/TunasCilik/raw/main/dist/TunasCilik.apk",
   "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
-  "htmlSha256": "af75426b2e5d4a9fbaf5baf96cb3b935da862dbda696dd617587fbb6431dd618",
+  "htmlSha256": "9a16f375cef9081dc7bb8b4758fb0addf21bb1bb16c7d660e946bfb0e6377511",
   "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
   "sounds": [
     "bee",
@@ -51,5 +51,5 @@
     "veh_train",
     "veh_truck"
   ],
-  "notes": "Baharu: Buku Kenal Dunia (1-3 Tahun) — buku interaktif mengenal 14 topik & 175 kad dwibahasa (BM/EN) tanpa kuiz atau skor, lengkap dengan leret jari, mod Semua, Auto-Selak dan semua 43 bunyi sebenar!"
+  "notes": "Penambahbaikan Sambung Rel Kereta Api: kotak rel kini rapat terus di sebelah gambar kereta api & stesen tanpa jurang jauh, lengkap dengan sambungan rel pada gambar mula/tamat supaya laluan sebenar jelas dilihat!"
 }

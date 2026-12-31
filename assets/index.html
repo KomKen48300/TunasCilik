@@ -1089,10 +1089,11 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
 .special-card.sp-speech{border-color:#F9A8D4;background:linear-gradient(180deg,#FFFFFF,#FDF2F8)}
 .special-card.sp-islamic{border-color:#6EE7B7;background:linear-gradient(180deg,#FFFFFF,#ECFDF5)}
 .special-card.sp-bedtime{border-color:#C4B5FD;background:linear-gradient(180deg,#FFFFFF,#F5F3FF)}
-/* Studio Kreatif Realistik v1.5.0 (Hias Taman & Rumah, Dapur Kek, Reka Watak, Kolaj Alam) */
-.studio-main-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:4px}
-.studio-mtab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid #E2E8F0;background:#F8FAFC;color:#334155;font-weight:900;font-size:.72rem;cursor:pointer;transition:all .15s}
-.studio-mtab .smt-i{font-size:1.35rem;line-height:1}
+/* Studio Kreatif Realistik v1.6.0 (11 Studio Bakat & Kreativiti 100% Percuma) */
+.studio-main-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:2px}
+.studio-main-tabs::-webkit-scrollbar{display:none}
+.studio-mtab{flex:0 0 auto;min-width:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 9px;border-radius:14px;border:2px solid #E2E8F0;background:#F8FAFC;color:#334155;font-weight:900;font-size:.7rem;cursor:pointer;white-space:nowrap;transition:all .15s}
+.studio-mtab .smt-i{font-size:1.3rem;line-height:1}
 .studio-mtab.active{border-color:#0F766E;background:linear-gradient(180deg,#F0FDFA,#CCFBF1);color:#115E59;box-shadow:0 2px 0 #14B8A6}
 .studio-rooms-bar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .studio-rooms-bar::-webkit-scrollbar{display:none}
@@ -1162,6 +1163,54 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
 /* Sub-Studio 4: Kolaj Alam */
 .collage-wrap{position:relative;width:100%;height:clamp(285px,45dvh,430px);border-radius:20px;border:2.5px solid #D6D3D1;overflow:hidden;background:#FAF6EE;touch-action:none}
 #collage-canvas{width:100%;height:100%;display:block;touch-action:none}
+/* Sub-Studio 5: Komposer Muzik */
+.seq-board{display:flex;flex-direction:column;gap:7px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#3D2C22,#2B1E17);border:2.5px solid #6F4E37;color:#F8F5EE}
+.seq-row{display:grid;grid-template-columns:68px repeat(8,1fr);gap:5px;align-items:center}
+.seq-lbl{font-size:.74rem;font-weight:900;display:flex;align-items:center;gap:4px;color:#F5EFE6}
+.seq-cell{height:38px;border-radius:9px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);cursor:pointer;transition:transform .1s,background .12s}
+.seq-cell.on{background:var(--scol,#E09F3E);border-color:#FEF3C7;box-shadow:0 0 10px rgba(254,240,138,.35)}
+.seq-cell.now{outline:2.5px solid #FFFFFF;transform:scale(1.06)}
+/* Sub-Studio 6: Arkitek Kampung & Bandar */
+.city-stage{position:relative;width:100%;border-radius:18px;border:2.5px solid #84A98C;background:linear-gradient(180deg,#7FA96B,#5D874B);padding:8px;overflow:hidden;user-select:none}
+.city-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;position:relative;z-index:1}
+.city-cell{aspect-ratio:1/1;border-radius:6px;background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.22);cursor:pointer;padding:0;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.city-cell svg{width:100%;height:100%;display:block;pointer-events:none}
+.city-veh-layer{position:absolute;inset:8px;pointer-events:none;z-index:5}
+.city-veh{position:absolute;transform:translate(-50%,-50%);font-size:1.35rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));transition:left .42s linear,top .42s linear}
+/* Sub-Studio 7: Buku Cerita Saya */
+.story-book-stage{position:relative;width:100%;height:clamp(255px,40dvh,380px);border-radius:18px;border:4px solid #8C6239;overflow:hidden;box-shadow:0 8px 20px rgba(60,40,20,.18)}
+.story-caption-bar{position:absolute;left:12px;right:12px;bottom:10px;z-index:40;background:rgba(255,252,245,.93);border:1.8px solid #D6C7B2;border-radius:14px;padding:8px 12px;font-weight:800;font-size:.9rem;color:#292524;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+/* Sub-Studio 8: Puzzle Karya Sendiri */
+.mypuz-board{display:grid;gap:3px;width:100%;max-width:440px;margin:0 auto;padding:8px;border-radius:18px;background:#F1F5F9;border:2.5px solid #94A3B8}
+.mypuz-slot{position:relative;aspect-ratio:16/10;border-radius:8px;border:2px dashed #94A3B8;background:#FFFFFF;overflow:hidden;cursor:pointer;padding:0}
+.mypuz-slot.ok{border:2px solid #16A34A}
+.mypuz-slot.sel{outline:3px solid #0284C7;outline-offset:1px}
+.mypuz-slot canvas{width:100%;height:100%;display:block}
+.mypuz-tray{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;padding:6px;border-radius:14px;background:#F8FAFC;border:1.8px solid #E2E8F0}
+.mypuz-piece{width:88px;aspect-ratio:16/10;border-radius:8px;border:2.5px solid #CBD5E1;overflow:hidden;cursor:pointer;padding:0;background:#fff;transition:transform .12s}
+.mypuz-piece.sel{border-color:#0284C7;transform:scale(1.08);box-shadow:0 4px 12px rgba(2,132,199,.25)}
+.mypuz-piece canvas{width:100%;height:100%;display:block}
+/* Sub-Studio 9: Tembikar & Batik */
+.pot-layout{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:680px){.pot-layout{grid-template-columns:280px 1fr;align-items:start}}
+.pot-wheel-wrap{position:relative;width:100%;height:280px;border-radius:18px;border:2.5px solid #D6C7B2;background:linear-gradient(180deg,#F5EFE6 0%,#E7DDD0 72%,#B89F82 73%,#8C7051 100%);overflow:hidden;touch-action:none}
+#pot-canvas{width:100%;height:100%;display:block;touch-action:none}
+/* Sub-Studio 10: Kebun Hidup */
+.grow-stage{position:relative;width:100%;border-radius:20px;border:2.5px solid #84A98C;overflow:hidden;padding:12px 10px 14px;background:linear-gradient(180deg,#A9D4EC 0%,#DFEEF6 44%,#78A65E 45%,#4E7A38 100%)}
+.grow-plots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative;z-index:2;margin-top:26px}
+@media(min-width:620px){.grow-plots{grid-template-columns:repeat(4,1fr)}}
+.grow-plot{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:158px;padding:10px 6px 8px;border-radius:16px;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.45);cursor:pointer;position:relative}
+.grow-soil{width:92%;height:24px;border-radius:50%;background:radial-gradient(ellipse at center,#6F4E37,#4A3222);border:2px solid #8C6239}
+.grow-soil.wet{background:radial-gradient(ellipse at center,#4E3424,#2E1E14)}
+/* Sub-Studio 11: Pentas Teater */
+.theater-stage{position:relative;width:100%;height:clamp(270px,43dvh,400px);border-radius:20px;border:5px solid #6F4E37;overflow:hidden;background:#1E1B18;touch-action:none;user-select:none}
+.theater-curtain-l,.theater-curtain-r{position:absolute;top:0;bottom:0;width:50%;z-index:280;background:repeating-linear-gradient(90deg,#7F1D1D 0px,#991B1B 16px,#6B1515 26px);box-shadow:inset 0 0 26px rgba(0,0,0,.45);transition:transform .65s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.theater-curtain-l{left:0;border-right:4px solid #D9B36C}
+.theater-curtain-r{right:0;border-left:4px solid #D9B36C}
+.theater-stage.curtain-open .theater-curtain-l{transform:translateX(-88%)}
+.theater-stage.curtain-open .theater-curtain-r{transform:translateX(88%)}
+.theater-valance{position:absolute;left:0;right:0;top:0;height:22px;z-index:285;background:linear-gradient(180deg,#7F1D1D,#5B1111);border-bottom:3px solid #D9B36C;pointer-events:none}
+.theater-spot{position:absolute;inset:0;z-index:240;pointer-events:none;background:radial-gradient(ellipse at 50% 15%,rgba(254,243,199,.24) 0%,rgba(0,0,0,0) 58%,rgba(0,0,0,.22) 100%)}
 /* Sticker Book */
 .sticker-album{position:relative;width:100%;height:230px;border-radius:22px;border:3px dashed #F59E0B;background:radial-gradient(circle at 20% 20%,#FEF9C3,#FFFBEB 60%,#FEF3C7);overflow:hidden;touch-action:none}
 .sticker-placed{position:absolute;transform:translate(-50%,-50%);font-size:2.6rem;cursor:pointer;background:transparent;border:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
@@ -1357,7 +1406,7 @@ body.in-game .kd-big-card{max-width:min(94vw,540px);min-height:clamp(280px,48dvh
         <button type="button" class="special-card sp-garden" data-go="taman">
           <span class="sp-ico">🏡</span>
           <span class="sp-ttl" id="sp-ttl-taman">Studio Kreatif</span>
-          <span class="sp-sub">Hias taman, rumah, kek &amp; watak</span>
+          <span class="sp-sub">11 studio: rumah, muzik, teater &amp; lagi</span>
         </button>
         <button type="button" class="special-card sp-sticker" data-go="pelekat">
           <span class="sp-ico">🏅</span>
@@ -3772,12 +3821,19 @@ body.in-game .kd-big-card{max-width:min(94vw,540px);min-height:clamp(280px,48dvh
         <button type="button" class="btn btn-green btn-sm" id="btn-studio-savepng">📸 Simpan</button>
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:8px">
-        <!-- 4 TAB STUDIO KREATIVITI -->
+        <!-- 11 TAB STUDIO KREATIVITI & BAKAT -->
         <div class="studio-main-tabs" id="studio-main-tabs">
           <button type="button" class="studio-mtab active" data-stmode="room"><span class="smt-i">🏡</span><span>Taman &amp; Rumah</span></button>
           <button type="button" class="studio-mtab" data-stmode="cake"><span class="smt-i">🧁</span><span>Dapur Kek</span></button>
           <button type="button" class="studio-mtab" data-stmode="avatar"><span class="smt-i">🎭</span><span>Reka Watak</span></button>
           <button type="button" class="studio-mtab" data-stmode="collage"><span class="smt-i">🎨</span><span>Kolaj Alam</span></button>
+          <button type="button" class="studio-mtab" data-stmode="music"><span class="smt-i">🎵</span><span>Komposer</span></button>
+          <button type="button" class="studio-mtab" data-stmode="city"><span class="smt-i">🏗️</span><span>Arkitek</span></button>
+          <button type="button" class="studio-mtab" data-stmode="story"><span class="smt-i">📖</span><span>Cerita Saya</span></button>
+          <button type="button" class="studio-mtab" data-stmode="mypuz"><span class="smt-i">🧩</span><span>Puzzle Saya</span></button>
+          <button type="button" class="studio-mtab" data-stmode="pottery"><span class="smt-i">🏺</span><span>Tembikar</span></button>
+          <button type="button" class="studio-mtab" data-stmode="grow"><span class="smt-i">🌱</span><span>Kebun Hidup</span></button>
+          <button type="button" class="studio-mtab" data-stmode="theater"><span class="smt-i">🎬</span><span>Teater</span></button>
         </div>
 
         <!-- PANE 1: STUDIO HIAS TAMAN & RUMAH (5 RUANG REALISTIK) -->
@@ -3897,6 +3953,129 @@ body.in-game .kd-big-card{max-width:min(94vw,540px);min-height:clamp(280px,48dvh
           </div>
           <div id="collage-colors" class="avatar-opt-row" style="justify-content:center"></div>
           <div id="collage-stamps" class="studio-ctrl-grp" style="justify-content:center;display:none"></div>
+        </div>
+
+        <!-- PANE 5: STUDIO KOMPOSER & ORKESTRA CILIK -->
+        <div id="studio-pane-music" style="display:none;flex-direction:column;gap:8px">
+          <div class="studio-ctrl-row">
+            <div class="studio-ctrl-grp">
+              <button type="button" class="btn btn-sm btn-green" id="btn-seq-play">▶️ Mainkan Lagu</button>
+              <button type="button" class="studio-chip" id="btn-seq-tempo">🐢 Santai</button>
+              <button type="button" class="studio-chip" id="btn-seq-preset">✨ Contoh Melodi</button>
+            </div>
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip" id="btn-seq-save">💾 Simpan Lagu</button>
+              <button type="button" class="studio-chip" id="btn-seq-clear" style="color:#B91C1C;border-color:#FECACA">🧹 Kosong</button>
+            </div>
+          </div>
+          <div id="seq-board" class="seq-board"></div>
+          <div id="seq-saved-row" class="studio-ctrl-grp"></div>
+        </div>
+
+        <!-- PANE 6: ARKITEK CILIK (BINA KAMPUNG & BANDAR) -->
+        <div id="studio-pane-city" style="display:none;flex-direction:column;gap:8px">
+          <div class="studio-ctrl-row">
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip active" id="btn-city-sim">🚗 Kenderaan: Hidup</button>
+              <button type="button" class="studio-chip" id="btn-city-preset">✨ Contoh Kampung</button>
+            </div>
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip" id="btn-city-undo">↩️ Undo</button>
+              <button type="button" class="studio-chip" id="btn-city-clear" style="color:#B91C1C;border-color:#FECACA">🗑️ Kosong</button>
+            </div>
+          </div>
+          <div class="city-stage" id="city-stage">
+            <div class="city-grid" id="city-grid"></div>
+            <div class="city-veh-layer" id="city-veh-layer"></div>
+          </div>
+          <div id="city-tools" class="studio-ctrl-grp" style="justify-content:center"></div>
+        </div>
+
+        <!-- PANE 7: BUKU CERITA SAYA -->
+        <div id="studio-pane-story" style="display:none;flex-direction:column;gap:8px">
+          <div class="studio-ctrl-row">
+            <div class="studio-ctrl-grp" id="story-page-pills"></div>
+            <div class="studio-ctrl-grp">
+              <button type="button" class="btn btn-sm btn-green" id="btn-story-play">▶️ Mainkan Cerita</button>
+              <button type="button" class="btn btn-sm btn-blue" id="btn-story-read">🔊 Baca Muka Ini</button>
+            </div>
+          </div>
+          <div class="story-book-stage" id="story-book-stage"></div>
+          <input type="text" id="story-text-inp" maxlength="90" placeholder="Tulis ayat cerita untuk muka surat ini..." style="width:100%;padding:9px 12px;border-radius:12px;border:2px solid #CBD5E1;font-weight:800;font-size:.86rem">
+          <div id="story-bg-row" class="studio-ctrl-grp"></div>
+          <div id="story-actor-row" class="studio-ctrl-grp"></div>
+          <div id="story-starters" class="studio-ctrl-grp"></div>
+        </div>
+
+        <!-- PANE 8: PEREKA PUZZLE KARYA SENDIRI -->
+        <div id="studio-pane-mypuz" style="display:none;flex-direction:column;gap:8px">
+          <div class="studio-ctrl-row">
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip active" data-mpsrc="room">🏡 Taman/Rumah Saya</button>
+              <button type="button" class="studio-chip" data-mpsrc="collage">🎨 Kolaj Saya</button>
+              <button type="button" class="studio-chip" data-mpsrc="cake">🧁 Kek Saya</button>
+            </div>
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip active" data-mpgrid="2x2">4 Keping</button>
+              <button type="button" class="studio-chip" data-mpgrid="3x2">6 Keping</button>
+              <button type="button" class="studio-chip" data-mpgrid="3x3">9 Keping</button>
+              <button type="button" class="btn btn-sm btn-blue" id="btn-mypuz-build">🔀 Jana Puzzle</button>
+            </div>
+          </div>
+          <div style="font-size:.78rem;font-weight:800;color:var(--muted);text-align:center" id="mypuz-status">Ketik kepingan di bawah, kemudian ketik petak yang betul di atas!</div>
+          <div id="mypuz-board" class="mypuz-board"></div>
+          <div id="mypuz-tray" class="mypuz-tray"></div>
+        </div>
+
+        <!-- PANE 9: STUDIO TEMBIKAR & BATIK CILIK -->
+        <div id="studio-pane-pottery" style="display:none;flex-direction:column;gap:8px">
+          <div class="pot-layout">
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <div class="pot-wheel-wrap">
+                <canvas id="pot-canvas"></canvas>
+              </div>
+              <div style="font-size:.74rem;font-weight:800;color:var(--muted);text-align:center">👆 Seret jari ke kiri/kanan pada pasu untuk bentuk tanah liat!</div>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn btn-sm btn-blue" id="btn-pot-reset" style="flex:1">🔄 Bentuk Asal</button>
+                <button type="button" class="btn btn-sm btn-green" id="btn-pot-place" style="flex:1">🏡 Letak di Rumah</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px" id="pot-controls"></div>
+          </div>
+        </div>
+
+        <!-- PANE 10: KEBUN HIDUP (TANAM & TUAI) -->
+        <div id="studio-pane-grow" style="display:none;flex-direction:column;gap:8px">
+          <div class="studio-ctrl-row">
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip active" data-grtool="plant">🌱 Tanam Biji</button>
+              <button type="button" class="studio-chip" data-grtool="water">🚿 Siram Air</button>
+              <button type="button" class="studio-chip" data-grtool="sun">☀️ Cahaya Matahari</button>
+              <button type="button" class="studio-chip" data-grtool="harvest">🧺 Tuai Hasil</button>
+            </div>
+            <strong style="font-size:.82rem;color:#14532D" id="grow-basket">🧺 Hasil Tuai: 0</strong>
+          </div>
+          <div id="grow-seeds" class="studio-ctrl-grp"></div>
+          <div class="grow-stage" id="grow-stage">
+            <div style="position:absolute;right:18px;top:12px;font-size:2rem;pointer-events:none" id="grow-sun-ico">☀️</div>
+            <div class="grow-plots" id="grow-plots"></div>
+          </div>
+        </div>
+
+        <!-- PANE 11: PENTAS TEATER & LAKONAN -->
+        <div id="studio-pane-theater" style="display:none;flex-direction:column;gap:8px">
+          <div class="studio-ctrl-row">
+            <div class="studio-ctrl-grp">
+              <button type="button" class="btn btn-sm btn-orange" id="btn-th-curtain">🎭 Buka Tirai</button>
+              <button type="button" class="studio-chip" id="btn-th-bg">🌿 Latar: Hutan</button>
+              <button type="button" class="studio-chip" id="btn-th-clear" style="color:#B91C1C;border-color:#FECACA">🧹 Kosong Pentas</button>
+            </div>
+          </div>
+          <div class="theater-stage curtain-open" id="theater-stage"></div>
+          <div style="font-size:.76rem;font-weight:900;color:#78350F">🔊 Papan Kesan Bunyi Teater:</div>
+          <div id="theater-sfx" class="studio-ctrl-grp"></div>
+          <div style="font-size:.76rem;font-weight:900;color:#475569">🎭 Ketik watak untuk naik ke pentas (seret watak di pentas untuk berlakon!):</div>
+          <div id="theater-cast" class="studio-ctrl-grp"></div>
         </div>
       </div>
     </section>
@@ -4198,7 +4377,7 @@ body.in-game .kd-big-card{max-width:min(94vw,540px);min-height:clamp(280px,48dvh
     </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.5.0)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.6.0)</small></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -18426,16 +18605,28 @@ document.addEventListener('DOMContentLoaded', () => {
     </svg>`;
   }
 
+  function getProfilePots(){
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    if(!extraData.pots) extraData.pots = {};
+    if(!Array.isArray(extraData.pots[pid])) extraData.pots[pid] = [];
+    return extraData.pots[pid];
+  }
+
   function findStudioMeta(itemId){
     if(itemId && itemId.startsWith('cus_av_')){
       const av = getProfileAvatars().find(a => a.id === itemId);
       if(av) return { id: av.id, cat:'watak', bm: av.name || 'Watak Saya', en: av.name || 'My Character', w: 72, layer:'obj', customAv: av };
+    }
+    if(itemId && itemId.startsWith('cus_pot_')){
+      const pt = getProfilePots().find(p => p.id === itemId);
+      if(pt) return { id: pt.id, cat:'bunga', bm: pt.name || 'Pasu Saya', en: pt.name || 'My Pottery', w: 66, layer:'obj', customPot: pt };
     }
     return STUDIO_CATALOG.find(c => c.id === itemId) || STUDIO_CATALOG[0];
   }
 
   function renderStudioPropVisual(meta, inst){
     if(meta.customAv) return renderAvatarSvg(meta.customAv, inst.uid);
+    if(meta.customPot && typeof window.__renderPotterySvg === 'function') return window.__renderPotterySvg(meta.customPot, inst.uid);
     if(meta.isPresetAv) return renderAvatarSvg(STUDIO_PRESET_AVATARS[meta.id], inst.uid);
     const svg = getStudioPropSvg(meta.id, { lit: inst.lit, uid: inst.uid });
     if(svg) return svg;
@@ -18639,13 +18830,20 @@ document.addEventListener('DOMContentLoaded', () => {
         list.push({ id: av.id, cat:'watak', bm: av.name || 'Watak Saya', en: av.name || 'My Character', w: 72, layer:'obj', customAv: av });
       });
     }
+    if(studioCat === 'bunga'){
+      getProfilePots().forEach(pt => {
+        list.push({ id: pt.id, cat:'bunga', bm: pt.name || 'Pasu Saya', en: pt.name || 'My Pottery', w: 66, layer:'obj', customPot: pt });
+      });
+    }
     STUDIO_CATALOG.filter(c => c.cat === studioCat).forEach(c => list.push(c));
     list.forEach(item => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'studio-item-btn' + (item.customAv ? ' custom-av' : '');
+      b.className = 'studio-item-btn' + ((item.customAv || item.customPot) ? ' custom-av' : '');
       const prevHtml = item.customAv
         ? renderAvatarSvg(item.customAv, 'pv_' + item.id)
+        : (item.customPot && typeof window.__renderPotterySvg === 'function')
+        ? window.__renderPotterySvg(item.customPot, 'pv_' + item.id)
         : item.isPresetAv
         ? renderAvatarSvg(STUDIO_PRESET_AVATARS[item.id], 'pv_' + item.id)
         : (getStudioPropSvg(item.id, { lit: true, uid: 'pv_' + item.id }) || item.ico || '🌿');
@@ -18669,9 +18867,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function switchStudioMainTab(mode){
+    if(typeof window.__stopStudioSubTimers === 'function') window.__stopStudioSubTimers();
     studioMainTab = mode;
     document.querySelectorAll('[data-stmode]').forEach(b => b.classList.toggle('active', b.dataset.stmode === mode));
-    ['room','cake','avatar','collage'].forEach(m => {
+    ['room','cake','avatar','collage','music','city','story','mypuz','pottery','grow','theater'].forEach(m => {
       const p = $('studio-pane-' + m);
       if(p) p.style.display = m === mode ? 'flex' : 'none';
     });
@@ -18679,6 +18878,13 @@ document.addEventListener('DOMContentLoaded', () => {
     else if(mode === 'cake' && typeof window.__initCakeStudio === 'function') window.__initCakeStudio();
     else if(mode === 'avatar' && typeof window.__initAvatarStudio === 'function') window.__initAvatarStudio();
     else if(mode === 'collage' && typeof window.__initCollageStudio === 'function') window.__initCollageStudio();
+    else if(mode === 'music' && typeof window.__initMusicStudio === 'function') window.__initMusicStudio();
+    else if(mode === 'city' && typeof window.__initCityStudio === 'function') window.__initCityStudio();
+    else if(mode === 'story' && typeof window.__initStoryStudio === 'function') window.__initStoryStudio();
+    else if(mode === 'mypuz' && typeof window.__initMyPuzStudio === 'function') window.__initMyPuzStudio();
+    else if(mode === 'pottery' && typeof window.__initPotteryStudio === 'function') window.__initPotteryStudio();
+    else if(mode === 'grow' && typeof window.__initGrowStudio === 'function') window.__initGrowStudio();
+    else if(mode === 'theater' && typeof window.__initTheaterStudio === 'function') window.__initTheaterStudio();
   }
 
   function initTaman(){
@@ -19259,6 +19465,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if(cv) triggerPngDownload(cv.toDataURL('image/png'), 'TunasCilik_Kolaj.png');
       return;
     }
+    if(studioMainTab === 'pottery'){
+      const cv = $('pot-canvas');
+      if(cv) triggerPngDownload(cv.toDataURL('image/png'), 'TunasCilik_Tembikar.png');
+      return;
+    }
+    if(studioMainTab === 'mypuz' && mpSrcCanvas){
+      triggerPngDownload(mpSrcCanvas.toDataURL('image/png'), 'TunasCilik_PuzzleSaya.png');
+      return;
+    }
     if(studioMainTab === 'avatar'){
       const svgStr = renderAvatarSvg(avDraft, 'exp_av').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="620" ');
       const img = new Image();
@@ -19315,6 +19530,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const px = (it.x / 100) * 1200, py = (it.y / 100) * 670;
         const w = (meta.w || 64) * (it.s || 1) * 1.65;
         const rawSvg = meta.customAv ? renderAvatarSvg(meta.customAv, 'ex_' + idx)
+                     : (meta.customPot && typeof window.__renderPotterySvg === 'function') ? window.__renderPotterySvg(meta.customPot, 'ex_' + idx)
                      : meta.isPresetAv ? renderAvatarSvg(STUDIO_PRESET_AVATARS[meta.id], 'ex_' + idx)
                      : getStudioPropSvg(meta.id, { lit: it.lit, uid: 'ex_' + idx });
         if(rawSvg){
@@ -19350,6 +19566,894 @@ document.addEventListener('DOMContentLoaded', () => {
     bgImg.onerror = () => showToast('📸', 'Karya disimpan dalam profil!');
     bgImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(bgStr);
   });
+
+  // --- C6. SUB-STUDIO 5: STUDIO KOMPOSER & ORKESTRA CILIK ---
+  const SEQ_TRACKS = [
+    {id:'piano_h', lbl:'🎹 Do-Ti', col:'#E09F3E', notes:[523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5], wave:'triangle'},
+    {id:'piano_l', lbl:'🎹 Piano', col:'#6B9080', notes:[261.63,293.66,329.63,349.23,392.00,440,493.88,523.25], wave:'sine'},
+    {id:'guitar',  lbl:'🎸 Gitar', col:'#C97B63', notes:[196.00,220.00,246.94,261.63,293.66,329.63,349.23,392.00], wave:'sawtooth'},
+    {id:'bell',    lbl:'🔔 Loceng',col:'#72A4C7', notes:[783.99,880.00,1046.5,1174.7,1318.5,1046.5,880.00,783.99], wave:'sine'},
+    {id:'drum',    lbl:'🥁 Gendang',col:'#B56576',notes:[110,140,110,165,110,140,110,180], wave:'drum'}
+  ];
+  const SEQ_PRESETS = [
+    {name:'Taman Ceria', grid:[
+      [1,0,1,0,1,0,0,1],[0,1,0,1,0,1,1,0],[1,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0],[1,0,1,0,1,0,1,0]
+    ]},
+    {name:'Bintang Malam', grid:[
+      [1,1,0,0,1,1,0,0],[0,0,1,1,0,0,1,0],[1,0,0,0,1,0,0,0],[0,1,0,0,0,1,0,1],[1,0,0,0,1,0,0,0]
+    ]},
+    {name:'Gendang Kampung', grid:[
+      [0,0,1,0,0,1,0,1],[1,0,0,1,1,0,0,0],[1,0,1,0,1,0,1,0],[0,0,0,1,0,0,0,1],[1,1,0,1,1,0,1,1]
+    ]}
+  ];
+  let seqGrid = JSON.parse(JSON.stringify(SEQ_PRESETS[0].grid));
+  let seqTimer = null, seqStep = -1, seqFast = false, seqPresetIdx = 0;
+
+  function playSeqTone(tr, colIdx){
+    const freq = tr.notes[colIdx % tr.notes.length];
+    if(tr.wave === 'drum'){
+      playTone(freq, 0.12, 'triangle', 0.22);
+      playTone(freq * 0.55, 0.15, 'sine', 0.24);
+    } else if(tr.wave === 'sawtooth'){
+      playTone(freq, 0.22, 'triangle', 0.13);
+    } else {
+      playTone(freq, 0.26, tr.wave, 0.15);
+    }
+  }
+  function stopSeqPlay(){
+    if(seqTimer){ clearInterval(seqTimer); seqTimer = null; }
+    seqStep = -1;
+    if($('btn-seq-play')) $('btn-seq-play').textContent = '▶️ Mainkan Lagu';
+    document.querySelectorAll('.seq-cell.now').forEach(c => c.classList.remove('now'));
+  }
+  function getProfileSongs(){
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    if(!extraData.songs) extraData.songs = {};
+    if(!Array.isArray(extraData.songs[pid])) extraData.songs[pid] = [];
+    return extraData.songs[pid];
+  }
+  function renderMusicStudio(){
+    const bd = $('seq-board'), sv = $('seq-saved-row');
+    if(!bd) return;
+    if($('btn-seq-tempo')) $('btn-seq-tempo').textContent = seqFast ? '🐇 Ceria' : '🐢 Santai';
+    bd.innerHTML = '';
+    SEQ_TRACKS.forEach((tr, r) => {
+      const row = document.createElement('div'); row.className = 'seq-row';
+      row.innerHTML = `<div class="seq-lbl">${tr.lbl}</div>`;
+      for(let c = 0; c < 8; c++){
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'seq-cell' + (seqGrid[r][c] ? ' on' : '') + (seqStep === c ? ' now' : '');
+        cell.style.setProperty('--scol', tr.col);
+        cell.dataset.sr = r; cell.dataset.sc = c;
+        cell.addEventListener('click', () => {
+          seqGrid[r][c] = seqGrid[r][c] ? 0 : 1;
+          if(seqGrid[r][c]) playSeqTone(tr, c);
+          else playPop();
+          renderMusicStudio();
+        });
+        row.appendChild(cell);
+      }
+      bd.appendChild(row);
+    });
+    if(sv){
+      sv.innerHTML = '';
+      const arr = getProfileSongs();
+      arr.forEach((sg, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip';
+        b.textContent = `🎵 Lagu ${idx + 1}`;
+        b.addEventListener('click', () => {
+          stopSeqPlay(); seqGrid = JSON.parse(JSON.stringify(sg.grid));
+          playPop(); renderMusicStudio(); showToast('🎵', `Lagu ${idx + 1} dimuatkan!`);
+        });
+        sv.appendChild(b);
+      });
+    }
+  }
+  window.__initMusicStudio = renderMusicStudio;
+  if($('btn-seq-play')) $('btn-seq-play').addEventListener('click', () => {
+    if(seqTimer){ stopSeqPlay(); return; }
+    $('btn-seq-play').textContent = '⏹️ Henti';
+    const ms = seqFast ? 280 : 430;
+    const tick = () => {
+      seqStep = (seqStep + 1) % 8;
+      document.querySelectorAll('.seq-cell').forEach(el => {
+        el.classList.toggle('now', Number(el.dataset.sc) === seqStep);
+      });
+      SEQ_TRACKS.forEach((tr, r) => { if(seqGrid[r][seqStep]) playSeqTone(tr, seqStep); });
+    };
+    tick();
+    seqTimer = setInterval(tick, ms);
+  });
+  if($('btn-seq-tempo')) $('btn-seq-tempo').addEventListener('click', () => {
+    playPop(); seqFast = !seqFast;
+    const wasOn = !!seqTimer;
+    if(wasOn){ stopSeqPlay(); $('btn-seq-play').click(); }
+    renderMusicStudio();
+  });
+  if($('btn-seq-preset')) $('btn-seq-preset').addEventListener('click', () => {
+    playPop(); seqPresetIdx = (seqPresetIdx + 1) % SEQ_PRESETS.length;
+    seqGrid = JSON.parse(JSON.stringify(SEQ_PRESETS[seqPresetIdx].grid));
+    renderMusicStudio(); showToast('🎵', `Contoh: ${SEQ_PRESETS[seqPresetIdx].name}`);
+  });
+  if($('btn-seq-save')) $('btn-seq-save').addEventListener('click', () => {
+    const arr = getProfileSongs();
+    if(arr.length >= 4) arr.shift();
+    arr.push({ grid: JSON.parse(JSON.stringify(seqGrid)) });
+    saveExtraData(); playSuccess(); renderMusicStudio();
+    showToast('💾', 'Lagu ciptaan anda telah disimpan!');
+  });
+  if($('btn-seq-clear')) $('btn-seq-clear').addEventListener('click', () => {
+    stopSeqPlay(); playPop();
+    seqGrid = SEQ_TRACKS.map(() => [0,0,0,0,0,0,0,0]);
+    renderMusicStudio();
+  });
+
+  // --- C7. SUB-STUDIO 6: ARKITEK CILIK (BINA KAMPUNG & BANDAR) ---
+  const CITY_TOOLS = [
+    {id:'road_h', n:'🛣️ Jalan Melintang'}, {id:'road_v', n:'↕️ Jalan Menegak'}, {id:'road_x', n:'➕ Simpang'},
+    {id:'river',  n:'🌊 Sungai'},          {id:'bridge', n:'🌉 Jambatan'},      {id:'house',  n:'🏡 Rumah Kayu'},
+    {id:'mosque', n:'🕌 Masjid'},          {id:'school', n:'🏫 Sekolah'},       {id:'bakery', n:'🥐 Kedai Roti'},
+    {id:'park',   n:'🌺 Taman Bunga'},     {id:'tree',   n:'🌳 Pokok'},         {id:'grass',  n:'🧹 Rumput'}
+  ];
+  const CITY_DEFAULT = [
+    'tree','house','mosque','tree','river','park',
+    'road_h','road_x','road_h','road_h','bridge','road_h',
+    'park','road_v','school','bakery','river','house',
+    'tree','road_v','park','tree','river','tree'
+  ];
+  let cityTool = 'road_h', citySimOn = true, cityTimer = null, cityUndo = [], cityVehIdx = 0;
+
+  function getProfileCity(){
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    if(!extraData.city) extraData.city = {};
+    if(!Array.isArray(extraData.city[pid]) || extraData.city[pid].length !== 24){
+      extraData.city[pid] = [...CITY_DEFAULT];
+    }
+    return extraData.city[pid];
+  }
+  function renderCityTileSvg(t){
+    switch(t){
+      case 'road_h': return `<svg viewBox="0 0 80 80"><rect y="22" width="80" height="36" fill="#64748B"/><line x1="6" y1="40" x2="74" y2="40" stroke="#F8FAFC" stroke-width="3" stroke-dasharray="10 8"/></svg>`;
+      case 'road_v': return `<svg viewBox="0 0 80 80"><rect x="22" width="36" height="80" fill="#64748B"/><line x1="40" y1="6" x2="40" y2="74" stroke="#F8FAFC" stroke-width="3" stroke-dasharray="10 8"/></svg>`;
+      case 'road_x': return `<svg viewBox="0 0 80 80"><rect y="22" width="80" height="36" fill="#64748B"/><rect x="22" width="36" height="80" fill="#64748B"/><circle cx="40" cy="40" r="5" fill="#CBD5E1"/></svg>`;
+      case 'river':  return `<svg viewBox="0 0 80 80"><rect x="16" width="48" height="80" fill="#3B82A6"/><path d="M30,10 Q38,24 30,40 Q22,56 30,72 M50,14 Q56,30 48,48" fill="none" stroke="#BAE6FD" stroke-width="2.4" opacity=".6"/></svg>`;
+      case 'bridge': return `<svg viewBox="0 0 80 80"><rect x="16" width="48" height="80" fill="#3B82A6"/><rect y="20" width="80" height="40" fill="#B08968"/><rect y="18" width="80" height="5" fill="#7F5539"/><rect y="57" width="80" height="5" fill="#7F5539"/><g stroke="#8C6239" stroke-width="2">${[14,28,42,56,70].map(x=>`<line x1="${x}" y1="22" x2="${x}" y2="58"/>`).join('')}</g></svg>`;
+      case 'house':  return `<svg viewBox="0 0 80 80"><rect x="14" y="34" width="52" height="36" rx="3" fill="#F5EFE6"/><polygon points="8,36 40,12 72,36" fill="#B96548"/><rect x="33" y="48" width="14" height="22" rx="2" fill="#7C5438"/><rect x="19" y="42" width="10" height="10" fill="#9BC2D8"/><rect x="51" y="42" width="10" height="10" fill="#9BC2D8"/></svg>`;
+      case 'mosque': return `<svg viewBox="0 0 80 80"><rect x="14" y="40" width="52" height="30" rx="2" fill="#FAF8F4"/><path d="M22,40 C22,18 58,18 58,40 Z" fill="#2D7A5E"/><rect x="61" y="20" width="9" height="50" fill="#EFECE4"/><path d="M61,20 L65.5,11 L70,20 Z" fill="#D9B36C"/><path d="M33,70 L33,54 Q40,46 47,54 L47,70 Z" fill="#8C6239"/></svg>`;
+      case 'school': return `<svg viewBox="0 0 80 80"><rect x="10" y="30" width="60" height="40" rx="3" fill="#E8DFD1"/><polygon points="6,32 40,14 74,32" fill="#475569"/><rect x="32" y="48" width="16" height="22" fill="#8C6239"/><circle cx="40" cy="24" r="5" fill="#F8FAFC"/><rect x="16" y="40" width="11" height="12" fill="#7DD3FC"/><rect x="53" y="40" width="11" height="12" fill="#7DD3FC"/></svg>`;
+      case 'bakery': return `<svg viewBox="0 0 80 80"><rect x="12" y="30" width="56" height="40" rx="3" fill="#F6E8D8"/><path d="M10,32 L70,32 L66,44 L14,44 Z" fill="#C97B63"/><rect x="20" y="48" width="20" height="16" rx="2" fill="#BAE6FD"/><rect x="46" y="48" width="14" height="22" fill="#8C6239"/></svg>`;
+      case 'park':   return `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="24" fill="#6EA652"/><circle cx="40" cy="40" r="10" fill="#60A5BE"/><g fill="#F4A2B5"><circle cx="24" cy="26" r="5"/><circle cx="56" cy="28" r="5"/><circle cx="26" cy="54" r="5"/><circle cx="54" cy="52" r="5"/></g></svg>`;
+      case 'tree':   return `<svg viewBox="0 0 80 80"><rect x="36" y="48" width="8" height="22" rx="2" fill="#6F4E37"/><circle cx="40" cy="34" r="20" fill="#3F7434"/><circle cx="33" cy="29" r="12" fill="#5E9946"/></svg>`;
+      default:       return '';
+    }
+  }
+  function stopCityTimer(){ if(cityTimer){ clearInterval(cityTimer); cityTimer = null; } }
+  function stepCityVehicles(){
+    const vl = $('city-veh-layer'); if(!vl) return;
+    const grid = getProfileCity();
+    vl.innerHTML = '';
+    if(!citySimOn) return;
+    const roads = [], waters = [];
+    grid.forEach((t, i) => {
+      if(t === 'road_h' || t === 'road_v' || t === 'road_x' || t === 'bridge') roads.push(i);
+      if(t === 'river' || t === 'bridge') waters.push(i);
+    });
+    cityVehIdx++;
+    if(roads.length){
+      const r1 = roads[cityVehIdx % roads.length];
+      const v1 = document.createElement('span'); v1.className = 'city-veh'; v1.textContent = '🚗';
+      v1.style.left = (((r1 % 6) + 0.5) / 6 * 100) + '%';
+      v1.style.top = ((Math.floor(r1 / 6) + 0.5) / 4 * 100) + '%';
+      vl.appendChild(v1);
+      if(roads.length >= 3){
+        const r2 = roads[(cityVehIdx + Math.floor(roads.length / 2)) % roads.length];
+        const v2 = document.createElement('span'); v2.className = 'city-veh'; v2.textContent = '🚌';
+        v2.style.left = (((r2 % 6) + 0.5) / 6 * 100) + '%';
+        v2.style.top = ((Math.floor(r2 / 6) + 0.5) / 4 * 100) + '%';
+        vl.appendChild(v2);
+      }
+    }
+    if(waters.length){
+      const w1 = waters[cityVehIdx % waters.length];
+      const vb = document.createElement('span'); vb.className = 'city-veh'; vb.textContent = '⛵';
+      vb.style.left = (((w1 % 6) + 0.5) / 6 * 100) + '%';
+      vb.style.top = ((Math.floor(w1 / 6) + 0.5) / 4 * 100) + '%';
+      vl.appendChild(vb);
+    }
+  }
+  function initCityStudio(){
+    const gr = $('city-grid'), tl = $('city-tools');
+    if(!gr) return;
+    if($('btn-city-sim')){
+      $('btn-city-sim').classList.toggle('active', citySimOn);
+      $('btn-city-sim').textContent = citySimOn ? '🚗 Kenderaan: Hidup' : '🚗 Kenderaan: Henti';
+    }
+    const grid = getProfileCity();
+    gr.innerHTML = '';
+    grid.forEach((t, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'city-cell';
+      b.innerHTML = renderCityTileSvg(t);
+      b.addEventListener('click', () => {
+        cityUndo.push([...grid]); if(cityUndo.length > 10) cityUndo.shift();
+        grid[idx] = cityTool;
+        saveExtraData(); playPop(); initCityStudio();
+      });
+      gr.appendChild(b);
+    });
+    if(tl){
+      tl.innerHTML = '';
+      CITY_TOOLS.forEach(ct => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + (cityTool === ct.id ? ' active' : '');
+        b.textContent = ct.n;
+        b.addEventListener('click', () => { playPop(); cityTool = ct.id; initCityStudio(); });
+        tl.appendChild(b);
+      });
+    }
+    stopCityTimer();
+    stepCityVehicles();
+    if(citySimOn) cityTimer = setInterval(stepCityVehicles, 950);
+  }
+  window.__initCityStudio = initCityStudio;
+  if($('btn-city-sim')) $('btn-city-sim').addEventListener('click', () => { playPop(); citySimOn = !citySimOn; initCityStudio(); });
+  if($('btn-city-preset')) $('btn-city-preset').addEventListener('click', () => {
+    const grid = getProfileCity(); cityUndo.push([...grid]);
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    extraData.city[pid] = [...CITY_DEFAULT];
+    saveExtraData(); playSuccess(); initCityStudio();
+  });
+  if($('btn-city-undo')) $('btn-city-undo').addEventListener('click', () => {
+    if(!cityUndo.length){ showToast('↩️', 'Tiada langkah untuk dibatalkan'); return; }
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    extraData.city[pid] = cityUndo.pop();
+    saveExtraData(); playPop(); initCityStudio();
+  });
+  if($('btn-city-clear')) $('btn-city-clear').addEventListener('click', () => {
+    const grid = getProfileCity(); cityUndo.push([...grid]);
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    extraData.city[pid] = Array(24).fill('grass');
+    saveExtraData(); playPop(); initCityStudio();
+  });
+
+  // --- C8. SUB-STUDIO 7: BUKU CERITA SAYA (4 HALAMAN BERILUSTRASI + SUARA) ---
+  const STORY_BGS = [
+    {id:'taman', n:'🌿 Taman', tod:'day'}, {id:'tamu', n:'🛋️ Ruang Tamu', tod:'day'},
+    {id:'bilik', n:'🛏️ Bilik Tidur', tod:'dusk'}, {id:'dapur', n:'🍳 Dapur', tod:'day'},
+    {id:'akuarium', n:'🐠 Kolam', tod:'day'}, {id:'taman_n', n:'🌙 Taman Malam', tod:'night', rm:'taman'}
+  ];
+  const STORY_STARTERS = [
+    'Pada suatu pagi yang cerah, Aisyah berjalan di taman bunga.',
+    'Mereka menyiram pokok dan melihat rama-rama terbang tinggi.',
+    'Di dapur, ibu dan ayah berkongsi kek strawberi yang sedap.',
+    'Malam pun tiba, semua berehat dengan hati yang gembira!'
+  ];
+  let storyPageIdx = 0, storyPlayTimer = null;
+  function stopStoryPlay(){ if(storyPlayTimer){ clearTimeout(storyPlayTimer); storyPlayTimer = null; } }
+  function getProfileStory(){
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    if(!extraData.stories) extraData.stories = {};
+    if(!Array.isArray(extraData.stories[pid]) || extraData.stories[pid].length !== 4){
+      extraData.stories[pid] = [
+        {bg:'taman',   a1:'av_aisyah', a2:'cat',      txt:STORY_STARTERS[0]},
+        {bg:'tamu',    a1:'av_adam',   a2:'av_ibu',   txt:STORY_STARTERS[1]},
+        {bg:'dapur',   a1:'av_ayah',   a2:'av_aisyah',txt:STORY_STARTERS[2]},
+        {bg:'bilik',   a1:'av_aisyah', a2:'teddy',    txt:STORY_STARTERS[3]}
+      ];
+    }
+    return extraData.stories[pid];
+  }
+  function renderStoryStudio(){
+    const pills = $('story-page-pills'), stg = $('story-book-stage'), inp = $('story-text-inp');
+    const bgRow = $('story-bg-row'), actRow = $('story-actor-row'), stRow = $('story-starters');
+    if(!stg) return;
+    const pages = getProfileStory();
+    const pg = pages[storyPageIdx];
+    if(pills){
+      pills.innerHTML = '';
+      pages.forEach((_, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + (idx === storyPageIdx ? ' active' : '');
+        b.textContent = `📖 Muka ${idx + 1}`;
+        b.addEventListener('click', () => { stopStoryPlay(); playPop(); storyPageIdx = idx; renderStoryStudio(); });
+        pills.appendChild(b);
+      });
+    }
+    const bgMeta = STORY_BGS.find(x => x.id === pg.bg) || STORY_BGS[0];
+    const m1 = findStudioMeta(pg.a1), m2 = findStudioMeta(pg.a2);
+    stg.innerHTML = `
+      ${renderStudioBackdropSvg(bgMeta.rm || bgMeta.id, bgMeta.tod || 'day', 'clear', 0)}
+      <div style="position:absolute;left:32%;bottom:54px;transform:translateX(-50%);width:92px;z-index:20">${renderStudioPropVisual(m1, {uid:'st1_'+storyPageIdx})}</div>
+      <div style="position:absolute;left:68%;bottom:54px;transform:translateX(-50%) scaleX(-1);width:92px;z-index:20">${renderStudioPropVisual(m2, {uid:'st2_'+storyPageIdx})}</div>
+      <div class="story-caption-bar">${pg.txt || 'Ketik di bawah untuk menulis cerita anda...'}</div>`;
+    if(inp && document.activeElement !== inp) inp.value = pg.txt || '';
+    if(bgRow){
+      bgRow.innerHTML = '<span style="font-size:.74rem;font-weight:900;color:#475569">Latar:</span>';
+      STORY_BGS.forEach(bg => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + (pg.bg === bg.id ? ' active' : '');
+        b.textContent = bg.n;
+        b.addEventListener('click', () => { playPop(); pg.bg = bg.id; saveExtraData(); renderStoryStudio(); });
+        bgRow.appendChild(b);
+      });
+    }
+    if(actRow){
+      actRow.innerHTML = '<span style="font-size:.74rem;font-weight:900;color:#475569">Watak:</span>';
+      const actors = [
+        ...getProfileAvatars().map(a => ({id:a.id, n:'✨ '+(a.name||'Watak')})),
+        {id:'av_aisyah',n:'Aisyah'},{id:'av_adam',n:'Adam'},{id:'av_ibu',n:'Ibu'},{id:'av_ayah',n:'Ayah'},
+        {id:'cat',n:'🐈 Kucing'},{id:'rabbit',n:'🐇 Arnab'},{id:'teddy',n:'🧸 Beruang'}
+      ];
+      actors.forEach(ac => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + ((pg.a1 === ac.id || pg.a2 === ac.id) ? ' active' : '');
+        b.textContent = ac.n;
+        b.addEventListener('click', () => {
+          playPop(); pg.a2 = pg.a1; pg.a1 = ac.id; saveExtraData(); renderStoryStudio();
+        });
+        actRow.appendChild(b);
+      });
+    }
+    if(stRow){
+      stRow.innerHTML = '<span style="font-size:.74rem;font-weight:900;color:#475569">Idea Ayat:</span>';
+      STORY_STARTERS.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip';
+        b.textContent = `💬 Ayat ${idx + 1}`;
+        b.addEventListener('click', () => { playPop(); pg.txt = txt; saveExtraData(); renderStoryStudio(); });
+        stRow.appendChild(b);
+      });
+    }
+  }
+  window.__initStoryStudio = renderStoryStudio;
+  if($('story-text-inp')) $('story-text-inp').addEventListener('input', (e) => {
+    const pg = getProfileStory()[storyPageIdx]; pg.txt = e.target.value; saveExtraData();
+    const cap = $('story-book-stage') && $('story-book-stage').querySelector('.story-caption-bar');
+    if(cap) cap.textContent = pg.txt || '...';
+  });
+  if($('btn-story-read')) $('btn-story-read').addEventListener('click', () => {
+    const pg = getProfileStory()[storyPageIdx];
+    playPop(); speakText(pg.txt || 'Ini muka surat cerita saya.', 0.84);
+  });
+  if($('btn-story-play')) $('btn-story-play').addEventListener('click', () => {
+    stopStoryPlay();
+    const pages = getProfileStory();
+    let p = 0;
+    const nextPg = () => {
+      if(currentView !== 'taman' || studioMainTab !== 'story' || p >= pages.length){ stopStoryPlay(); return; }
+      storyPageIdx = p; renderStoryStudio();
+      speakText(pages[p].txt || `Muka surat ${p + 1}`, 0.82);
+      p++;
+      if(p < pages.length) storyPlayTimer = setTimeout(nextPg, 4600);
+    };
+    nextPg();
+  });
+
+  // --- C9. SUB-STUDIO 8: PEREKA PUZZLE KARYA SENDIRI ---
+  let mpSrc = 'room', mpGrid = '2x2', mpCols = 2, mpRows = 2;
+  let mpSrcCanvas = null, mpSlots = [], mpTray = [], mpSelPiece = null;
+
+  function buildMyPuzSource(cb){
+    const cv = document.createElement('canvas'); cv.width = 720; cv.height = 450;
+    const ctx = cv.getContext('2d');
+    if(mpSrc === 'collage' && colInited && $('collage-canvas')){
+      ctx.drawImage($('collage-canvas'), 0, 0, 720, 450);
+      cb(cv); return;
+    }
+    if(mpSrc === 'cake'){
+      const g = ctx.createLinearGradient(0, 0, 0, 450);
+      g.addColorStop(0, '#FFFBEB'); g.addColorStop(0.62, '#FEF3C7'); g.addColorStop(0.63, '#E7D8C9'); g.addColorStop(1, '#D6C3B3');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 720, 450);
+      initCakeStudio();
+      const st = $('cake-stage'), bgSvg = st && st.querySelector('svg');
+      if(bgSvg){
+        const im = new Image();
+        im.onload = () => { ctx.drawImage(im, 40, 10, 640, 430); cb(cv); };
+        im.onerror = () => cb(cv);
+        im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(bgSvg).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+        return;
+      }
+      cb(cv); return;
+    }
+    // Render active Taman/Rumah room snapshot as puzzle artwork
+    const room = getActiveRoomState();
+    const bgStr = renderStudioBackdropSvg(studioRoom, room.tod || 'day', room.weather || 'clear', room.wall || 0).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+    const bgIm = new Image();
+    bgIm.onload = () => {
+      ctx.drawImage(bgIm, 0, 0, 720, 450);
+      const items = [...(room.items || [])].sort((a, b) => a.y - b.y);
+      let idx = 0;
+      const step = () => {
+        if(idx >= items.length){ cb(cv); return; }
+        const it = items[idx++], meta = findStudioMeta(it.id);
+        const px = (it.x / 100) * 720, py = (it.y / 100) * 450, w = (meta.w || 60) * (it.s || 1) * 1.1;
+        const rawSvg = meta.customAv ? renderAvatarSvg(meta.customAv, 'mp_' + idx)
+                     : (meta.customPot && typeof window.__renderPotterySvg === 'function') ? window.__renderPotterySvg(meta.customPot, 'mp_' + idx)
+                     : meta.isPresetAv ? renderAvatarSvg(STUDIO_PRESET_AVATARS[meta.id], 'mp_' + idx)
+                     : getStudioPropSvg(meta.id, { lit: it.lit, uid: 'mp_' + idx });
+        if(rawSvg){
+          const im = new Image();
+          im.onload = () => {
+            const h = w * ((im.naturalHeight || 100) / Math.max(1, im.naturalWidth || 100));
+            ctx.save(); ctx.translate(px, meta.layer === 'sky' ? py : py - h / 2);
+            if((it.f || 1) < 0) ctx.scale(-1, 1);
+            ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+            step();
+          };
+          im.onerror = step;
+          im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(rawSvg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+        } else {
+          ctx.save(); ctx.translate(px, meta.layer === 'sky' ? py : py - w * 0.4);
+          ctx.font = `${Math.round(w * 0.78)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(meta.ico || '🌿', 0, 0); ctx.restore();
+          step();
+        }
+      };
+      step();
+    };
+    bgIm.onerror = () => cb(cv);
+    bgIm.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(bgStr);
+  }
+
+  function renderMyPuzUI(){
+    const bd = $('mypuz-board'), tr = $('mypuz-tray'), st = $('mypuz-status');
+    if(!bd || !tr || !mpSrcCanvas) return;
+    bd.style.gridTemplateColumns = `repeat(${mpCols}, 1fr)`;
+    bd.innerHTML = ''; tr.innerHTML = '';
+    const pw = mpSrcCanvas.width / mpCols, ph = mpSrcCanvas.height / mpRows;
+
+    mpSlots.forEach((placedId, slotIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isOk = placedId === slotIdx;
+      btn.className = 'mypuz-slot' + (isOk ? ' ok' : '') + (mpSelPiece !== null && placedId === null ? ' sel' : '');
+      const c = document.createElement('canvas'); c.width = 240; c.height = 150;
+      const g = c.getContext('2d');
+      const sx = (slotIdx % mpCols) * pw, sy = Math.floor(slotIdx / mpCols) * ph;
+      // Always show gentle faded guide inside empty slot
+      g.globalAlpha = placedId === null ? 0.28 : 1;
+      if(placedId === null){
+        g.drawImage(mpSrcCanvas, sx, sy, pw, ph, 0, 0, 240, 150);
+      } else {
+        const px = (placedId % mpCols) * pw, py = Math.floor(placedId / mpCols) * ph;
+        g.drawImage(mpSrcCanvas, px, py, pw, ph, 0, 0, 240, 150);
+      }
+      btn.appendChild(c);
+      btn.addEventListener('click', () => {
+        if(placedId !== null) return;
+        if(mpSelPiece === null){ showToast('🧩', 'Pilih satu kepingan di bawah dahulu!'); return; }
+        if(mpSelPiece === slotIdx){
+          mpSlots[slotIdx] = mpSelPiece;
+          mpTray = mpTray.filter(x => x !== mpSelPiece);
+          mpSelPiece = mpTray.length ? mpTray[0] : null;
+          playTone(620, 0.12, 'triangle', 0.15); triggerHaptic(16);
+          renderMyPuzUI();
+          if(mpTray.length === 0){
+            addStars(2, 'Syabas! Puzzle karya sendiri siap! +2⭐', true);
+            playRealAnimalAudio('ins_clap', '');
+            if(st) st.textContent = '🎉 Tahniah! Puzzle karya ciptaan anda berjaya disiapkan!';
+          }
+        } else {
+          playTone(240, 0.1);
+          showToast('👀', 'Cuba lihat gambar bayangan lembut di dalam petak ya!');
+        }
+      });
+      bd.appendChild(btn);
+    });
+
+    mpTray.forEach(pid => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'mypuz-piece' + (mpSelPiece === pid ? ' sel' : '');
+      const c = document.createElement('canvas'); c.width = 176; c.height = 110;
+      const g = c.getContext('2d');
+      const sx = (pid % mpCols) * pw, sy = Math.floor(pid / mpCols) * ph;
+      g.drawImage(mpSrcCanvas, sx, sy, pw, ph, 0, 0, 176, 110);
+      btn.appendChild(c);
+      btn.addEventListener('click', () => { playPop(); mpSelPiece = pid; renderMyPuzUI(); });
+      tr.appendChild(btn);
+    });
+  }
+
+  function initMyPuzStudio(){
+    document.querySelectorAll('[data-mpsrc]').forEach(b => b.classList.toggle('active', b.dataset.mpsrc === mpSrc));
+    document.querySelectorAll('[data-mpgrid]').forEach(b => b.classList.toggle('active', b.dataset.mpgrid === mpGrid));
+    const [cs, rs] = mpGrid.split('x').map(Number);
+    mpCols = cs || 2; mpRows = rs || 2;
+    const total = mpCols * mpRows;
+    if($('mypuz-status')) $('mypuz-status').textContent = 'Menjana puzzle daripada karya anda...';
+    buildMyPuzSource((cv) => {
+      mpSrcCanvas = cv;
+      mpSlots = Array(total).fill(null);
+      mpTray = Array.from({length: total}, (_, i) => i).sort(() => Math.random() - 0.5);
+      mpSelPiece = mpTray[0];
+      if($('mypuz-status')) $('mypuz-status').textContent = 'Ketik kepingan di bawah, kemudian ketik petak yang sepadan di atas!';
+      renderMyPuzUI();
+    });
+  }
+  window.__initMyPuzStudio = initMyPuzStudio;
+  document.querySelectorAll('[data-mpsrc]').forEach(b => b.addEventListener('click', () => { playPop(); mpSrc = b.dataset.mpsrc; initMyPuzStudio(); }));
+  document.querySelectorAll('[data-mpgrid]').forEach(b => b.addEventListener('click', () => { playPop(); mpGrid = b.dataset.mpgrid; initMyPuzStudio(); }));
+  if($('btn-mypuz-build')) $('btn-mypuz-build').addEventListener('click', () => { playPop(); initMyPuzStudio(); });
+
+  // --- C10. SUB-STUDIO 9: STUDIO TEMBIKAR & BATIK CILIK ---
+  const POT_GLAZES = [
+    {id:'clay',    n:'Tanah Liat',    c1:'#D48462', c2:'#A6593A', c3:'#7A3B23'},
+    {id:'cream',   n:'Seramik Krim',  c1:'#FAF6EE', c2:'#DFD5C5', c3:'#B8AA96'},
+    {id:'celadon', n:'Hijau Celadon', c1:'#B4CEBE', c2:'#7EA38D', c3:'#567964'},
+    {id:'cobalt',  n:'Biru Kobalt',   c1:'#6B93B8', c2:'#3E648C', c3:'#254261'},
+    {id:'rose',    n:'Ros Terrakota', c1:'#DFA5AA', c2:'#B8737A', c3:'#8A4B52'},
+    {id:'slate',   n:'Arang Matte',   c1:'#64748B', c2:'#475569', c3:'#293548'}
+  ];
+  const POT_MOTIFS = [
+    {id:'none', n:'Polos'}, {id:'gold', n:'Jalur Emas'}, {id:'batik', n:'Batik Bunga'},
+    {id:'leaf', n:'Daun Halus'}, {id:'wave', n:'Ombak Tradisi'}
+  ];
+  let potDraft = { glaze:'clay', motif:'batik', radii:[0.34, 0.28, 0.44, 0.56, 0.54, 0.44, 0.34] };
+  let potInited = false, potDragging = false;
+
+  function renderPotterySvg(pot, uidSalt){
+    const p = pot || potDraft;
+    const gl = POT_GLAZES.find(g => g.id === p.glaze) || POT_GLAZES[0];
+    const r = p.radii || [0.34,0.28,0.44,0.56,0.54,0.44,0.34];
+    const ys = [18, 34, 52, 72, 92, 110, 126];
+    const leftPts = r.map((rv, i) => `${(50 - rv * 42).toFixed(1)},${ys[i]}`);
+    const rightPts = [...r].reverse().map((rv, i) => `${(50 + rv * 42).toFixed(1)},${ys[ys.length - 1 - i]}`);
+    const poly = `M ${leftPts[0]} L ${leftPts.slice(1).join(' L ')} L ${rightPts.join(' L ')} Z`;
+    const s = uidSalt || 'pt';
+    let pat = '';
+    if(p.motif === 'gold'){
+      pat = `<rect x="18" y="48" width="64" height="5" fill="#E6C27A" opacity=".88"/><rect x="16" y="92" width="68" height="4" fill="#E6C27A" opacity=".85"/>`;
+    } else if(p.motif === 'batik'){
+      pat = `<g fill="#FAF6EE" opacity=".78">${[34,50,66].map(x=>`<circle cx="${x}" cy="74" r="5"/><circle cx="${x}" cy="74" r="2" fill="#D9A34A"/>`).join('')}</g>`;
+    } else if(p.motif === 'leaf'){
+      pat = `<g fill="#FAF6EE" opacity=".72"><ellipse cx="38" cy="70" rx="8" ry="4" transform="rotate(-25 38 70)"/><ellipse cx="62" cy="70" rx="8" ry="4" transform="rotate(25 62 70)"/><ellipse cx="50" cy="84" rx="9" ry="4"/></g>`;
+    } else if(p.motif === 'wave'){
+      pat = `<path d="M18,70 Q28,62 38,70 T58,70 T78,70" fill="none" stroke="#FAF6EE" stroke-width="3" opacity=".75"/><path d="M18,84 Q28,76 38,84 T58,84 T78,84" fill="none" stroke="#E6C27A" stroke-width="2.5" opacity=".8"/>`;
+    }
+    return `<svg viewBox="0 0 100 138" class="studio-prop-svg"><defs><linearGradient id="pg_${s}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="${gl.c3}"/><stop offset="32%" stop-color="${gl.c1}"/><stop offset="70%" stop-color="${gl.c2}"/><stop offset="100%" stop-color="${gl.c3}"/></linearGradient><clipPath id="pc_${s}"><path d="${poly}"/></clipPath></defs><path d="${poly}" fill="url(#pg_${s})"/><g clip-path="url(#pc_${s})">${pat}<ellipse cx="36" cy="64" rx="7" ry="34" fill="#FFFFFF" opacity=".18"/></g><ellipse cx="50" cy="18" rx="${(r[0]*42).toFixed(1)}" ry="5.5" fill="${gl.c3}" stroke="${gl.c1}" stroke-width="2.2"/></svg>`;
+  }
+  window.__renderPotterySvg = renderPotterySvg;
+
+  function drawPotCanvas(){
+    const cv = $('pot-canvas'); if(!cv) return;
+    const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+    ctx.clearRect(0, 0, w, h);
+    // Spinning wooden wheel pedestal
+    ctx.fillStyle = '#9E7B56';
+    ctx.beginPath(); ctx.ellipse(w/2, h*0.85, w*0.36, 18, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#B8956E';
+    ctx.beginPath(); ctx.ellipse(w/2, h*0.83, w*0.34, 15, 0, 0, Math.PI*2); ctx.fill();
+
+    // Draw sculpted ceramic lathe with realistic 3D cylindrical gradient
+    const gl = POT_GLAZES.find(g => g.id === potDraft.glaze) || POT_GLAZES[0];
+    const r = potDraft.radii;
+    const topY = h * 0.16, botY = h * 0.82;
+    const ys = r.map((_, i) => topY + (botY - topY) * (i / (r.length - 1)));
+    const maxR = w * 0.34;
+    const grad = ctx.createLinearGradient(w/2 - maxR, 0, w/2 + maxR, 0);
+    grad.addColorStop(0, gl.c3); grad.addColorStop(0.32, gl.c1); grad.addColorStop(0.7, gl.c2); grad.addColorStop(1, gl.c3);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(w/2 - r[0]*maxR, ys[0]);
+    for(let i = 1; i < r.length; i++){
+      const prevY = ys[i-1], curY = ys[i], midY = (prevY + curY) / 2;
+      ctx.quadraticCurveTo(w/2 - r[i-1]*maxR, midY, w/2 - r[i]*maxR, curY);
+    }
+    ctx.lineTo(w/2 + r[r.length-1]*maxR, ys[r.length-1]);
+    for(let i = r.length - 2; i >= 0; i--){
+      const prevY = ys[i+1], curY = ys[i], midY = (prevY + curY) / 2;
+      ctx.quadraticCurveTo(w/2 + r[i+1]*maxR, midY, w/2 + r[i]*maxR, curY);
+    }
+    ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.clip();
+    // Draw chosen ceramic motif cleanly clipped to the vase body
+    const midY = (topY + botY) / 2;
+    if(potDraft.motif === 'gold'){
+      ctx.fillStyle = 'rgba(230,194,122,0.88)';
+      ctx.fillRect(0, topY + (botY-topY)*0.28, w, 9);
+      ctx.fillRect(0, topY + (botY-topY)*0.68, w, 7);
+    } else if(potDraft.motif === 'batik'){
+      for(let k = -1; k <= 1; k++){
+        ctx.fillStyle = 'rgba(250,246,238,0.82)';
+        ctx.beginPath(); ctx.arc(w/2 + k*36, midY, 11, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#D9A34A';
+        ctx.beginPath(); ctx.arc(w/2 + k*36, midY, 4.5, 0, Math.PI*2); ctx.fill();
+      }
+    } else if(potDraft.motif === 'leaf'){
+      ctx.fillStyle = 'rgba(250,246,238,0.75)';
+      ctx.beginPath(); ctx.ellipse(w/2 - 24, midY - 6, 16, 7, -0.4, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(w/2 + 24, midY - 6, 16, 7, 0.4, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(w/2, midY + 18, 18, 7, 0, 0, Math.PI*2); ctx.fill();
+    } else if(potDraft.motif === 'wave'){
+      ctx.strokeStyle = 'rgba(250,246,238,0.8)'; ctx.lineWidth = 5;
+      ctx.beginPath();
+      for(let x = 20; x <= w - 20; x += 4) ctx.lineTo(x, midY + Math.sin(x * 0.09) * 10);
+      ctx.stroke();
+    }
+    // Specular ceramic highlight
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.beginPath(); ctx.ellipse(w/2 - maxR*0.26, midY, 12, (botY-topY)*0.34, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    // Inner rim ellipse
+    ctx.fillStyle = gl.c3; ctx.strokeStyle = gl.c1; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.ellipse(w/2, topY, r[0]*maxR, 10, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  }
+
+  function initPotteryStudio(){
+    const cv = $('pot-canvas'), ctrls = $('pot-controls');
+    if(!cv) return;
+    if(!potInited){
+      cv.width = 360; cv.height = 360;
+      potInited = true;
+      const sculpt = (e) => {
+        const rect = cv.getBoundingClientRect();
+        const ny = (e.clientY - rect.top) / Math.max(1, rect.height);
+        const nx = Math.abs((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+        const ring = Math.max(0, Math.min(potDraft.radii.length - 1, Math.round(((ny - 0.16) / 0.66) * (potDraft.radii.length - 1))));
+        const val = Math.max(0.2, Math.min(0.82, nx * 1.15));
+        potDraft.radii[ring] = Number(val.toFixed(2));
+        if(ring > 0) potDraft.radii[ring - 1] = Number(((potDraft.radii[ring - 1] * 2 + val) / 3).toFixed(2));
+        if(ring < potDraft.radii.length - 1) potDraft.radii[ring + 1] = Number(((potDraft.radii[ring + 1] * 2 + val) / 3).toFixed(2));
+        drawPotCanvas();
+      };
+      cv.addEventListener('pointerdown', (e) => { e.preventDefault(); potDragging = true; sculpt(e); });
+      cv.addEventListener('pointermove', (e) => { if(!potDragging) return; e.preventDefault(); sculpt(e); });
+      const endP = () => { potDragging = false; };
+      cv.addEventListener('pointerup', endP); cv.addEventListener('pointercancel', endP);
+    }
+    if(ctrls){
+      ctrls.innerHTML = '';
+      const gWrap = document.createElement('div');
+      gWrap.innerHTML = `<div style="font-size:.78rem;font-weight:900;color:#475569;margin-bottom:5px">🎨 Warna Glasir Seramik:</div>`;
+      const gRow = document.createElement('div'); gRow.className = 'studio-ctrl-grp';
+      POT_GLAZES.forEach(g => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + (potDraft.glaze === g.id ? ' active' : '');
+        b.innerHTML = `<span style="width:14px;height:14px;border-radius:50%;background:${g.c2};display:inline-block;border:1px solid rgba(0,0,0,.2)"></span>${g.n}`;
+        b.addEventListener('click', () => { playPop(); potDraft.glaze = g.id; initPotteryStudio(); });
+        gRow.appendChild(b);
+      });
+      gWrap.appendChild(gRow); ctrls.appendChild(gWrap);
+
+      const mWrap = document.createElement('div');
+      mWrap.innerHTML = `<div style="font-size:.78rem;font-weight:900;color:#475569;margin-bottom:5px">🌸 Corak Batik &amp; Seramik:</div>`;
+      const mRow = document.createElement('div'); mRow.className = 'studio-ctrl-grp';
+      POT_MOTIFS.forEach(m => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + (potDraft.motif === m.id ? ' active' : '');
+        b.textContent = m.n;
+        b.addEventListener('click', () => { playPop(); potDraft.motif = m.id; initPotteryStudio(); });
+        mRow.appendChild(b);
+      });
+      mWrap.appendChild(mRow); ctrls.appendChild(mWrap);
+    }
+    drawPotCanvas();
+  }
+  window.__initPotteryStudio = initPotteryStudio;
+  if($('btn-pot-reset')) $('btn-pot-reset').addEventListener('click', () => {
+    playPop(); potDraft.radii = [0.34, 0.28, 0.44, 0.56, 0.54, 0.44, 0.34]; drawPotCanvas();
+  });
+  if($('btn-pot-place')) $('btn-pot-place').addEventListener('click', () => {
+    const arr = getProfilePots();
+    const id = 'cus_pot_' + Date.now();
+    const gl = POT_GLAZES.find(g => g.id === potDraft.glaze) || POT_GLAZES[0];
+    const savedPot = { id, name: 'Pasu ' + gl.n, glaze: potDraft.glaze, motif: potDraft.motif, radii: [...potDraft.radii] };
+    if(arr.length >= 6) arr.shift();
+    arr.push(savedPot);
+    const room = getActiveRoomState();
+    pushStudioUndo();
+    const uid = 'pt_' + Date.now();
+    room.items.push({ uid, id, x: 50, y: 88, s: 1, f: 1 });
+    studioSelUid = uid; studioCat = 'bunga';
+    saveExtraData(); playSuccess();
+    switchStudioMainTab('room');
+    showToast('🏺', 'Pasu tembikar ciptaan anda kini berada di dalam rumah/taman!');
+  });
+
+  // --- C11. SUB-STUDIO 10: KEBUN HIDUP (TANAM & TUAI) ---
+  const GROW_SEEDS = [
+    {id:'sunf',  n:'🌻 Matahari',  col:'#EAB308', fruit:'🌻'},
+    {id:'straw', n:'🍓 Strawberi', col:'#C93B47', fruit:'🍓'},
+    {id:'tomat', n:'🍅 Tomato',    col:'#DC2626', fruit:'🍅'},
+    {id:'rose',  n:'🌹 Mawar',     col:'#B84A62', fruit:'🌹'},
+    {id:'carr',  n:'🥕 Lobak',     col:'#EA580C', fruit:'🥕'},
+    {id:'tulip', n:'🌷 Tulip',     col:'#D9777F', fruit:'🌷'}
+  ];
+  let growTool = 'plant', growSeed = 'sunf';
+  function getProfileFarm(){
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    if(!extraData.farm) extraData.farm = {};
+    if(!extraData.farm[pid] || !Array.isArray(extraData.farm[pid].plots)){
+      extraData.farm[pid] = {
+        harvested: 0,
+        plots: [{seed:'sunf', st:1, wet:true},{seed:'straw', st:2, wet:false},{seed:null, st:0, wet:false},{seed:null, st:0, wet:false}]
+      };
+    }
+    return extraData.farm[pid];
+  }
+  function renderPlantStageSvg(seedId, st){
+    if(!seedId) return `<div style="font-size:.76rem;font-weight:800;color:#14532D;background:rgba(255,255,255,.72);padding:4px 8px;border-radius:999px">Tanah Kosong</div>`;
+    const sd = GROW_SEEDS.find(s => s.id === seedId) || GROW_SEEDS[0];
+    if(st === 0) return `<svg width="68" height="72" viewBox="0 0 80 80"><ellipse cx="40" cy="64" rx="7" ry="5" fill="#784E2F"/><ellipse cx="30" cy="68" rx="5" ry="3.5" fill="#8C5E3C"/><ellipse cx="51" cy="67" rx="5" ry="3.5" fill="#6F472B"/></svg>`;
+    if(st === 1) return `<svg width="74" height="86" viewBox="0 0 80 90"><path d="M40,84 Q40,62 40,48" stroke="#4D8A41" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="52" rx="11" ry="6" transform="rotate(-24 30 52)" fill="#6EA652"/><ellipse cx="50" cy="50" rx="11" ry="6" transform="rotate(24 50 50)" fill="#5A9C4D"/></svg>`;
+    if(st === 2) return `<svg width="84" height="96" viewBox="0 0 90 100"><path d="M45,94 Q43,60 45,30" stroke="#3F7635" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="68" rx="16" ry="8" transform="rotate(-22 28 68)" fill="#5A9C4D"/><ellipse cx="62" cy="62" rx="16" ry="8" transform="rotate(22 62 62)" fill="#4D8A41"/><ellipse cx="31" cy="42" rx="14" ry="7" transform="rotate(-28 31 42)" fill="#74AD5B"/><ellipse cx="59" cy="38" rx="14" ry="7" transform="rotate(28 59 38)" fill="#659D4E"/><circle cx="45" cy="24" r="7" fill="${sd.col}" opacity=".8"/></svg>`;
+    return `<div style="position:relative;display:flex;flex-direction:column;align-items:center"><span style="position:absolute;top:-12px;right:-10px;font-size:1.15rem">🦋</span><span style="font-size:2.9rem;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))">${sd.fruit}</span><svg width="78" height="44" viewBox="0 0 80 46"><line x1="40" y1="0" x2="40" y2="44" stroke="#3F7635" stroke-width="5"/><ellipse cx="24" cy="24" rx="15" ry="7" transform="rotate(-20 24 24)" fill="#5A9C4D"/><ellipse cx="56" cy="20" rx="15" ry="7" transform="rotate(20 56 20)" fill="#4D8A41"/></svg></div>`;
+  }
+  function renderGrowStudio(){
+    const plBox = $('grow-plots'), sdBox = $('grow-seeds'), bsk = $('grow-basket');
+    if(!plBox) return;
+    document.querySelectorAll('[data-grtool]').forEach(b => b.classList.toggle('active', b.dataset.grtool === growTool));
+    const farm = getProfileFarm();
+    if(bsk) bsk.textContent = `🧺 Hasil Tuai: ${farm.harvested || 0}`;
+    if(sdBox){
+      sdBox.style.display = growTool === 'plant' ? 'flex' : 'none';
+      sdBox.innerHTML = '<span style="font-size:.74rem;font-weight:900;color:#14532D">Biji Benih:</span>';
+      GROW_SEEDS.forEach(s => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + (growSeed === s.id ? ' active' : '');
+        b.textContent = s.n;
+        b.addEventListener('click', () => { playPop(); growSeed = s.id; renderGrowStudio(); });
+        sdBox.appendChild(b);
+      });
+    }
+    plBox.innerHTML = '';
+    farm.plots.forEach((pl, idx) => {
+      const card = document.createElement('div');
+      card.className = 'grow-plot';
+      const stLbl = !pl.seed ? 'Ketik untuk tanam' : pl.st === 0 ? 'Biji (Siram 🚿)' : pl.st === 1 ? 'Tunas (Matahari ☀️)' : pl.st === 2 ? 'Subur (Siram/Matahari)' : '✨ Sedia Dituai! 🧺';
+      card.innerHTML = `
+        <div style="min-height:92px;display:flex;align-items:flex-end;justify-content:center">${renderPlantStageSvg(pl.seed, pl.st)}</div>
+        <div class="grow-soil ${pl.wet ? 'wet' : ''}"></div>
+        <div style="font-size:.7rem;font-weight:900;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45);text-align:center">${stLbl}</div>`;
+      card.addEventListener('click', () => {
+        if(growTool === 'plant'){
+          pl.seed = growSeed; pl.st = 0; pl.wet = false;
+          playPop(); showToast('🌱', 'Biji ditanam! Sekarang siram air 🚿 ya!');
+        } else if(growTool === 'water'){
+          if(!pl.seed){ showToast('🌱', 'Tanam biji benih di batas ini dahulu!'); return; }
+          pl.wet = true;
+          if(pl.st < 3) pl.st++;
+          playRealAnimalAudio('nat_stream', '');
+          showToast('🚿', pl.st >= 3 ? 'Pokok sudah berbunga/berbuah! Boleh tuai 🧺!' : 'Segarnya! Pokok makin membesar!');
+        } else if(growTool === 'sun'){
+          if(!pl.seed){ showToast('🌱', 'Tanam biji benih di batas ini dahulu!'); return; }
+          if(pl.st < 3) pl.st++;
+          playTone(660, 0.16, 'sine', 0.15);
+          showToast('☀️', pl.st >= 3 ? 'Cahaya matahari buat pokok berbunga penuh!' : 'Pokok menyerap cahaya matahari & membesar!');
+        } else if(growTool === 'harvest'){
+          if(!pl.seed || pl.st < 3){ showToast('🌱', 'Tunggu pokok berbunga/berbuah penuh sebelum tuai ya!'); return; }
+          const sd = GROW_SEEDS.find(s => s.id === pl.seed) || GROW_SEEDS[0];
+          farm.harvested = (farm.harvested || 0) + 1;
+          pl.seed = null; pl.st = 0; pl.wet = false;
+          addStars(1, `Masya-Allah! Berjaya tuai ${sd.n}! +1⭐`, true);
+          playSuccess();
+        }
+        saveExtraData(); renderGrowStudio();
+      });
+      plBox.appendChild(card);
+    });
+  }
+  window.__initGrowStudio = renderGrowStudio;
+  document.querySelectorAll('[data-grtool]').forEach(b => b.addEventListener('click', () => { playPop(); growTool = b.dataset.grtool; renderGrowStudio(); }));
+
+  // --- C12. SUB-STUDIO 11: PENTAS TEATER & LAKONAN ---
+  const TH_BGS = [
+    {id:'hutan', n:'🌿 Hutan', rm:'taman', tod:'day'},
+    {id:'rumah', n:'🏡 Ruang Tamu', rm:'tamu', tod:'day'},
+    {id:'malam', n:'🌙 Malam Bintang', rm:'taman', tod:'night'},
+    {id:'laut',  n:'🌊 Dasar Laut', rm:'akuarium', tod:'day'}
+  ];
+  const TH_SFX = [
+    {n:'👏 Tepuk Tangan', snd:'ins_clap'}, {n:'🎹 Piano', snd:'ins_piano'},
+    {n:'🎸 Gitar', snd:'ins_guitar'},      {n:'🥁 Gendang', snd:'ins_drum'},
+    {n:'🌧️ Hujan', snd:'nat_rain'},        {n:'🐱 Kucing', snd:'cat'},
+    {n:'🐦 Burung', snd:'bird'},           {n:'🔔 Loceng', snd:'ins_bell'}
+  ];
+  let thCurtainOpen = true, thBgIdx = 0;
+  let thActors = [
+    {uid:'tha1', id:'av_aisyah', x:30, y:88, f:1},
+    {uid:'tha2', id:'cat',       x:66, y:90, f:-1}
+  ];
+
+  function renderTheaterStudio(){
+    const stg = $('theater-stage'), sfx = $('theater-sfx'), cst = $('theater-cast');
+    if(!stg) return;
+    const bg = TH_BGS[thBgIdx % TH_BGS.length];
+    stg.classList.toggle('curtain-open', thCurtainOpen);
+    if($('btn-th-curtain')) $('btn-th-curtain').textContent = thCurtainOpen ? '🎭 Tutup Tirai' : '🎭 Buka Tirai';
+    if($('btn-th-bg')) $('btn-th-bg').textContent = 'Latar: ' + bg.n;
+
+    stg.innerHTML = `
+      ${renderStudioBackdropSvg(bg.rm, bg.tod, 'clear', 0)}
+      <div style="position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#8C6239,#5C3D24);border-top:4px solid #B08968;z-index:2;pointer-events:none"></div>
+      <div class="theater-spot"></div>
+      <div class="theater-valance"></div>
+      <div class="theater-curtain-l"></div>
+      <div class="theater-curtain-r"></div>`;
+
+    thActors.forEach(ac => {
+      const meta = findStudioMeta(ac.id);
+      const el = document.createElement('div');
+      el.className = 'studio-prop';
+      el.style.left = ac.x + '%'; el.style.top = ac.y + '%';
+      el.style.zIndex = 20 + Math.round(ac.y);
+      const w = Math.round((meta.w || 68) * 1.08);
+      el.innerHTML = `<div class="studio-prop-inner" style="width:${w}px;transform:scaleX(${ac.f || 1})"><span class="studio-shadow"></span>${renderStudioPropVisual(meta, ac)}</div>`;
+      let down = false, moved = false, sx = 0, sy = 0, ox = ac.x, oy = ac.y;
+      el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation(); down = true; moved = false; sx = e.clientX; sy = e.clientY; ox = ac.x; oy = ac.y;
+        try{ el.setPointerCapture(e.pointerId); }catch(err){}
+      });
+      el.addEventListener('pointermove', (e) => {
+        if(!down) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if(!moved && Math.hypot(dx, dy) > 5) moved = true;
+        if(moved){
+          const rect = stg.getBoundingClientRect();
+          ac.x = Math.max(8, Math.min(92, ox + (dx / rect.width) * 100));
+          ac.y = Math.max(45, Math.min(96, oy + (dy / rect.height) * 100));
+          el.style.left = ac.x + '%'; el.style.top = ac.y + '%';
+        }
+      });
+      const endA = () => {
+        if(!down) return; down = false;
+        if(!moved){
+          ac.f = (ac.f || 1) * -1;
+          el.classList.add('hop'); setTimeout(() => el.classList.remove('hop'), 260);
+          if(meta.snd) playRealAnimalAudio(meta.snd, '');
+          else playPop();
+          renderTheaterStudio();
+        }
+      };
+      el.addEventListener('pointerup', endA); el.addEventListener('pointercancel', endA);
+      stg.appendChild(el);
+    });
+
+    if(sfx){
+      sfx.innerHTML = '';
+      TH_SFX.forEach(fx => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip';
+        b.textContent = fx.n;
+        b.addEventListener('click', () => { triggerHaptic(14); playRealAnimalAudio(fx.snd, ''); });
+        sfx.appendChild(b);
+      });
+    }
+    if(cst){
+      cst.innerHTML = '';
+      const castList = [
+        ...getProfileAvatars().map(a => ({id:a.id, n:'✨ '+(a.name||'Watak')})),
+        {id:'av_aisyah',n:'Aisyah'},{id:'av_adam',n:'Adam'},{id:'av_ibu',n:'Ibu'},{id:'av_ayah',n:'Ayah'},
+        {id:'cat',n:'🐈 Kucing'},{id:'dog',n:'🐕 Anjing'},{id:'duck',n:'🦆 Itik'},{id:'frog',n:'🐸 Katak'},{id:'owl',n:'🦉 Burung Hantu'}
+      ];
+      castList.forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip';
+        b.textContent = '+ ' + item.n;
+        b.addEventListener('click', () => {
+          if(thActors.length >= 5) thActors.shift();
+          thActors.push({ uid: 'tha_' + Date.now(), id: item.id, x: 25 + Math.random() * 50, y: 88, f: 1 });
+          playPop(); renderTheaterStudio();
+        });
+        cst.appendChild(b);
+      });
+    }
+  }
+  window.__initTheaterStudio = renderTheaterStudio;
+  if($('btn-th-curtain')) $('btn-th-curtain').addEventListener('click', () => {
+    thCurtainOpen = !thCurtainOpen;
+    if(thCurtainOpen) playRealAnimalAudio('ins_chime', ''); else playPop();
+    renderTheaterStudio();
+  });
+  if($('btn-th-bg')) $('btn-th-bg').addEventListener('click', () => { playPop(); thBgIdx = (thBgIdx + 1) % TH_BGS.length; renderTheaterStudio(); });
+  if($('btn-th-clear')) $('btn-th-clear').addEventListener('click', () => { playPop(); thActors = []; renderTheaterStudio(); });
+
+  window.__stopStudioSubTimers = () => { stopSeqPlay(); stopCityTimer(); stopStoryPlay(); };
 
   // --- D. STICKER BOOK (BUKU PELEKAT — 24 PELEKAT) ---
   const STICKER_CATALOG = [
@@ -20660,6 +21764,7 @@ document.addEventListener('DOMContentLoaded', () => {
     stopFtTimer();
     stopNatureLoop();
     stopKenalAuto();
+    if(typeof window.__stopStudioSubTimers === 'function') window.__stopStudioSubTimers();
     document.body.classList.remove('bedtime-dim');
   };
 

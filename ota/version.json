@@ -1,10 +1,10 @@
 {
-  "otaVersion": 18,
+  "otaVersion": 19,
   "minApkVersionCode": 7,
-  "versionName": "1.5.0",
+  "versionName": "1.6.0",
   "apkUrl": "https://github.com/KomKen48300/TunasCilik/raw/main/dist/TunasCilik.apk",
   "htmlUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/index.html",
-  "htmlSha256": "5a5c98eb24ff31dd53edf6a77b474c1b74a3221b4c85bdfd0619623c0b4ca2a7",
+  "htmlSha256": "c78d0cef4f67fe122709c1dde3d4e71f97a6d60b33bde3508a47eabfe5939d83",
   "soundsBaseUrl": "https://raw.githubusercontent.com/KomKen48300/TunasCilik/main/assets/sounds/",
   "sounds": [
     "bee",
@@ -87,5 +87,5 @@
     "veh_train",
     "veh_truck"
   ],
-  "notes": "Baharu: Studio Kreatif Realistik (100% semua item percuma!) — 5 ruang hias Taman & Rumah dengan seret-lepas 3D, cahaya Pagi/Senja/Malam, hujan/pelangi, mod siram pokok, Dapur Kek & Aiskrim (tiup lilin), Reka Watak Sendiri, dan Studio Kolaj Alam!"
+  "notes": "Naik taraf besar Studio Kreatif kini dengan 11 Studio Bakat (100% Percuma!): tambah Komposer Muzik, Arkitek Kampung & Bandar, Buku Cerita Saya, Puzzle Karya Sendiri, Tembikar & Batik (boleh letak dalam rumah!), Kebun Hidup Tanam & Tuai, dan Pentas Teater!"
 }

@@ -1089,17 +1089,79 @@ body.in-game .ketuk-hole{min-height:clamp(108px,19dvh,165px)}
 .special-card.sp-speech{border-color:#F9A8D4;background:linear-gradient(180deg,#FFFFFF,#FDF2F8)}
 .special-card.sp-islamic{border-color:#6EE7B7;background:linear-gradient(180deg,#FFFFFF,#ECFDF5)}
 .special-card.sp-bedtime{border-color:#C4B5FD;background:linear-gradient(180deg,#FFFFFF,#F5F3FF)}
-/* Star Garden & Aquarium */
-.garden-stage{position:relative;width:100%;height:280px;border-radius:24px;border:3px solid #86EFAC;overflow:hidden;touch-action:none;user-select:none}
-.garden-stage.theme-garden{background:linear-gradient(180deg,#BAE6FD 0%,#E0F2FE 48%,#86EFAC 49%,#4ADE80 100%)}
-.garden-stage.theme-aqua{background:linear-gradient(180deg,#38BDF8 0%,#0284C7 65%,#0369A1 85%,#FDE68A 86%,#F59E0B 100%);border-color:#38BDF8}
-.garden-item{position:absolute;transform:translate(-50%,-50%);font-size:2.7rem;line-height:1;cursor:pointer;background:transparent;border:none;padding:4px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18));transition:transform .2s cubic-bezier(.22,1.35,.5,1)}
-.garden-item.hop{transform:translate(-50%,-66%) scale(1.28)}
-.garden-shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:210px;overflow-y:auto;padding:4px 2px}
-.garden-shop-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid #CBD5E1;background:#FFFFFF;cursor:pointer;font-weight:800;font-size:.7rem}
-.garden-shop-btn.unlocked{border-color:#86EFAC;background:#F0FDF4}
-.garden-shop-btn.locked{opacity:.55;background:#F1F5F9}
-.garden-shop-btn .gi-e{font-size:1.85rem;line-height:1}
+/* Studio Kreatif Realistik v1.5.0 (Hias Taman & Rumah, Dapur Kek, Reka Watak, Kolaj Alam) */
+.studio-main-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:4px}
+.studio-mtab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid #E2E8F0;background:#F8FAFC;color:#334155;font-weight:900;font-size:.72rem;cursor:pointer;transition:all .15s}
+.studio-mtab .smt-i{font-size:1.35rem;line-height:1}
+.studio-mtab.active{border-color:#0F766E;background:linear-gradient(180deg,#F0FDFA,#CCFBF1);color:#115E59;box-shadow:0 2px 0 #14B8A6}
+.studio-rooms-bar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.studio-rooms-bar::-webkit-scrollbar{display:none}
+.studio-room-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:2px solid #CBD5E1;background:#FFFFFF;font-weight:800;font-size:.78rem;color:#334155;cursor:pointer;white-space:nowrap}
+.studio-room-pill.active{border-color:#15803D;background:#DCFCE7;color:#14532D}
+.studio-ctrl-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.studio-ctrl-grp{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.studio-chip{padding:6px 10px;border-radius:999px;border:1.8px solid #CBD5E1;background:#FFFFFF;font-size:.74rem;font-weight:800;color:#334155;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.studio-chip.active{border-color:#0284C7;background:#E0F2FE;color:#075985}
+.studio-chip.water-on{border-color:#0EA5E9;background:#0284C7;color:#FFFFFF;box-shadow:0 0 0 3px rgba(14,165,233,.25)}
+.studio-wall-dots{display:inline-flex;gap:5px;align-items:center;padding:3px 6px;border-radius:999px;background:#F1F5F9;border:1.5px solid #E2E8F0}
+.studio-wdot{width:20px;height:20px;border-radius:50%;border:2px solid rgba(15,23,42,.18);cursor:pointer;padding:0;transition:transform .12s}
+.studio-wdot.active{transform:scale(1.18);border-color:#0F172A;box-shadow:0 0 0 2px #fff}
+.studio-stage{position:relative;width:100%;height:clamp(285px,46dvh,460px);border-radius:20px;border:2.5px solid #CBD5E1;overflow:hidden;touch-action:none;user-select:none;background:#E2E8F0;box-shadow:inset 0 2px 12px rgba(15,23,42,.08),0 6px 18px rgba(15,23,42,.08)}
+.studio-stage.water-cursor{cursor:crosshair;border-color:#38BDF8}
+.studio-backdrop-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.studio-weather-layer{position:absolute;inset:0;pointer-events:none;z-index:260;overflow:hidden}
+.studio-rain-drop{position:absolute;width:2px;height:18px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(224,242,254,.78));border-radius:2px;animation:stRainFall linear infinite}
+@keyframes stRainFall{0%{transform:translate3d(0,-24px,0) rotate(10deg);opacity:0}15%{opacity:.85}100%{transform:translate3d(-34px,480px,0) rotate(10deg);opacity:0}}
+.studio-mote{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#FEF08A 0%,rgba(254,240,138,0) 72%);animation:stMoteFloat ease-in-out infinite alternate}
+@keyframes stMoteFloat{0%{transform:translate(0,0) scale(.7);opacity:.35}100%{transform:translate(14px,-18px) scale(1.25);opacity:.95}}
+.studio-bubble{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(186,230,253,.12));animation:stBubbleRise linear infinite}
+@keyframes stBubbleRise{0%{transform:translateY(0) scale(.8);opacity:0}15%{opacity:.85}100%{transform:translateY(-360px) scale(1.15);opacity:0}}
+.studio-night-tint{position:absolute;inset:0;pointer-events:none;z-index:250;transition:background .35s ease}
+.studio-prop{position:absolute;transform:translate(-50%,-100%);cursor:grab;padding:0;border:none;background:transparent;touch-action:none;user-select:none;transition:filter .18s}
+.studio-prop.layer-sky{transform:translate(-50%,-50%)}
+.studio-prop.dragging{cursor:grabbing;z-index:290 !important}
+.studio-prop.selected .studio-prop-inner{outline:2.5px dashed #0284C7;outline-offset:4px;border-radius:14px}
+.studio-prop-inner{position:relative;display:flex;align-items:center;justify-content:center;transform-origin:center bottom;transition:transform .18s cubic-bezier(.22,1.25,.5,1)}
+.studio-prop.layer-sky .studio-prop-inner{transform-origin:center center}
+.studio-prop.hop .studio-prop-inner{transform:translateY(-12px) scale(1.08)}
+.studio-shadow{position:absolute;left:50%;bottom:-3px;width:76%;height:12px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(15,23,42,.34) 0%,rgba(15,23,42,.12) 55%,rgba(15,23,42,0) 76%);pointer-events:none;z-index:-1}
+.studio-prop.layer-floor .studio-shadow,.studio-prop.layer-sky .studio-shadow{display:none}
+.studio-prop-svg{display:block;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(15,23,42,.14))}
+.studio-prop-em{display:block;line-height:1;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(15,23,42,.18))}
+.studio-water-fx{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:1.3rem;pointer-events:none;animation:stWaterPop .75s ease-out forwards}
+@keyframes stWaterPop{0%{opacity:1;transform:translate(-50%,0) scale(.8)}100%{opacity:0;transform:translate(-50%,-28px) scale(1.3)}}
+.studio-sel-bar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:7px 10px;border-radius:14px;background:#F0F9FF;border:1.8px solid #7DD3FC}
+.studio-cat-tabs{display:flex;gap:5px;overflow-x:auto;padding:2px 2px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.studio-cat-tabs::-webkit-scrollbar{display:none}
+.studio-cat-btn{flex:0 0 auto;padding:6px 11px;border-radius:12px;border:1.8px solid #E2E8F0;background:#F8FAFC;font-size:.75rem;font-weight:800;color:#475569;cursor:pointer;white-space:nowrap}
+.studio-cat-btn.active{border-color:#0F766E;background:#CCFBF1;color:#115E59}
+.studio-palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:7px;max-height:195px;overflow-y:auto;padding:4px 2px}
+.studio-item-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 4px;border-radius:14px;border:1.8px solid #E2E8F0;background:#FFFFFF;cursor:pointer;font-weight:800;font-size:.69rem;color:#334155;text-align:center;transition:transform .12s,border-color .12s}
+.studio-item-btn:active{transform:scale(.95)}
+.studio-item-btn .sib-prev{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:1.85rem;line-height:1}
+.studio-item-btn .sib-prev svg{width:40px;height:40px;display:block}
+.studio-item-btn.custom-av{border-color:#A78BFA;background:#F5F3FF}
+/* Sub-Studio 2: Dapur Kek & Aiskrim */
+.cake-stage{position:relative;width:100%;height:clamp(270px,42dvh,390px);border-radius:20px;border:2.5px solid #FDE68A;overflow:hidden;background:linear-gradient(180deg,#FFFBEB 0%,#FEF3C7 62%,#E7D8C9 63%,#D6C3B3 100%);touch-action:none;user-select:none}
+.cake-topping{position:absolute;transform:translate(-50%,-50%);cursor:pointer;pointer-events:auto;transition:transform .15s}
+.cake-flame{animation:cakeFlicker .45s ease-in-out infinite alternate;transform-origin:center bottom}
+@keyframes cakeFlicker{0%{transform:scaleY(.92) rotate(-3deg);opacity:.9}100%{transform:scaleY(1.08) rotate(3deg);opacity:1}}
+.cake-smoke{position:absolute;width:10px;height:10px;border-radius:50%;background:rgba(148,163,184,.55);pointer-events:none;animation:cakeSmokeUp 1.1s ease-out forwards}
+@keyframes cakeSmokeUp{0%{transform:translate(-50%,0) scale(.6);opacity:.8}100%{transform:translate(-50%,-46px) scale(2.1);opacity:0}}
+/* Sub-Studio 3: Reka Watak Sendiri */
+.avatar-layout{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:680px){.avatar-layout{grid-template-columns:240px 1fr;align-items:start}}
+.avatar-preview-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;border-radius:20px;background:linear-gradient(180deg,#F8FAFC,#E2E8F0);border:2px solid #CBD5E1}
+.avatar-opts-sec{display:flex;flex-direction:column;gap:8px}
+.avatar-opt-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.avatar-swatch{width:30px;height:30px;border-radius:50%;border:2.5px solid rgba(15,23,42,.2);cursor:pointer;padding:0}
+.avatar-swatch.active{border-color:#0F172A;transform:scale(1.15);box-shadow:0 0 0 2px #fff}
+.avatar-saved-row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px}
+.avatar-saved-card{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;border-radius:14px;border:2px solid #CBD5E1;background:#FFFFFF;cursor:pointer;font-size:.72rem;font-weight:800}
+.avatar-saved-card.active{border-color:#0F766E;background:#F0FDFA}
+/* Sub-Studio 4: Kolaj Alam */
+.collage-wrap{position:relative;width:100%;height:clamp(285px,45dvh,430px);border-radius:20px;border:2.5px solid #D6D3D1;overflow:hidden;background:#FAF6EE;touch-action:none}
+#collage-canvas{width:100%;height:100%;display:block;touch-action:none}
 /* Sticker Book */
 .sticker-album{position:relative;width:100%;height:230px;border-radius:22px;border:3px dashed #F59E0B;background:radial-gradient(circle at 20% 20%,#FEF9C3,#FFFBEB 60%,#FEF3C7);overflow:hidden;touch-action:none}
 .sticker-placed{position:absolute;transform:translate(-50%,-50%);font-size:2.6rem;cursor:pointer;background:transparent;border:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
@@ -1293,9 +1355,9 @@ body.in-game .kd-big-card{max-width:min(94vw,540px);min-height:clamp(280px,48dvh
       <!-- RUANG ISTIMEWA (6 MODUL TAMBAHAN v1.3.0) -->
       <div class="special-grid" id="home-special-grid">
         <button type="button" class="special-card sp-garden" data-go="taman">
-          <span class="sp-ico">🌱</span>
-          <span class="sp-ttl" id="sp-ttl-taman">Taman Bintang</span>
-          <span class="sp-sub">Hias taman &amp; akuarium</span>
+          <span class="sp-ico">🏡</span>
+          <span class="sp-ttl" id="sp-ttl-taman">Studio Kreatif</span>
+          <span class="sp-sub">Hias taman, rumah, kek &amp; watak</span>
         </button>
         <button type="button" class="special-card sp-sticker" data-go="pelekat">
           <span class="sp-ico">🏅</span>
@@ -3702,21 +3764,140 @@ body.in-game .kd-big-card{max-width:min(94vw,540px);min-height:clamp(280px,48dvh
       </div>
     </section>
 
-    <!-- SPECIAL 1: TAMAN & AKUARIUM BINTANG SAYA -->
+    <!-- SPECIAL 1: STUDIO KREATIF REALISTIK (HIAS TAMAN & RUMAH, KEK, WATAK & KOLAJ ALAM) -->
     <section id="view-taman" class="view">
       <div class="mod-bar">
         <button type="button" class="btn btn-sm" data-go="home">← Utama</button>
-        <span class="mod-title">🌱 Taman Bintang Saya</span>
-        <button type="button" class="btn btn-blue btn-sm" id="btn-taman-theme">🐠 Akuarium</button>
+        <span class="mod-title" id="studio-mod-title">🏡 Studio Kreatif</span>
+        <button type="button" class="btn btn-green btn-sm" id="btn-studio-savepng">📸 Simpan</button>
       </div>
-      <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-          <span style="font-weight:900;font-size:.9rem;color:var(--green-d)" id="taman-info">Kumpul bintang untuk buka item baharu! Ketik item di taman untuk bermain.</span>
-          <button type="button" class="btn btn-sm btn-red" id="btn-taman-clear">🗑️ Kosongkan</button>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px">
+        <!-- 4 TAB STUDIO KREATIVITI -->
+        <div class="studio-main-tabs" id="studio-main-tabs">
+          <button type="button" class="studio-mtab active" data-stmode="room"><span class="smt-i">🏡</span><span>Taman &amp; Rumah</span></button>
+          <button type="button" class="studio-mtab" data-stmode="cake"><span class="smt-i">🧁</span><span>Dapur Kek</span></button>
+          <button type="button" class="studio-mtab" data-stmode="avatar"><span class="smt-i">🎭</span><span>Reka Watak</span></button>
+          <button type="button" class="studio-mtab" data-stmode="collage"><span class="smt-i">🎨</span><span>Kolaj Alam</span></button>
         </div>
-        <div id="garden-stage" class="garden-stage theme-garden"></div>
-        <div style="font-weight:900;font-size:.86rem;color:var(--muted)">🪴 Ketik item yang terbuka untuk tambah ke taman (ketik di taman untuk dengar bunyi / buang bila Mod Padam):</div>
-        <div id="garden-shop" class="garden-shop"></div>
+
+        <!-- PANE 1: STUDIO HIAS TAMAN & RUMAH (5 RUANG REALISTIK) -->
+        <div id="studio-pane-room" style="display:flex;flex-direction:column;gap:8px">
+          <div class="studio-rooms-bar" id="studio-rooms-bar">
+            <button type="button" class="studio-room-pill active" data-stroom="taman">🌿 Laman Taman</button>
+            <button type="button" class="studio-room-pill" data-stroom="tamu">🛋️ Ruang Tamu</button>
+            <button type="button" class="studio-room-pill" data-stroom="bilik">🛏️ Bilik Tidur</button>
+            <button type="button" class="studio-room-pill" data-stroom="dapur">🍳 Dapur</button>
+            <button type="button" class="studio-room-pill" data-stroom="akuarium">🐠 Kolam &amp; Akuarium</button>
+          </div>
+
+          <div class="studio-ctrl-row">
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip" id="btn-st-time">☀️ Pagi</button>
+              <button type="button" class="studio-chip" id="btn-st-weather">🌤️ Cerah</button>
+              <button type="button" class="studio-chip" id="btn-st-water">🚿 Siram</button>
+              <span class="studio-wall-dots" id="studio-wall-dots" title="Tukar warna dinding / tema"></span>
+            </div>
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip" id="btn-st-preset">✨ Contoh</button>
+              <button type="button" class="studio-chip" id="btn-st-undo">↩️ Undo</button>
+              <button type="button" class="studio-chip" id="btn-st-clear" style="color:#B91C1C;border-color:#FECACA">🗑️ Kosong</button>
+            </div>
+          </div>
+
+          <div id="studio-stage" class="studio-stage"></div>
+
+          <div id="studio-sel-bar" class="studio-sel-bar" style="display:none">
+            <strong id="studio-sel-name" style="font-size:.82rem;color:#075985">Item</strong>
+            <button type="button" class="btn btn-sm" id="btn-st-smaller">➖ Kecil</button>
+            <button type="button" class="btn btn-sm" id="btn-st-bigger">➕ Besar</button>
+            <button type="button" class="btn btn-sm btn-blue" id="btn-st-flip">↔️ Pusing</button>
+            <button type="button" class="btn btn-sm btn-green" id="btn-st-act">✨ Aksi</button>
+            <button type="button" class="btn btn-sm" id="btn-st-dup">📋 Salin</button>
+            <button type="button" class="btn btn-sm btn-red" id="btn-st-del">🗑️ Buang</button>
+          </div>
+
+          <div class="studio-cat-tabs" id="studio-cat-tabs">
+            <button type="button" class="studio-cat-btn active" data-stcat="taman">🌳 Taman</button>
+            <button type="button" class="studio-cat-btn" data-stcat="bunga">🌺 Bunga</button>
+            <button type="button" class="studio-cat-btn" data-stcat="perabot">🛋️ Perabot</button>
+            <button type="button" class="studio-cat-btn" data-stcat="dapur">🍳 Dapur</button>
+            <button type="button" class="studio-cat-btn" data-stcat="haiwan">🐾 Haiwan</button>
+            <button type="button" class="studio-cat-btn" data-stcat="mainan">🧸 Mainan</button>
+            <button type="button" class="studio-cat-btn" data-stcat="watak">👧 Watak</button>
+          </div>
+          <div id="studio-palette" class="studio-palette"></div>
+        </div>
+
+        <!-- PANE 2: DAPUR KEK & AISKRIM REALISTIK -->
+        <div id="studio-pane-cake" style="display:none;flex-direction:column;gap:8px">
+          <div class="studio-ctrl-row">
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip active" id="btn-cake-type-cake">🎂 Kek Bertingkat</button>
+              <button type="button" class="studio-chip" id="btn-cake-type-ice">🍦 Kon Aiskrim</button>
+              <button type="button" class="studio-chip" id="btn-cake-layers">📚 2 Tingkat</button>
+            </div>
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip" id="btn-cake-blow" style="border-color:#F59E0B;background:#FEF3C7;color:#92400E">💨 Tiup Lilin</button>
+              <button type="button" class="studio-chip" id="btn-cake-clear" style="color:#B91C1C;border-color:#FECACA">🔄 Mula Baru</button>
+            </div>
+          </div>
+          <div id="cake-stage" class="cake-stage"></div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span style="font-size:.76rem;font-weight:900;color:#78350F">Perisa:</span>
+              <div id="cake-flavors" class="studio-ctrl-grp"></div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span style="font-size:.76rem;font-weight:900;color:#78350F">Sos / Krim:</span>
+              <div id="cake-glazes" class="studio-ctrl-grp"></div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span style="font-size:.76rem;font-weight:900;color:#78350F">Hiasan (ketik pada kek):</span>
+              <div id="cake-toppings" class="studio-ctrl-grp"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 3: REKA WATAK SENDIRI (AVATAR CILIK) -->
+        <div id="studio-pane-avatar" style="display:none;flex-direction:column;gap:10px">
+          <div class="avatar-layout">
+            <div class="avatar-preview-box">
+              <div id="avatar-preview-svg" style="width:170px;height:210px;display:flex;align-items:center;justify-content:center"></div>
+              <input type="text" id="avatar-name-input" maxlength="16" placeholder="Nama watak (cth: Aisyah)" style="width:100%;padding:8px 10px;border-radius:12px;border:2px solid #CBD5E1;font-weight:800;font-size:.86rem;text-align:center">
+              <div style="display:flex;gap:6px;width:100%">
+                <button type="button" class="btn btn-sm btn-blue" id="btn-av-save" style="flex:1">💾 Simpan</button>
+                <button type="button" class="btn btn-sm btn-green" id="btn-av-place" style="flex:1">🏡 Masuk Rumah</button>
+              </div>
+            </div>
+            <div class="avatar-opts-sec" id="avatar-opts-sec"></div>
+          </div>
+          <div>
+            <div style="font-size:.78rem;font-weight:900;color:var(--muted);margin-bottom:4px">👨‍👩‍👧 Watak Simpanan (akan muncul dalam tab Watak di Taman &amp; Rumah):</div>
+            <div id="avatar-saved-row" class="avatar-saved-row"></div>
+          </div>
+        </div>
+
+        <!-- PANE 4: STUDIO KOLAJ & LUKISAN ALAM -->
+        <div id="studio-pane-collage" style="display:none;flex-direction:column;gap:8px">
+          <div class="studio-ctrl-row">
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip active" data-coltool="brush">🖌️ Berus Air</button>
+              <button type="button" class="studio-chip" data-coltool="pastel">🖍️ Pastel</button>
+              <button type="button" class="studio-chip" data-coltool="stamp">🌿 Cop Alam</button>
+              <button type="button" class="studio-chip" data-coltool="eraser">🧽 Padam</button>
+            </div>
+            <div class="studio-ctrl-grp">
+              <button type="button" class="studio-chip" id="btn-col-size">● Saiz: Sederhana</button>
+              <button type="button" class="studio-chip" id="btn-col-undo">↩️ Undo</button>
+              <button type="button" class="studio-chip" id="btn-col-clear" style="color:#B91C1C;border-color:#FECACA">🧹 Bersih</button>
+            </div>
+          </div>
+          <div class="collage-wrap">
+            <canvas id="collage-canvas"></canvas>
+          </div>
+          <div id="collage-colors" class="avatar-opt-row" style="justify-content:center"></div>
+          <div id="collage-stamps" class="studio-ctrl-grp" style="justify-content:center;display:none"></div>
+        </div>
       </div>
     </section>
 
@@ -4017,7 +4198,7 @@ body.in-game .kd-big-card{max-width:min(94vw,540px);min-height:clamp(280px,48dvh
     </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.4.2)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.5.0)</small></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -17574,12 +17755,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if(!d.favs) d.favs = [];
       if(!d.hidden) d.hidden = [];
       if(!d.garden) d.garden = {};
+      if(!d.studio) d.studio = {};
+      if(!d.avatars) d.avatars = {};
       if(!d.stickers) d.stickers = {};
       if(!d.daily) d.daily = {};
       if(!d.ft) d.ft = { first: 'gigi', then: 'kereta', min: 2 };
       return d;
     }catch(e){
-      return { favs:[], hidden:[], garden:{}, stickers:{}, daily:{}, ft:{ first:'gigi', then:'kereta', min:2 } };
+      return { favs:[], hidden:[], garden:{}, studio:{}, avatars:{}, stickers:{}, daily:{}, ft:{ first:'gigi', then:'kereta', min:2 } };
     }
   }
   let extraData = loadExtraData();
@@ -17735,90 +17918,1437 @@ document.addEventListener('DOMContentLoaded', () => {
     markDailyMissionPlay(gameId);
   };
 
-  // --- C. STAR GARDEN & AQUARIUM (TAMAN BINTANG) ---
-  const GARDEN_CATALOG = [
-    {id:'flower',  ico:'🌸', bm:'Bunga',       en:'Flower',     req:0,  snd:''},
-    {id:'tree',    ico:'🌳', bm:'Pokok',       en:'Tree',       req:0,  snd:''},
-    {id:'sun',     ico:'☀️', bm:'Matahari',    en:'Sun',        req:0,  snd:''},
-    {id:'butter',  ico:'🦋', bm:'Rama-rama',   en:'Butterfly',  req:2,  snd:''},
-    {id:'cat',     ico:'🐱', bm:'Kucing',      en:'Cat',        req:4,  snd:'cat'},
-    {id:'dog',     ico:'🐶', bm:'Anjing',      en:'Dog',        req:6,  snd:'dog'},
-    {id:'bird',    ico:'🐦', bm:'Burung',      en:'Bird',       req:8,  snd:'bird'},
-    {id:'rainbow', ico:'🌈', bm:'Pelangi',     en:'Rainbow',    req:10, snd:'ins_chime'},
-    {id:'fish',    ico:'🐠', bm:'Ikan',        en:'Fish',       req:12, snd:''},
-    {id:'duck',    ico:'🦆', bm:'Itik',        en:'Duck',       req:15, snd:'duck'},
-    {id:'turtle',  ico:'🐢', bm:'Penyu',       en:'Turtle',     req:18, snd:''},
-    {id:'dolphin', ico:'🐬', bm:'Lumba-lumba', en:'Dolphin',    req:22, snd:'dolphin'},
-    {id:'frog',    ico:'🐸', bm:'Katak',       en:'Frog',       req:26, snd:'frog'},
-    {id:'house',   ico:'🏡', bm:'Rumah',       en:'House',      req:30, snd:''},
-    {id:'unicorn', ico:'🦄', bm:'Unikorn',     en:'Unicorn',    req:38, snd:'ins_piano'},
-    {id:'castle',  ico:'🏰', bm:'Istana',      en:'Castle',     req:50, snd:'ins_clap'}
-  ];
-  let gardenTheme = 'garden';
-  function getProfileGarden(){
-    const pid = (getActiveProfile() || {id:'p1'}).id;
-    if(!extraData.garden[pid]) extraData.garden[pid] = [
-      {id:'sun', x:84, y:18}, {id:'tree', x:22, y:64}, {id:'flower', x:68, y:78}
-    ];
-    return extraData.garden[pid];
+  // --- C. STUDIO KREATIF REALISTIK v1.5.0 (100% PERCUMA: HIAS TAMAN & RUMAH, KEK, WATAK & KOLAJ) ---
+  let studioMainTab = 'room', studioRoom = 'taman', studioCat = 'taman';
+  let studioSelUid = null, studioWaterMode = false, studioUndoStack = [];
+  const STUDIO_WALL_PALETTES = {
+    taman:    [
+      {n:'Hijau Segar', top:'#6EA652', bot:'#467833', accent:'#8B6B4A'},
+      {n:'Taman Tropika', top:'#599848', bot:'#326629', accent:'#7C5939'},
+      {n:'Padang Emas', top:'#88A550', bot:'#5D7831', accent:'#9B784E'},
+      {n:'Laman Batu', top:'#7A9E65', bot:'#577447', accent:'#94A3B8'},
+      {n:'Taman Mawar', top:'#669C5B', bot:'#3F6F39', accent:'#B88968'},
+      {n:'Taman Senja', top:'#6B8E4E', bot:'#405D2D', accent:'#785A46'}
+    ],
+    tamu:     [
+      {n:'Krim Hangat', w1:'#F5EFE6', w2:'#E8DFD1', f1:'#C49A6C', f2:'#9A6F44'},
+      {n:'Hijau Sage',  w1:'#E6EFE8', w2:'#D1E0D5', f1:'#B99268', f2:'#8E6842'},
+      {n:'Biru Langit', w1:'#E6EEF4', w2:'#D2DFE9', f1:'#C9A57C', f2:'#9B754D'},
+      {n:'Ros Lembut',  w1:'#F5EAEB', w2:'#E6D4D6', f1:'#B89068', f2:'#8C6540'},
+      {n:'Mentega',     w1:'#F8F2DE', w2:'#ECE2C4', f1:'#B08458', f2:'#825B36'},
+      {n:'Lavender',    w1:'#EFEBF5', w2:'#DFD8EB', f1:'#C29B72', f2:'#946C45'}
+    ],
+    bilik:    [
+      {n:'Krim Selesa', w1:'#F6F0E8', w2:'#EAE0D2', f1:'#C9A378', f2:'#9D764C'},
+      {n:'Biru Tenang', w1:'#E3ECF5', w2:'#CFDCEB', f1:'#C19B71', f2:'#946F48'},
+      {n:'Ros Pastel',  w1:'#F6EAEF', w2:'#E9D7DF', f1:'#C6A179', f2:'#9A744D'},
+      {n:'Hijau Mint',  w1:'#E4F0EB', w2:'#CFE2DA', f1:'#BD976E', f2:'#906A43'},
+      {n:'Kuning Lembut',w1:'#F9F3DF',w2:'#ECE3C6', f1:'#B98F62', f2:'#8C633B'},
+      {n:'Kelabu Muda', w1:'#ECEFF3', w2:'#DCE1E8', f1:'#B48E67', f2:'#87623E'}
+    ],
+    dapur:    [
+      {n:'Jubin Krim',  w1:'#F6F3EC', w2:'#E9E3D5', f1:'#DDD5C7', f2:'#C2B7A5'},
+      {n:'Jubin Sage',  w1:'#E8F0EC', w2:'#D6E3DC', f1:'#DCD6CA', f2:'#BFB6A6'},
+      {n:'Jubin Biru',  w1:'#E9F0F6', w2:'#D7E3EE', f1:'#D8D5CF', f2:'#BCB6AC'},
+      {n:'Terrakota',   w1:'#F5ECE6', w2:'#E8D8CE', f1:'#CFA889', f2:'#B18462'},
+      {n:'Putih Klasik',w1:'#F8FAFC', w2:'#E2E8F0', f1:'#D5D1C8', f2:'#B8B2A6'},
+      {n:'Kuning Dapur',w1:'#FBF5E2', w2:'#EFE5C6', f1:'#D8CFC0', f2:'#BBB09E'}
+    ],
+    akuarium: [
+      {n:'Laut Jernih', top:'#2D8BBA', bot:'#104E75', sand:'#D8C39E'},
+      {n:'Kolam Zamrud',top:'#2B938B', bot:'#0E4F52', sand:'#CFC0A0'},
+      {n:'Terumbu Biru',top:'#3878B4', bot:'#123866', sand:'#DFC9A4'},
+      {n:'Kolam Taman', top:'#3A8B7C', bot:'#174945', sand:'#B9B09A'},
+      {n:'Lagun Cerah', top:'#3EA4BE', bot:'#145D78', sand:'#E3CFA9'},
+      {n:'Laut Dalam',  top:'#225D8F', bot:'#0A2948', sand:'#C2B08E'}
+    ]
+  };
+  const STUDIO_PRESET_AVATARS = {
+    av_aisyah: { name:'Aisyah', skin:'#E7B892', hair:'hijab', hairCol:'#C08497', outfit:'kurung', outfitCol:'#6B9080', expr:'smile', acc:'none' },
+    av_adam:   { name:'Adam',   skin:'#D9A47C', hair:'short', hairCol:'#2B211B', outfit:'melayu', outfitCol:'#3B6E8C', expr:'happy', acc:'songkok' },
+    av_ibu:    { name:'Ibu',    skin:'#E2B189', hair:'hijab', hairCol:'#7F6A93', outfit:'kurung', outfitCol:'#B56576', expr:'smile', acc:'glasses' },
+    av_ayah:   { name:'Ayah',   skin:'#C99169', hair:'short', hairCol:'#241C17', outfit:'casual', outfitCol:'#4A5D4E', expr:'calm',  acc:'glasses' },
+    av_hana:   { name:'Hana',   skin:'#F0C7A5', hair:'pigtails', hairCol:'#3A2618', outfit:'overall', outfitCol:'#52796F', expr:'happy', acc:'hat' },
+    av_bayi:   { name:'Adik',   skin:'#F2C9A8', hair:'curly', hairCol:'#332319', outfit:'casual', outfitCol:'#D4A373', expr:'shy',   acc:'none' },
+    av_nenek:  { name:'Nenek',  skin:'#DCB08A', hair:'hijab', hairCol:'#A89F91', outfit:'kurung', outfitCol:'#84A59D', expr:'smile', acc:'glasses' },
+    av_datuk:  { name:'Datuk',  skin:'#C6906A', hair:'short', hairCol:'#CBD5E1', outfit:'melayu', outfitCol:'#6D6875', expr:'calm',  acc:'songkok' }
+  };
+
+  function renderAvatarSvg(cfg, uidSalt){
+    const c = cfg || STUDIO_PRESET_AVATARS.av_aisyah;
+    const s = uidSalt || 'av';
+    const skin = c.skin || '#E7B892';
+    const hCol = c.hairCol || '#2B211B';
+    const oCol = c.outfitCol || '#52796F';
+    let hairBack = '', hairFront = '', accSvg = '';
+    if(c.hair === 'long'){
+      hairBack = `<path d="M27,48 C25,74 28,96 34,104 L66,104 C72,96 75,74 73,48 Z" fill="${hCol}"/>`;
+      hairFront = `<path d="M28,46 C28,24 40,18 50,18 C60,18 72,24 72,46 C66,35 58,31 50,33 C42,31 34,35 28,46 Z" fill="${hCol}"/>`;
+    } else if(c.hair === 'pigtails'){
+      hairBack = `<circle cx="24" cy="48" r="11" fill="${hCol}"/><circle cx="76" cy="48" r="11" fill="${hCol}"/><circle cx="27" cy="42" r="3" fill="#E17055"/><circle cx="73" cy="42" r="3" fill="#E17055"/>`;
+      hairFront = `<path d="M29,46 C29,24 40,18 50,18 C60,18 71,24 71,46 C65,34 56,31 50,34 C44,31 35,34 29,46 Z" fill="${hCol}"/>`;
+    } else if(c.hair === 'curly'){
+      hairBack = `<g fill="${hCol}"><circle cx="31" cy="33" r="10"/><circle cx="42" cy="24" r="11"/><circle cx="56" cy="24" r="11"/><circle cx="69" cy="33" r="10"/><circle cx="28" cy="46" r="8"/><circle cx="72" cy="46" r="8"/></g>`;
+      hairFront = `<path d="M32,37 Q41,29 50,33 Q59,29 68,37 Q62,25 50,25 Q38,25 32,37 Z" fill="${hCol}"/>`;
+    } else if(c.hair === 'hijab'){
+      hairBack = `<path d="M25,45 C25,22 37,16 50,16 C63,16 75,22 75,45 C77,68 79,90 74,104 L26,104 C21,90 23,68 25,45 Z" fill="${hCol}"/><path d="M30,80 Q50,94 70,80 L73,104 L27,104 Z" fill="rgba(0,0,0,.1)"/>`;
+      hairFront = `<path d="M29,46 C31,28 40,22 50,22 C60,22 69,28 71,46 C66,34 59,29 50,29 C41,29 34,34 29,46 Z" fill="${hCol}"/><path d="M32,68 Q50,78 68,68 C67,78 60,86 50,86 C40,86 33,78 32,68 Z" fill="${hCol}"/>`;
+    } else {
+      hairFront = `<path d="M29,45 C29,24 39,18 50,18 C61,18 71,24 71,45 C67,33 58,28 50,29 C41,28 33,33 29,45 Z" fill="${hCol}"/>`;
+    }
+    let mouth = `<path d="M44,60 Q50,65 56,60" fill="none" stroke="#8C4A3E" stroke-width="2.2" stroke-linecap="round"/>`;
+    if(c.expr === 'happy') mouth = `<path d="M42,59 Q50,68 58,59 Z" fill="#C9645A"/><path d="M44,59.5 Q50,62 56,59.5" fill="#FFF"/>`;
+    else if(c.expr === 'calm') mouth = `<path d="M45,61 Q50,63.5 55,61" fill="none" stroke="#8C4A3E" stroke-width="2" stroke-linecap="round"/>`;
+    else if(c.expr === 'shy') mouth = `<path d="M46,61 Q50,64 54,61" fill="none" stroke="#8C4A3E" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="57" r="4" fill="#E88D8D" opacity=".45"/><circle cx="62" cy="57" r="4" fill="#E88D8D" opacity=".45"/>`;
+    let outfitSvg = `<path d="M27,92 C28,80 39,76 50,76 C61,76 72,80 73,92 L76,128 L24,128 Z" fill="${oCol}"/><rect x="34" y="126" width="13" height="18" rx="4" fill="#475569"/><rect x="53" y="126" width="13" height="18" rx="4" fill="#475569"/>`;
+    if(c.outfit === 'kurung'){
+      outfitSvg = `<path d="M27,92 C28,80 39,76 50,76 C61,76 72,80 73,92 L79,142 L21,142 Z" fill="${oCol}"/><path d="M28,118 L72,118" stroke="rgba(255,255,255,.32)" stroke-width="2"/><path d="M46,77 L50,86 L54,77" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.8"/>`;
+    } else if(c.outfit === 'melayu'){
+      outfitSvg = `<path d="M27,92 C28,80 39,76 50,76 C61,76 72,80 73,92 L75,124 L25,124 Z" fill="${oCol}"/><rect x="33" y="122" width="14" height="22" rx="4" fill="${oCol}" opacity=".88"/><rect x="53" y="122" width="14" height="22" rx="4" fill="${oCol}" opacity=".88"/><path d="M27,108 L73,108 L74,125 L26,125 Z" fill="#C9A24B" opacity=".78"/><circle cx="50" cy="84" r="1.6" fill="#F8FAFC"/><circle cx="50" cy="91" r="1.6" fill="#F8FAFC"/>`;
+    } else if(c.outfit === 'overall'){
+      outfitSvg = `<path d="M27,92 C28,80 39,76 50,76 C61,76 72,80 73,92 L75,124 L25,124 Z" fill="#F8F5EE"/><path d="M34,78 L34,128 L66,128 L66,78 L60,78 L60,96 L40,96 L40,78 Z" fill="${oCol}"/><rect x="34" y="126" width="13" height="18" rx="4" fill="${oCol}"/><rect x="53" y="126" width="13" height="18" rx="4" fill="${oCol}"/><rect x="43" y="102" width="14" height="10" rx="2" fill="rgba(255,255,255,.22)"/>`;
+    } else if(c.outfit === 'jacket'){
+      outfitSvg = `<path d="M26,92 C28,80 39,76 50,76 C61,76 72,80 74,92 L76,126 L24,126 Z" fill="${oCol}"/><rect x="44" y="77" width="12" height="49" fill="#F8F5EE"/><rect x="34" y="125" width="13" height="19" rx="4" fill="#334155"/><rect x="53" y="125" width="13" height="19" rx="4" fill="#334155"/>`;
+    }
+    if(c.acc === 'glasses'){
+      accSvg = `<g fill="none" stroke="#475569" stroke-width="2"><circle cx="41" cy="49" r="6.2"/><circle cx="59" cy="49" r="6.2"/><line x1="47.2" y1="49" x2="52.8" y2="49"/></g>`;
+    } else if(c.acc === 'hat'){
+      accSvg = `<ellipse cx="50" cy="24" rx="29" ry="6" fill="#D4A373"/><path d="M32,24 C34,11 66,11 68,24 Z" fill="#E6BE8A"/><path d="M33,22 Q50,26 67,22" fill="none" stroke="#8C5A3C" stroke-width="3"/>`;
+    } else if(c.acc === 'songkok'){
+      accSvg = `<path d="M31,28 L33,13 Q50,10 67,13 L69,28 Q50,25 31,28 Z" fill="#1E293B"/>`;
+    } else if(c.acc === 'apron'){
+      accSvg = `<path d="M37,90 L63,90 L67,132 L33,132 Z" fill="#FFFFFF" opacity=".92"/><rect x="43" y="106" width="14" height="10" rx="2" fill="#E2E8F0"/>`;
+    } else if(c.acc === 'ribbon'){
+      accSvg = `<g transform="translate(65,24)"><ellipse cx="-5" cy="0" rx="6" ry="3.5" fill="#D9777F"/><ellipse cx="5" cy="0" rx="6" ry="3.5" fill="#D9777F"/><circle cx="0" cy="0" r="2.5" fill="#B8535D"/></g>`;
+    }
+    return `<svg viewBox="0 0 100 155" class="studio-prop-svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="sk_${s}" cx="45%" cy="38%" r="60%"><stop offset="0%" stop-color="#FFF" stop-opacity=".18"/><stop offset="100%" stop-color="#000" stop-opacity=".08"/></radialGradient>
+      </defs>
+      ${hairBack}
+      ${outfitSvg}
+      <ellipse cx="40" cy="145" rx="7" ry="4" fill="#3F2E26"/><ellipse cx="60" cy="145" rx="7" ry="4" fill="#3F2E26"/>
+      <rect x="44" y="68" width="12" height="12" rx="4" fill="${skin}"/>
+      <ellipse cx="29" cy="50" rx="3.5" ry="5" fill="${skin}"/><ellipse cx="71" cy="50" rx="3.5" ry="5" fill="${skin}"/>
+      <ellipse cx="50" cy="48" rx="20" ry="23" fill="${skin}"/><ellipse cx="50" cy="48" rx="20" ry="23" fill="url(#sk_${s})"/>
+      <path d="M36,42 Q41,39 45,42" fill="none" stroke="#4A3528" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M55,42 Q59,39 64,42" fill="none" stroke="#4A3528" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="41" cy="49" rx="2.6" ry="3" fill="#292524"/><circle cx="40.2" cy="48" r="1" fill="#FFF"/>
+      <ellipse cx="59" cy="49" rx="2.6" ry="3" fill="#292524"/><circle cx="58.2" cy="48" r="1" fill="#FFF"/>
+      <path d="M49,52 Q50,55.5 51.5,54" fill="none" stroke="rgba(120,60,40,.4)" stroke-width="1.4" stroke-linecap="round"/>
+      <ellipse cx="36" cy="55" rx="4" ry="2.2" fill="#E07A7A" opacity=".25"/><ellipse cx="64" cy="55" rx="4" ry="2.2" fill="#E07A7A" opacity=".25"/>
+      ${mouth}
+      ${hairFront}
+      ${accSvg}
+    </svg>`;
   }
-  function initTaman(){
-    const stage = $('garden-stage'), shop = $('garden-shop'), info = $('taman-info'), tBtn = $('btn-taman-theme');
-    if(!stage || !shop) return;
-    stage.className = 'garden-stage ' + (gardenTheme === 'aqua' ? 'theme-aqua' : 'theme-garden');
-    if(tBtn) tBtn.textContent = gardenTheme === 'aqua' ? '🌳 Taman Hijau' : '🐠 Akuarium';
-    const stars = state.stars || 0;
-    const unlockedCnt = GARDEN_CATALOG.filter(x => stars >= x.req).length;
-    if(info) info.textContent = state.lang === 'en'
-      ? `⭐ ${stars} Stars • ${unlockedCnt}/${GARDEN_CATALOG.length} items unlocked! Tap items in garden to play.`
-      : `⭐ ${stars} Bintang • ${unlockedCnt}/${GARDEN_CATALOG.length} item terbuka! Ketik item di taman untuk bermain.`;
-    const placed = getProfileGarden();
-    stage.innerHTML = '';
-    placed.forEach((p, idx) => {
-      const meta = GARDEN_CATALOG.find(c => c.id === p.id) || GARDEN_CATALOG[0];
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'garden-item';
-      b.style.left = p.x + '%'; b.style.top = p.y + '%';
-      b.textContent = meta.ico;
-      b.addEventListener('click', () => {
-        b.classList.add('hop');
-        setTimeout(() => b.classList.remove('hop'), 300);
-        triggerHaptic(16);
-        if(meta.snd) playRealAnimalAudio(meta.snd, state.lang === 'en' ? meta.en : meta.bm);
-        else playTone(440 + (idx % 6) * 65, 0.16, 'sine', 0.14);
+
+  // Bespoke Realistic Botanical & Architectural SVG Renderers (Zero Flat Cartoon Outlines)
+  function getStudioPropSvg(id, opts){
+    const lit = !!(opts && opts.lit);
+    const uid = (opts && opts.uid) || id;
+    switch(id){
+      case 'pondok':
+        return `<svg viewBox="0 0 150 130" class="studio-prop-svg"><defs><linearGradient id="rf_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B96548"/><stop offset="100%" stop-color="#87422B"/></linearGradient><linearGradient id="wl_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F5EDE0"/><stop offset="100%" stop-color="#DFD1BA"/></linearGradient></defs><rect x="24" y="54" width="102" height="68" rx="3" fill="url(#wl_${uid})"/><rect x="24" y="114" width="102" height="8" fill="#A89B8C"/><polygon points="12,58 75,14 138,58" fill="url(#rf_${uid})"/><polygon points="22,58 75,21 128,58" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2"/><rect x="98" y="20" width="13" height="24" fill="#9E5640"/><rect x="61" y="76" width="28" height="46" rx="14" ry="14" fill="#7C5438"/><circle cx="83" cy="100" r="2.5" fill="#E6C27A"/><rect x="33" y="70" width="20" height="22" rx="2" fill="${lit?'#FDE68A':'#9BC2D8'}" stroke="#8C6D4F" stroke-width="2.5"/><line x1="43" y1="70" x2="43" y2="92" stroke="#8C6D4F" stroke-width="1.8"/><line x1="33" y1="81" x2="53" y2="81" stroke="#8C6D4F" stroke-width="1.8"/><rect x="97" y="70" width="20" height="22" rx="2" fill="${lit?'#FDE68A':'#9BC2D8'}" stroke="#8C6D4F" stroke-width="2.5"/><line x1="107" y1="70" x2="107" y2="92" stroke="#8C6D4F" stroke-width="1.8"/><line x1="97" y1="81" x2="117" y2="81" stroke="#8C6D4F" stroke-width="1.8"/>${lit?`<ellipse cx="43" cy="81" rx="18" ry="18" fill="#FDE047" opacity=".22"/><ellipse cx="107" cy="81" rx="18" ry="18" fill="#FDE047" opacity=".22"/>`:''}</svg>`;
+      case 'pokok_rimbun':
+        return `<svg viewBox="0 0 120 140" class="studio-prop-svg"><defs><linearGradient id="bk_${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5B3F29"/><stop offset="55%" stop-color="#7C593D"/><stop offset="100%" stop-color="#4B3220"/></linearGradient><radialGradient id="lf_${uid}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#73A952"/><stop offset="65%" stop-color="#467C35"/><stop offset="100%" stop-color="#2D5623"/></radialGradient></defs><path d="M51,134 C53,108 52,88 53,72 L67,72 C68,90 68,110 71,134 Z" fill="url(#bk_${uid})"/><path d="M56,94 L42,76" stroke="#5B3F29" stroke-width="5" stroke-linecap="round"/><path d="M64,90 L79,73" stroke="#5B3F29" stroke-width="4.5" stroke-linecap="round"/><circle cx="38" cy="60" r="24" fill="#3B6D2C"/><circle cx="82" cy="62" r="23" fill="#356327"/><circle cx="60" cy="44" r="30" fill="url(#lf_${uid})"/><circle cx="44" cy="46" r="19" fill="#689E4A" opacity=".75"/><circle cx="72" cy="48" r="17" fill="#528A3D" opacity=".8"/><circle cx="56" cy="34" r="14" fill="#8CC065" opacity=".45"/></svg>`;
+      case 'pokok_sakura':
+        return `<svg viewBox="0 0 120 140" class="studio-prop-svg"><path d="M52,134 C54,104 54,84 55,70 L66,70 C67,88 68,110 71,134 Z" fill="#6B4F43"/><path d="M56,88 L38,68 M64,84 L82,66" stroke="#6B4F43" stroke-width="4.5" stroke-linecap="round"/><circle cx="37" cy="58" r="23" fill="#E4A3B3"/><circle cx="83" cy="58" r="22" fill="#D991A3"/><circle cx="60" cy="43" r="30" fill="#F2BDCB"/><circle cx="46" cy="44" r="18" fill="#FAD7E0" opacity=".85"/><circle cx="72" cy="47" r="16" fill="#E8A7B8" opacity=".8"/></svg>`;
+      case 'pokok_kelapa':
+        return `<svg viewBox="0 0 120 145" class="studio-prop-svg"><path d="M56,140 Q48,96 62,48 L70,50 Q59,95 66,140 Z" fill="#8C6D52"/><path d="M64,48 Q30,30 12,56 Q34,46 62,53 Z" fill="#4D853B"/><path d="M65,48 Q95,28 112,56 Q90,46 66,53 Z" fill="#3F742F"/><path d="M64,47 Q38,16 18,28 Q42,29 63,49 Z" fill="#659D4E"/><path d="M65,47 Q88,16 108,28 Q84,29 66,49 Z" fill="#558C40"/><path d="M64,47 Q60,12 46,12 Q58,25 63,48 Z" fill="#74AD5B"/><circle cx="59" cy="54" r="5" fill="#6F4E37"/><circle cx="68" cy="55" r="5" fill="#5C3D28"/><circle cx="64" cy="59" r="4.5" fill="#7B573C"/></svg>`;
+      case 'semak_bunga':
+        return `<svg viewBox="0 0 120 70" class="studio-prop-svg"><ellipse cx="32" cy="46" rx="26" ry="20" fill="#3F7434"/><ellipse cx="86" cy="46" rx="26" ry="20" fill="#36672C"/><ellipse cx="60" cy="40" rx="34" ry="24" fill="#528E42"/><ellipse cx="52" cy="33" rx="20" ry="12" fill="#6FA85A" opacity=".6"/><g fill="#F4A2B5"><circle cx="34" cy="42" r="4"/><circle cx="58" cy="30" r="4.5"/><circle cx="80" cy="40" r="4"/><circle cx="68" cy="49" r="3.8"/><circle cx="44" cy="52" r="3.5"/></g><g fill="#FDE68A"><circle cx="34" cy="42" r="1.6"/><circle cx="58" cy="30" r="1.8"/><circle cx="80" cy="40" r="1.6"/></g></svg>`;
+      case 'pagar':
+        return `<svg viewBox="0 0 140 72" class="studio-prop-svg"><rect x="4" y="24" width="132" height="8" rx="2" fill="#9E7B56"/><rect x="4" y="50" width="132" height="8" rx="2" fill="#8C6A47"/><g fill="#C8A986">${[8,30,52,74,96,118].map(x=>`<path d="M${x},14 L${x+7},6 L${x+14},14 L${x+14},68 L${x},68 Z"/>`).join('')}</g><g fill="rgba(0,0,0,.09)">${[18,40,62,84,106,128].map(x=>`<rect x="${x}" y="14" width="4" height="54"/>`).join('')}</g></svg>`;
+      case 'bangku':
+        return `<svg viewBox="0 0 130 80" class="studio-prop-svg"><rect x="16" y="48" width="6" height="28" fill="#334155"/><rect x="108" y="48" width="6" height="28" fill="#334155"/><rect x="26" y="48" width="5" height="24" fill="#475569"/><rect x="99" y="48" width="5" height="24" fill="#475569"/><rect x="12" y="18" width="106" height="10" rx="3" fill="#B5835A"/><rect x="12" y="31" width="106" height="10" rx="3" fill="#9E6E46"/><rect x="10" y="45" width="110" height="10" rx="3" fill="#C49368"/><path d="M16,22 L16,52 M114,22 L114,52" stroke="#334155" stroke-width="4" stroke-linecap="round"/></svg>`;
+      case 'buaian':
+        return `<svg viewBox="0 0 130 120" class="studio-prop-svg"><line x1="16" y1="114" x2="34" y2="14" stroke="#8C6239" stroke-width="7" stroke-linecap="round"/><line x1="114" y1="114" x2="96" y2="14" stroke="#8C6239" stroke-width="7" stroke-linecap="round"/><line x1="26" y1="14" x2="104" y2="14" stroke="#734E2B" stroke-width="8" stroke-linecap="round"/><line x1="48" y1="16" x2="48" y2="82" stroke="#CBD5E1" stroke-width="2.5"/><line x1="82" y1="16" x2="82" y2="82" stroke="#CBD5E1" stroke-width="2.5"/><rect x="40" y="80" width="50" height="10" rx="4" fill="#B97A57"/></svg>`;
+      case 'kolam':
+        return `<svg viewBox="0 0 160 85" class="studio-prop-svg"><defs><radialGradient id="pd_${uid}" cx="45%" cy="42%" r="55%"><stop offset="0%" stop-color="#69B7C7"/><stop offset="70%" stop-color="#3A8399"/><stop offset="100%" stop-color="#255D70"/></radialGradient></defs><ellipse cx="80" cy="45" rx="74" ry="33" fill="#94A3B8"/><ellipse cx="80" cy="45" rx="66" ry="27" fill="url(#pd_${uid})"/><ellipse cx="64" cy="39" rx="22" ry="7" fill="rgba(255,255,255,.18)"/><circle cx="52" cy="52" r="9" fill="#4D8C42"/><path d="M52,52 L59,48" stroke="#3A8399" stroke-width="2.5"/><circle cx="106" cy="42" r="8" fill="#5A9C4D"/><circle cx="106" cy="41" r="3.5" fill="#F9A8D4"/><ellipse cx="82" cy="54" rx="8" ry="3.2" fill="#E07A5F"/><g fill="#78716C"><ellipse cx="22" cy="30" rx="9" ry="5"/><ellipse cx="136" cy="34" rx="10" ry="6"/><ellipse cx="122" cy="68" rx="8" ry="4.5"/></g></svg>`;
+      case 'airpancut':
+        return `<svg viewBox="0 0 110 120" class="studio-prop-svg"><ellipse cx="55" cy="102" rx="44" ry="13" fill="#CBD5E1"/><ellipse cx="55" cy="99" rx="38" ry="10" fill="#60A5BE"/><rect x="46" y="42" width="18" height="58" rx="4" fill="#CBD5E1"/><ellipse cx="55" cy="62" rx="28" ry="8" fill="#E2E8F0"/><ellipse cx="55" cy="60" rx="23" ry="6" fill="#7CC0D6"/><ellipse cx="55" cy="38" rx="16" ry="5" fill="#E2E8F0"/><path d="M55,20 Q36,24 33,58 M55,20 Q74,24 77,58 M42,60 Q28,70 25,98 M68,60 Q82,70 85,98" fill="none" stroke="#BAE6FD" stroke-width="2.8" stroke-linecap="round" opacity=".85"/><circle cx="55" cy="22" r="5" fill="#E0F2FE"/></svg>`;
+      case 'lampu_taman':
+        return `<svg viewBox="0 0 80 135" class="studio-prop-svg">${lit?`<defs><radialGradient id="lg_${uid}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity=".75"/><stop offset="60%" stop-color="#FDE047" stop-opacity=".22"/><stop offset="100%" stop-color="#FDE047" stop-opacity="0"/></radialGradient></defs><circle cx="40" cy="34" r="38" fill="url(#lg_${uid})"/>`:''}<rect x="36" y="46" width="8" height="80" fill="#334155"/><rect x="26" y="122" width="28" height="8" rx="3" fill="#1E293B"/><polygon points="24,22 40,10 56,22" fill="#1E293B"/><rect x="27" y="22" width="26" height="24" rx="4" fill="${lit?'#FEF08A':'#CBD5E1'}" stroke="#334155" stroke-width="2.5"/></svg>`;
+      case 'batas_bunga':
+        return `<svg viewBox="0 0 130 75" class="studio-prop-svg"><rect x="10" y="38" width="110" height="30" rx="4" fill="#9E734E"/><rect x="10" y="38" width="110" height="8" fill="#B68B64"/><ellipse cx="65" cy="38" rx="52" ry="8" fill="#5C4033"/><g stroke="#4A7C38" stroke-width="2.6"><line x1="30" y1="38" x2="28" y2="20"/><line x1="52" y1="38" x2="52" y2="16"/><line x1="76" y1="38" x2="78" y2="18"/><line x1="98" y1="38" x2="100" y2="22"/></g><circle cx="28" cy="18" r="7" fill="#E07A5F"/><circle cx="52" cy="15" r="8" fill="#F2CC8F"/><circle cx="78" cy="17" r="7.5" fill="#E5989B"/><circle cx="100" cy="20" r="6.5" fill="#B5838D"/></svg>`;
+      case 'batu_pijak':
+        return `<svg viewBox="0 0 140 54" class="studio-prop-svg"><ellipse cx="28" cy="32" rx="22" ry="11" fill="#A8A29E"/><ellipse cx="27" cy="30" rx="18" ry="8" fill="#D6D3D1"/><ellipse cx="72" cy="24" rx="20" ry="10" fill="#A8A29E"/><ellipse cx="71" cy="22" rx="16" ry="7.5" fill="#E7E5E4"/><ellipse cx="114" cy="34" rx="20" ry="9.5" fill="#A8A29E"/><ellipse cx="113" cy="32" rx="16" ry="7" fill="#D6D3D1"/></svg>`;
+      case 'khemah':
+        return `<svg viewBox="0 0 130 120" class="studio-prop-svg"><line x1="54" y1="10" x2="74" y2="34" stroke="#9E7B56" stroke-width="3.5"/><line x1="76" y1="10" x2="56" y2="34" stroke="#9E7B56" stroke-width="3.5"/><polygon points="65,20 14,112 116,112" fill="#F5EFE6"/><polygon points="65,20 14,112 42,112" fill="#E7DDD0"/><polygon points="65,64 46,112 84,112" fill="#4A3F35"/>${lit?`<polygon points="65,64 46,112 84,112" fill="#FDE68A" opacity=".45"/>`:''}<path d="M36,74 L94,74" stroke="#B5835A" stroke-width="4" stroke-dasharray="8 6"/></svg>`;
+      case 'pasu_monstera':
+        return `<svg viewBox="0 0 90 115" class="studio-prop-svg"><path d="M26,74 L64,74 L58,108 L32,108 Z" fill="#C47451"/><rect x="22" y="68" width="46" height="9" rx="3" fill="#D48462"/><path d="M45,70 Q28,46 20,34 M45,70 Q46,38 45,20 M45,70 Q64,46 72,34" stroke="#3F7035" stroke-width="3" fill="none"/><ellipse cx="22" cy="34" rx="16" ry="11" transform="rotate(-24 22 34)" fill="#4D8A41"/><ellipse cx="46" cy="24" rx="15" ry="18" fill="#5A9C4D"/><ellipse cx="70" cy="35" rx="16" ry="11" transform="rotate(24 70 35)" fill="#3F7635"/></svg>`;
+      case 'bunga_matahari':
+        return `<svg viewBox="0 0 90 115" class="studio-prop-svg"><line x1="45" y1="45" x2="45" y2="110" stroke="#4D8038" stroke-width="5" stroke-linecap="round"/><ellipse cx="33" cy="82" rx="12" ry="6" transform="rotate(-25 33 82)" fill="#5E9946"/><ellipse cx="57" cy="76" rx="12" ry="6" transform="rotate(25 57 76)" fill="#4D8538"/><g fill="#EAB308">${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<ellipse cx="45" cy="20" rx="5.5" ry="13" transform="rotate(${a} 45 40)"/>`).join('')}</g><circle cx="45" cy="40" r="13" fill="#5C3A21"/><circle cx="45" cy="40" r="9" fill="#784E2F"/></svg>`;
+      case 'bunga_mawar':
+        return `<svg viewBox="0 0 90 110" class="studio-prop-svg"><ellipse cx="45" cy="78" rx="34" ry="24" fill="#3D7034"/><ellipse cx="45" cy="72" rx="28" ry="19" fill="#4E8943"/><g fill="#C94A5A"><circle cx="30" cy="64" r="9"/><circle cx="58" cy="62" r="10"/><circle cx="44" cy="50" r="9.5"/><circle cx="45" cy="76" r="8"/></g><g fill="#E57380"><circle cx="30" cy="63" r="5"/><circle cx="58" cy="61" r="5.5"/><circle cx="44" cy="49" r="5"/></g></svg>`;
+      case 'sofa':
+        return `<svg viewBox="0 0 160 95" class="studio-prop-svg"><defs><linearGradient id="sf_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8FA89B"/><stop offset="100%" stop-color="#688276"/></linearGradient></defs><rect x="20" y="74" width="7" height="16" rx="2" fill="#7C5638"/><rect x="133" y="74" width="7" height="16" rx="2" fill="#7C5638"/><rect x="16" y="18" width="128" height="44" rx="14" fill="url(#sf_${uid})"/><rect x="10" y="38" width="18" height="40" rx="8" fill="#5E786C"/><rect x="132" y="38" width="18" height="40" rx="8" fill="#5E786C"/><rect x="26" y="48" width="52" height="24" rx="8" fill="#9BB4A7"/><rect x="82" y="48" width="52" height="24" rx="8" fill="#9BB4A7"/><rect x="16" y="66" width="128" height="12" rx="4" fill="#566E63"/><rect x="30" y="32" width="22" height="20" rx="5" transform="rotate(-8 41 42)" fill="#E6CCB2"/><rect x="108" y="32" width="22" height="20" rx="5" transform="rotate(8 119 42)" fill="#D4A373"/></svg>`;
+      case 'katil':
+        return `<svg viewBox="0 0 165 105" class="studio-prop-svg"><rect x="14" y="16" width="137" height="46" rx="8" fill="#9E734E"/><rect x="22" y="23" width="121" height="32" rx="4" fill="#B58963"/><rect x="28" y="34" width="48" height="22" rx="9" fill="#FAF7F2"/><rect x="89" y="34" width="48" height="22" rx="9" fill="#FAF7F2"/><rect x="12" y="50" width="141" height="40" rx="8" fill="#D4A373"/><path d="M12,62 Q82,56 153,62 L153,88 Q82,92 12,88 Z" fill="#E6CCB2"/><rect x="14" y="84" width="137" height="11" rx="3" fill="#8C6239"/><rect x="18" y="93" width="8" height="10" fill="#6F4C2B"/><rect x="139" y="93" width="8" height="10" fill="#6F4C2B"/></svg>`;
+      case 'meja_makan':
+        return `<svg viewBox="0 0 150 92" class="studio-prop-svg"><rect x="22" y="42" width="8" height="46" rx="2" fill="#7A5233"/><rect x="120" y="42" width="8" height="46" rx="2" fill="#7A5233"/><rect x="38" y="42" width="6" height="38" rx="2" fill="#654328"/><rect x="106" y="42" width="6" height="38" rx="2" fill="#654328"/><polygon points="20,24 130,24 144,44 6,44" fill="#C29162"/><rect x="6" y="42" width="138" height="9" rx="3" fill="#9A6B40"/></svg>`;
+      case 'kerusi':
+        return `<svg viewBox="0 0 80 100" class="studio-prop-svg"><rect x="20" y="58" width="6" height="36" rx="2" fill="#8C6239"/><rect x="54" y="58" width="6" height="36" rx="2" fill="#8C6239"/><rect x="20" y="14" width="6" height="46" rx="2" fill="#9E734E"/><rect x="54" y="14" width="6" height="46" rx="2" fill="#9E734E"/><rect x="22" y="18" width="36" height="16" rx="4" fill="#B68B64"/><rect x="16" y="52" width="48" height="10" rx="4" fill="#D4B89B"/></svg>`;
+      case 'rak_buku':
+        return `<svg viewBox="0 0 100 135" class="studio-prop-svg"><rect x="10" y="8" width="80" height="122" rx="5" fill="#9A6D46"/><rect x="16" y="14" width="68" height="110" fill="#7A5332"/><rect x="16" y="42" width="68" height="6" fill="#A97B53"/><rect x="16" y="72" width="68" height="6" fill="#A97B53"/><rect x="16" y="102" width="68" height="6" fill="#A97B53"/><rect x="20" y="20" width="9" height="22" rx="1" fill="#52796F"/><rect x="30" y="23" width="8" height="19" rx="1" fill="#C97B63"/><rect x="39" y="19" width="10" height="23" rx="1" fill="#D4A373"/><rect x="56" y="24" width="10" height="18" rx="1" fill="#6D8EA0"/><rect x="22" y="50" width="10" height="22" rx="1" fill="#B56576"/><rect x="33" y="52" width="8" height="20" rx="1" fill="#84A59D"/><rect x="42" y="49" width="9" height="23" rx="1" fill="#E09F3E"/><rect x="58" y="82" width="20" height="20" rx="3" fill="#C47451"/><circle cx="68" cy="79" r="8" fill="#5A9C4D"/><rect x="22" y="80" width="24" height="22" rx="2" fill="#E6CCB2"/></svg>`;
+      case 'almari':
+        return `<svg viewBox="0 0 110 140" class="studio-prop-svg"><rect x="12" y="8" width="86" height="124" rx="5" fill="#A9825E"/><rect x="18" y="16" width="35" height="106" rx="2" fill="#C29C78"/><rect x="57" y="16" width="35" height="106" rx="2" fill="#C29C78"/><circle cx="48" cy="70" r="3" fill="#D9B36C"/><circle cx="62" cy="70" r="3" fill="#D9B36C"/><rect x="18" y="130" width="9" height="8" fill="#7D5A3B"/><rect x="83" y="130" width="9" height="8" fill="#7D5A3B"/></svg>`;
+      case 'meja_belajar':
+        return `<svg viewBox="0 0 130 95" class="studio-prop-svg"><rect x="14" y="40" width="8" height="50" rx="2" fill="#8C6239"/><rect x="84" y="40" width="34" height="48" rx="3" fill="#9E734E"/><rect x="89" y="46" width="24" height="14" rx="2" fill="#B68B64"/><rect x="89" y="65" width="24" height="16" rx="2" fill="#B68B64"/><rect x="8" y="34" width="114" height="9" rx="3" fill="#C49A6C"/><rect x="26" y="25" width="34" height="9" rx="2" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="66" y="18" width="10" height="16" rx="2" fill="#64748B"/></svg>`;
+      case 'permaidani':
+        return `<svg viewBox="0 0 180 72" class="studio-prop-svg"><ellipse cx="90" cy="36" rx="84" ry="30" fill="#D9C5B2"/><ellipse cx="90" cy="36" rx="72" ry="23" fill="none" stroke="#B08968" stroke-width="3" stroke-dasharray="6 4"/><ellipse cx="90" cy="36" rx="52" ry="15" fill="#E8D8C8"/></svg>`;
+      case 'permaidani_bulat':
+        return `<svg viewBox="0 0 150 68" class="studio-prop-svg"><ellipse cx="75" cy="34" rx="68" ry="28" fill="#C9A87C"/><ellipse cx="75" cy="34" rx="52" ry="21" fill="none" stroke="#A68255" stroke-width="2.5"/><ellipse cx="75" cy="34" rx="34" ry="13" fill="#DEC29B"/></svg>`;
+      case 'lampu_diri':
+        return `<svg viewBox="0 0 80 140" class="studio-prop-svg">${lit?`<defs><radialGradient id="fl_${uid}" cx="50%" cy="35%" r="55%"><stop offset="0%" stop-color="#FEF08A" stop-opacity=".8"/><stop offset="65%" stop-color="#FDE047" stop-opacity=".22"/><stop offset="100%" stop-color="#FDE047" stop-opacity="0"/></radialGradient></defs><circle cx="40" cy="40" r="38" fill="url(#fl_${uid})"/>`:''}<rect x="38" y="42" width="4.5" height="88" fill="#B08D57"/><ellipse cx="40" cy="130" rx="18" ry="5" fill="#8C6D3F"/><polygon points="24,14 56,14 64,44 16,44" fill="${lit?'#FFF8DC':'#EFE6D8'}" stroke="#D6C7B2" stroke-width="1.5"/></svg>`;
+      case 'lampu_meja':
+        return `<svg viewBox="0 0 80 90" class="studio-prop-svg">${lit?`<circle cx="40" cy="34" r="34" fill="#FEF08A" opacity=".38"/>`:''}<ellipse cx="40" cy="74" rx="16" ry="12" fill="#84A59D"/><polygon points="22,18 58,18 65,48 15,48" fill="${lit?'#FFF8DC':'#F3ECE2'}"/><rect x="38" y="48" width="4" height="16" fill="#B08D57"/></svg>`;
+      case 'tv':
+        return `<svg viewBox="0 0 140 105" class="studio-prop-svg"><rect x="14" y="68" width="112" height="28" rx="4" fill="#9E734E"/><rect x="20" y="74" width="44" height="16" rx="2" fill="#B68B64"/><rect x="76" y="74" width="44" height="16" rx="2" fill="#B68B64"/><rect x="22" y="10" width="96" height="54" rx="5" fill="#1E293B"/><rect x="27" y="15" width="86" height="44" rx="2" fill="${lit?'#7DD3FC':'#334155'}"/>${lit?`<path d="M27,48 Q52,32 76,45 Q96,35 113,44 L113,59 L27,59 Z" fill="#4ADE80"/><circle cx="96" cy="25" r="5" fill="#FDE047"/>`:''}<rect x="64" y="64" width="12" height="5" fill="#334155"/></svg>`;
+      case 'bingkai':
+        return `<svg viewBox="0 0 95 75" class="studio-prop-svg"><rect x="6" y="6" width="83" height="63" rx="3" fill="#8C6239"/><rect x="12" y="12" width="71" height="51" fill="#F8F5EE"/><rect x="16" y="16" width="63" height="43" fill="#C7DFEC"/><path d="M16,47 Q36,30 56,43 Q68,36 79,43 L79,59 L16,59 Z" fill="#6F9A66"/><circle cx="63" cy="26" r="5" fill="#F5D08A"/></svg>`;
+      case 'jam_dinding':
+        return `<svg viewBox="0 0 70 70" class="studio-prop-svg"><circle cx="35" cy="35" r="30" fill="#9E734E"/><circle cx="35" cy="35" r="25" fill="#FAF8F4"/><line x1="35" y1="35" x2="35" y2="20" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/><line x1="35" y1="35" x2="47" y2="35" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><circle cx="35" cy="35" r="2.5" fill="#B45309"/></svg>`;
+      case 'peti_sejuk':
+        return `<svg viewBox="0 0 90 140" class="studio-prop-svg"><rect x="14" y="8" width="62" height="124" rx="10" fill="#E6E1D6" stroke="#CBD5E1" stroke-width="2"/><line x1="14" y1="54" x2="76" y2="54" stroke="#CBD5E1" stroke-width="2.5"/><rect x="62" y="24" width="4.5" height="18" rx="2" fill="#94A3B8"/><rect x="62" y="64" width="4.5" height="24" rx="2" fill="#94A3B8"/><rect x="20" y="14" width="12" height="110" rx="4" fill="#FFFFFF" opacity=".32"/></svg>`;
+      case 'dapur_masak':
+        return `<svg viewBox="0 0 130 105" class="studio-prop-svg"><rect x="10" y="34" width="110" height="64" rx="4" fill="#E7E0D3"/><rect x="6" y="28" width="118" height="9" rx="3" fill="#B08968"/><rect x="18" y="46" width="42" height="38" rx="3" fill="#334155"/><rect x="24" y="52" width="30" height="22" rx="2" fill="${lit?'#FDBA74':'#475569'}"/><rect x="68" y="46" width="44" height="18" rx="2" fill="#D6CCBC"/><rect x="68" y="68" width="44" height="22" rx="2" fill="#D6CCBC"/><ellipse cx="38" cy="24" rx="12" ry="6" fill="#B86B4B"/><path d="M28,22 Q38,10 48,22" fill="none" stroke="#8C4B32" stroke-width="2.5"/></svg>`;
+      case 'singki':
+        return `<svg viewBox="0 0 120 100" class="studio-prop-svg"><rect x="10" y="36" width="100" height="58" rx="4" fill="#E8E2D6"/><rect x="6" y="30" width="108" height="9" rx="3" fill="#B58E69"/><rect x="30" y="30" width="60" height="22" rx="3" fill="#FAF8F5" stroke="#CBD5E1" stroke-width="2"/><path d="M60,30 L60,14 Q60,8 68,12 L68,18" fill="none" stroke="#B08D57" stroke-width="3.5" stroke-linecap="round"/><rect x="18" y="58" width="38" height="28" rx="2" fill="#D6CFC1"/><rect x="64" y="58" width="38" height="28" rx="2" fill="#D6CFC1"/></svg>`;
+      case 'koi':
+        return `<svg viewBox="0 0 90 50" class="studio-prop-svg"><path d="M18,25 Q36,10 66,22 Q78,25 66,29 Q36,40 18,25 Z" fill="#F8FAFC"/><ellipse cx="52" cy="22" rx="10" ry="6" fill="#E05A3E"/><circle cx="34" cy="26" r="5" fill="#E05A3E"/><polygon points="18,25 4,14 9,25 4,36" fill="#F59E0B" opacity=".85"/><circle cx="65" cy="23" r="2" fill="#0F172A"/></svg>`;
+      case 'piano':
+        return `<svg viewBox="0 0 130 110" class="studio-prop-svg"><rect x="14" y="14" width="102" height="88" rx="5" fill="#5C3A21"/><rect x="20" y="20" width="90" height="32" rx="3" fill="#744B2D"/><rect x="18" y="56" width="94" height="16" rx="2" fill="#FAF8F4"/><g fill="#1E293B">${[26,35,50,59,68,83,92].map(x=>`<rect x="${x}" y="56" width="5" height="10" rx="1"/>`).join('')}</g><rect x="22" y="76" width="8" height="26" fill="#472B17"/><rect x="100" y="76" width="8" height="26" fill="#472B17"/></svg>`;
+      case 'kanvas_lukis':
+        return `<svg viewBox="0 0 90 120" class="studio-prop-svg"><line x1="45" y1="10" x2="22" y2="114" stroke="#9E734E" stroke-width="5" stroke-linecap="round"/><line x1="45" y1="10" x2="68" y2="114" stroke="#9E734E" stroke-width="5" stroke-linecap="round"/><rect x="20" y="20" width="50" height="44" rx="2" fill="#FAF6EE" stroke="#CBD5E1" stroke-width="2"/><path d="M22,52 Q36,38 50,48 Q60,40 68,48 L68,62 L22,62 Z" fill="#6F9A66"/><circle cx="56" cy="31" r="5" fill="#E9B949"/><line x1="16" y1="66" x2="74" y2="66" stroke="#8C6239" stroke-width="5" stroke-linecap="round"/></svg>`;
+      default:
+        return '';
+    }
+  }
+
+  // 100% ALL ITEMS UNLOCKED FREE — Realistic Categories
+  const STUDIO_CATALOG = [
+    // 1. TAMAN & LANDSKAP
+    {id:'pondok',       cat:'taman', bm:'Pondok Kayu',    en:'Timber Cottage', w:126, layer:'obj', toggleLit:true},
+    {id:'pokok_rimbun', cat:'taman', bm:'Pokok Rimbun',   en:'Oak Tree',       w:102, layer:'obj', plant:true},
+    {id:'pokok_sakura', cat:'taman', bm:'Pokok Sakura',   en:'Blossom Tree',   w:100, layer:'obj', plant:true},
+    {id:'pokok_kelapa', cat:'taman', bm:'Pokok Kelapa',   en:'Palm Tree',      w:98,  layer:'obj', plant:true},
+    {id:'semak_bunga',  cat:'taman', bm:'Semak Bunga',    en:'Flower Hedge',   w:94,  layer:'obj', plant:true},
+    {id:'pagar',        cat:'taman', bm:'Pagar Kayu',     en:'Cedar Fence',    w:110, layer:'obj'},
+    {id:'bangku',       cat:'taman', bm:'Bangku Taman',   en:'Park Bench',     w:96,  layer:'obj'},
+    {id:'buaian',       cat:'taman', bm:'Buaian Kayu',    en:'Garden Swing',   w:98,  layer:'obj'},
+    {id:'kolam',        cat:'taman', bm:'Kolam Koi',      en:'Koi Pond',       w:130, layer:'floor', snd:'nat_stream'},
+    {id:'airpancut',    cat:'taman', bm:'Air Pancut',     en:'Stone Fountain', w:86,  layer:'obj', snd:'nat_stream'},
+    {id:'lampu_taman',  cat:'taman', bm:'Lampu Taman',    en:'Garden Lamp',    w:64,  layer:'obj', toggleLit:true},
+    {id:'batas_bunga',  cat:'taman', bm:'Batas Bunga',    en:'Planter Bed',    w:102, layer:'obj', plant:true},
+    {id:'batu_pijak',   cat:'taman', bm:'Batu Pemijak',   en:'Stepping Stones',w:110, layer:'floor'},
+    {id:'khemah',       cat:'taman', bm:'Khemah Taman',   en:'Garden Tent',    w:104, layer:'obj', toggleLit:true},
+
+    // 2. BUNGA & KEBUN
+    {id:'pasu_monstera',cat:'bunga', bm:'Pasu Monstera',  en:'Monstera Pot',   w:72,  layer:'obj', plant:true},
+    {id:'bunga_matahari',cat:'bunga',bm:'Matahari',       en:'Sunflower',      w:68,  layer:'obj', plant:true},
+    {id:'bunga_mawar',  cat:'bunga', bm:'Rumpun Mawar',   en:'Rose Bush',      w:74,  layer:'obj', plant:true},
+    {id:'tulip',        cat:'bunga', bm:'Tulip',          en:'Tulip',          ico:'🌷', w:56, layer:'obj', plant:true},
+    {id:'hibiscus',     cat:'bunga', bm:'Bunga Raya',     en:'Hibiscus',       ico:'🌺', w:58, layer:'obj', plant:true},
+    {id:'pot_herb',     cat:'bunga', bm:'Pasu Herba',     en:'Herb Pot',       ico:'🪴', w:60, layer:'obj', plant:true},
+    {id:'kaktus',       cat:'bunga', bm:'Kaktus',         en:'Cactus',         ico:'🌵', w:56, layer:'obj', plant:true},
+    {id:'cendawan',     cat:'bunga', bm:'Cendawan',       en:'Mushroom',       ico:'🍄', w:50, layer:'obj', plant:true},
+    {id:'strawberi',    cat:'bunga', bm:'Strawberi',      en:'Strawberry',     ico:'🍓', w:48, layer:'obj', plant:true},
+    {id:'tomato',       cat:'bunga', bm:'Tomato',         en:'Tomato',         ico:'🍅', w:48, layer:'obj', plant:true},
+    {id:'lobak',        cat:'bunga', bm:'Lobak Merah',    en:'Carrot',         ico:'🥕', w:48, layer:'obj', plant:true},
+    {id:'tembikai',     cat:'bunga', bm:'Tembikai',       en:'Watermelon',     ico:'🍉', w:54, layer:'obj', plant:true},
+
+    // 3. PERABOT RUMAH
+    {id:'sofa',         cat:'perabot', bm:'Sofa Linen',     en:'Linen Sofa',     w:128, layer:'obj'},
+    {id:'katil',        cat:'perabot', bm:'Katil Kayu',     en:'Oak Bed',        w:136, layer:'obj'},
+    {id:'meja_makan',   cat:'perabot', bm:'Meja Makan',     en:'Dining Table',   w:118, layer:'obj'},
+    {id:'kerusi',       cat:'perabot', bm:'Kerusi Kayu',    en:'Wood Chair',     w:66,  layer:'obj'},
+    {id:'rak_buku',     cat:'perabot', bm:'Rak Buku',       en:'Bookcase',       w:82,  layer:'obj'},
+    {id:'almari',       cat:'perabot', bm:'Almari Baju',    en:'Wardrobe',       w:88,  layer:'obj'},
+    {id:'meja_belajar', cat:'perabot', bm:'Meja Belajar',   en:'Study Desk',     w:106, layer:'obj'},
+    {id:'permaidani',   cat:'perabot', bm:'Permaidani',     en:'Woven Rug',      w:146, layer:'floor'},
+    {id:'permaidani_bulat',cat:'perabot',bm:'Tikar Bulat',  en:'Jute Rug',       w:124, layer:'floor'},
+    {id:'lampu_diri',   cat:'perabot', bm:'Lampu Berdiri',  en:'Floor Lamp',     w:66,  layer:'obj', toggleLit:true},
+    {id:'lampu_meja',   cat:'perabot', bm:'Lampu Meja',     en:'Table Lamp',     w:58,  layer:'obj', toggleLit:true},
+    {id:'tv',           cat:'perabot', bm:'Televisyen',     en:'TV Console',     w:110, layer:'obj', toggleLit:true},
+    {id:'bingkai',      cat:'perabot', bm:'Lukisan Dinding',en:'Framed Art',     w:76,  layer:'sky'},
+    {id:'jam_dinding',  cat:'perabot', bm:'Jam Dinding',    en:'Wall Clock',     w:52,  layer:'sky'},
+
+    // 4. DAPUR & JAMUAN
+    {id:'peti_sejuk',   cat:'dapur', bm:'Peti Sejuk',     en:'Fridge',         w:76,  layer:'obj'},
+    {id:'dapur_masak',  cat:'dapur', bm:'Dapur Masak',    en:'Stove Counter',  w:106, layer:'obj', toggleLit:true},
+    {id:'singki',       cat:'dapur', bm:'Singki Dapur',   en:'Kitchen Sink',   w:98,  layer:'obj', snd:'nat_stream'},
+    {id:'teko',         cat:'dapur', bm:'Teko Teh',       en:'Teapot',         ico:'🫖', w:50, layer:'obj'},
+    {id:'kek_meja',     cat:'dapur', bm:'Kek Krim',       en:'Cream Cake',     ico:'🎂', w:54, layer:'obj'},
+    {id:'buah_mangkuk', cat:'dapur', bm:'Buah Segar',     en:'Fresh Fruit',    ico:'🍇', w:48, layer:'obj'},
+    {id:'periuk',       cat:'dapur', bm:'Periuk Sup',     en:'Soup Pot',       ico:'🍲', w:50, layer:'obj'},
+    {id:'roti',         cat:'dapur', bm:'Roti Bakar',     en:'Artisan Bread',  ico:'🥐', w:48, layer:'obj'},
+    {id:'jus',          cat:'dapur', bm:'Minuman',        en:'Juice Cup',      ico:'🧃', w:46, layer:'obj'},
+    {id:'biskut',       cat:'dapur', bm:'Biskut',         en:'Cookies',        ico:'🍪', w:46, layer:'obj'},
+
+    // 5. HAIWAN & ALAM
+    {id:'cat',          cat:'haiwan', bm:'Kucing',         en:'Cat',            ico:'🐈', w:58, layer:'obj', snd:'cat'},
+    {id:'dog',          cat:'haiwan', bm:'Anjing',         en:'Dog',            ico:'🐕', w:60, layer:'obj', snd:'dog'},
+    {id:'rabbit',       cat:'haiwan', bm:'Arnab',          en:'Rabbit',         ico:'🐇', w:54, layer:'obj'},
+    {id:'bird',         cat:'haiwan', bm:'Burung',         en:'Bird',           ico:'🐦', w:48, layer:'sky', snd:'bird'},
+    {id:'duck',         cat:'haiwan', bm:'Itik',           en:'Duck',           ico:'🦆', w:56, layer:'obj', snd:'duck'},
+    {id:'frog',         cat:'haiwan', bm:'Katak',          en:'Frog',           ico:'🐸', w:50, layer:'obj', snd:'frog'},
+    {id:'butter',       cat:'haiwan', bm:'Rama-rama',      en:'Butterfly',      ico:'🦋', w:46, layer:'sky'},
+    {id:'bee',          cat:'haiwan', bm:'Lebah',          en:'Bee',            ico:'🐝', w:42, layer:'sky', snd:'bee'},
+    {id:'koi',          cat:'haiwan', bm:'Ikan Koi',       en:'Koi Fish',       w:72, layer:'sky'},
+    {id:'fish',         cat:'haiwan', bm:'Ikan Tropika',   en:'Tropical Fish',  ico:'🐠', w:52, layer:'sky'},
+    {id:'turtle',       cat:'haiwan', bm:'Penyu',          en:'Turtle',         ico:'🐢', w:56, layer:'obj'},
+    {id:'dolphin',      cat:'haiwan', bm:'Lumba-lumba',    en:'Dolphin',        ico:'🐬', w:66, layer:'sky', snd:'dolphin'},
+    {id:'owl',          cat:'haiwan', bm:'Burung Hantu',   en:'Owl',            ico:'🦉', w:52, layer:'sky', snd:'owl'},
+    {id:'horse',        cat:'haiwan', bm:'Kuda',           en:'Horse',          ico:'🐎', w:70, layer:'obj'},
+
+    // 6. MAINAN & MUZIK
+    {id:'piano',        cat:'mainan', bm:'Piano Kayu',     en:'Upright Piano',  w:104, layer:'obj', snd:'ins_piano'},
+    {id:'kanvas_lukis', cat:'mainan', bm:'Kanvas Lukis',   en:'Art Easel',      w:74,  layer:'obj'},
+    {id:'gitar',        cat:'mainan', bm:'Gitar Kayu',     en:'Guitar',         ico:'🎸', w:56, layer:'obj', snd:'ins_guitar'},
+    {id:'gendang',      cat:'mainan', bm:'Gendang',        en:'Drum',           ico:'🥁', w:54, layer:'obj', snd:'ins_drum'},
+    {id:'loceng_angin', cat:'mainan', bm:'Loceng Angin',   en:'Wind Chime',     ico:'🎐', w:50, layer:'sky', snd:'ins_chime'},
+    {id:'teddy',        cat:'mainan', bm:'Beruang Teddy',  en:'Teddy Bear',     ico:'🧸', w:54, layer:'obj'},
+    {id:'basikal',      cat:'mainan', bm:'Basikal',        en:'Bicycle',        ico:'🚲', w:68, layer:'obj', snd:'veh_bike'},
+    {id:'bola',         cat:'mainan', bm:'Bola',           en:'Ball',           ico:'⚽', w:44, layer:'obj'},
+    {id:'buku_cerita',  cat:'mainan', bm:'Buku Cerita',    en:'Storybook',      ico:'📚', w:50, layer:'obj'},
+    {id:'kereta_main',  cat:'mainan', bm:'Kereta Mainan',  en:'Toy Car',        ico:'🚗', w:60, layer:'obj', snd:'veh_car'},
+    {id:'belon',        cat:'mainan', bm:'Belon',          en:'Balloon',        ico:'🎈', w:52, layer:'sky'},
+    {id:'blok',         cat:'mainan', bm:'Kiub Mainan',    en:'Blocks',         ico:'🧩', w:48, layer:'obj'},
+
+    // 7. WATAK & KELUARGA (Realistic SVG Portraits)
+    {id:'av_aisyah',    cat:'watak', bm:'Aisyah',          en:'Aisyah',         w:68, layer:'obj', isPresetAv:true},
+    {id:'av_adam',      cat:'watak', bm:'Adam',            en:'Adam',           w:68, layer:'obj', isPresetAv:true},
+    {id:'av_ibu',       cat:'watak', bm:'Ibu',             en:'Mom',            w:76, layer:'obj', isPresetAv:true},
+    {id:'av_ayah',      cat:'watak', bm:'Ayah',            en:'Dad',            w:78, layer:'obj', isPresetAv:true},
+    {id:'av_hana',      cat:'watak', bm:'Hana',            en:'Hana',           w:66, layer:'obj', isPresetAv:true},
+    {id:'av_bayi',      cat:'watak', bm:'Adik',            en:'Little One',     w:56, layer:'obj', isPresetAv:true},
+    {id:'av_nenek',     cat:'watak', bm:'Nenek',           en:'Grandma',        w:74, layer:'obj', isPresetAv:true},
+    {id:'av_datuk',     cat:'watak', bm:'Datuk',           en:'Grandpa',        w:76, layer:'obj', isPresetAv:true}
+  ];
+
+  const STUDIO_ROOM_PRESETS = {
+    taman: {
+      tod:'day', weather:'clear', wall:0,
+      items:[
+        {uid:'p1', id:'pondok',       x:76, y:74, s:1.1, f:1, lit:true},
+        {uid:'p2', id:'pokok_rimbun', x:18, y:76, s:1.15,f:1},
+        {uid:'p3', id:'pokok_sakura', x:46, y:68, s:0.95,f:1},
+        {uid:'p4', id:'kolam',        x:34, y:90, s:1.0, f:1},
+        {uid:'p5', id:'bangku',       x:58, y:84, s:0.95,f:1},
+        {uid:'p6', id:'batas_bunga',  x:84, y:90, s:0.92,f:1},
+        {uid:'p7', id:'lampu_taman',  x:66, y:78, s:0.95,f:1, lit:true},
+        {uid:'p8', id:'cat',          x:50, y:91, s:0.85,f:1},
+        {uid:'p9', id:'butter',       x:36, y:44, s:0.9, f:1},
+        {uid:'p10',id:'av_aisyah',    x:24, y:92, s:0.95,f:1}
+      ]
+    },
+    tamu: {
+      tod:'day', weather:'clear', wall:0,
+      items:[
+        {uid:'t1', id:'permaidani',   x:50, y:91, s:1.2, f:1},
+        {uid:'t2', id:'bingkai',      x:24, y:33, s:1.0, f:1},
+        {uid:'t3', id:'jam_dinding',  x:82, y:28, s:0.95,f:1},
+        {uid:'t4', id:'sofa',         x:46, y:81, s:1.15,f:1},
+        {uid:'t5', id:'lampu_diri',   x:22, y:82, s:1.05,f:1, lit:true},
+        {uid:'t6', id:'rak_buku',     x:83, y:80, s:1.05,f:1},
+        {uid:'t7', id:'pasu_monstera',x:12, y:88, s:1.0, f:1},
+        {uid:'t8', id:'cat',          x:62, y:91, s:0.88,f:-1},
+        {uid:'t9', id:'av_ibu',       x:36, y:92, s:0.96,f:1}
+      ]
+    },
+    bilik: {
+      tod:'dusk', weather:'clear', wall:1,
+      items:[
+        {uid:'b1', id:'permaidani_bulat',x:52, y:92, s:1.15,f:1},
+        {uid:'b2', id:'katil',        x:38, y:83, s:1.15,f:1},
+        {uid:'b3', id:'lampu_meja',   x:14, y:82, s:0.95,f:1, lit:true},
+        {uid:'b4', id:'almari',       x:84, y:80, s:1.05,f:1},
+        {uid:'b5', id:'meja_belajar', x:64, y:85, s:0.92,f:1},
+        {uid:'b6', id:'bingkai',      x:38, y:32, s:0.95,f:1},
+        {uid:'b7', id:'teddy',        x:32, y:74, s:0.8, f:1},
+        {uid:'b8', id:'av_adam',      x:52, y:93, s:0.95,f:1}
+      ]
+    },
+    dapur: {
+      tod:'day', weather:'clear', wall:0,
+      items:[
+        {uid:'d1', id:'peti_sejuk',   x:15, y:81, s:1.05,f:1},
+        {uid:'d2', id:'dapur_masak',  x:41, y:80, s:1.05,f:1, lit:true},
+        {uid:'d3', id:'singki',       x:68, y:80, s:1.02,f:1},
+        {uid:'d4', id:'meja_makan',   x:50, y:94, s:1.1, f:1},
+        {uid:'d5', id:'kerusi',       x:26, y:94, s:0.92,f:1},
+        {uid:'d6', id:'kerusi',       x:74, y:94, s:0.92,f:-1},
+        {uid:'d7', id:'kek_meja',     x:50, y:80, s:0.85,f:1},
+        {uid:'d8', id:'pasu_monstera',x:89, y:85, s:0.92,f:1}
+      ]
+    },
+    akuarium: {
+      tod:'day', weather:'clear', wall:0,
+      items:[
+        {uid:'a1', id:'koi',          x:30, y:38, s:1.1, f:1},
+        {uid:'a2', id:'koi',          x:68, y:52, s:1.0, f:-1},
+        {uid:'a3', id:'fish',         x:50, y:32, s:1.05,f:1},
+        {uid:'a4', id:'dolphin',      x:76, y:28, s:1.1, f:-1},
+        {uid:'a5', id:'turtle',       x:26, y:78, s:1.15,f:1},
+        {uid:'a6', id:'duck',         x:58, y:20, s:0.95,f:-1}
+      ]
+    }
+  };
+
+  function getProfileStudio(){
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    if(!extraData.studio) extraData.studio = {};
+    if(!extraData.studio[pid]){
+      const st = { rooms: {} };
+      Object.keys(STUDIO_ROOM_PRESETS).forEach(rk => {
+        st.rooms[rk] = JSON.parse(JSON.stringify(STUDIO_ROOM_PRESETS[rk]));
       });
-      stage.appendChild(b);
+      // Migrate any legacy Star Garden items gracefully into taman
+      const oldG = extraData.garden && extraData.garden[pid];
+      if(Array.isArray(oldG) && oldG.length > 3){
+        oldG.forEach((it, idx) => {
+          const mapId = it.id === 'tree' ? 'pokok_rimbun' : it.id === 'house' ? 'pondok' : it.id === 'flower' ? 'bunga_mawar' : it.id;
+          if(STUDIO_CATALOG.some(c => c.id === mapId)){
+            st.rooms.taman.items.push({ uid: 'mig_' + idx, id: mapId, x: Math.max(10, Math.min(90, it.x || 50)), y: Math.max(25, Math.min(92, it.y || 82)), s: 1, f: 1 });
+          }
+        });
+      }
+      extraData.studio[pid] = st;
+      saveExtraData();
+    }
+    return extraData.studio[pid];
+  }
+  function getProfileAvatars(){
+    const pid = (getActiveProfile() || {id:'p1'}).id;
+    if(!extraData.avatars) extraData.avatars = {};
+    if(!Array.isArray(extraData.avatars[pid])) extraData.avatars[pid] = [];
+    return extraData.avatars[pid];
+  }
+  function getActiveRoomState(){
+    const st = getProfileStudio();
+    if(!st.rooms[studioRoom]) st.rooms[studioRoom] = JSON.parse(JSON.stringify(STUDIO_ROOM_PRESETS[studioRoom] || STUDIO_ROOM_PRESETS.taman));
+    return st.rooms[studioRoom];
+  }
+  function pushStudioUndo(){
+    studioUndoStack.push(JSON.stringify(getActiveRoomState()));
+    if(studioUndoStack.length > 12) studioUndoStack.shift();
+  }
+
+  function renderStudioBackdropSvg(roomId, tod, weather, wallIdx){
+    const palList = STUDIO_WALL_PALETTES[roomId] || STUDIO_WALL_PALETTES.taman;
+    const pal = palList[wallIdx % palList.length] || palList[0];
+    const skyCols = tod === 'night' ? ['#0F1B33','#1E3354','#2E4769']
+                  : tod === 'dusk'  ? ['#6E6A94','#D98E73','#F4C796']
+                  : ['#6BA7D6','#A9D4EC','#DFEEF6'];
+    const sunEl = tod === 'night'
+      ? `<circle cx="710" cy="72" r="24" fill="#F8F3D9"/><circle cx="720" cy="66" r="22" fill="${skyCols[0]}"/><g fill="#FFF" opacity=".8">${[[110,48],[190,72],[280,40],[420,58],[540,36],[630,78],[770,46],[860,64]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g>`
+      : tod === 'dusk'
+      ? `<circle cx="690" cy="145" r="38" fill="#FDE68A" opacity=".88"/><circle cx="690" cy="145" r="68" fill="#FDBA74" opacity=".24"/>`
+      : `<circle cx="730" cy="72" r="30" fill="#FFF7D6"/><circle cx="730" cy="72" r="56" fill="#FEF08A" opacity=".26"/>`;
+    const rainbowEl = weather === 'rainbow'
+      ? `<g fill="none" opacity=".42"><path d="M120,250 A340,220 0 0,1 780,250" stroke="#E07A5F" stroke-width="10"/><path d="M132,250 A328,208 0 0,1 768,250" stroke="#F2CC8F" stroke-width="10"/><path d="M144,250 A316,196 0 0,1 756,250" stroke="#81B29A" stroke-width="10"/><path d="M156,250 A304,184 0 0,1 744,250" stroke="#72A4C7" stroke-width="10"/><path d="M168,250 A292,172 0 0,1 732,250" stroke="#9B89B3" stroke-width="10"/></g>` : '';
+    const cloudsEl = tod !== 'night'
+      ? `<g fill="#FFFFFF" opacity="${weather==='rain'?.45:.72}"><ellipse cx="180" cy="78" rx="52" ry="18"/><ellipse cx="212" cy="70" rx="34" ry="15"/><ellipse cx="520" cy="95" rx="64" ry="20"/><ellipse cx="558" cy="86" rx="38" ry="16"/></g>` : '';
+
+    if(roomId === 'taman'){
+      return `<svg viewBox="0 0 900 500" preserveAspectRatio="none" class="studio-backdrop-svg">
+        <defs>
+          <linearGradient id="st_sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${skyCols[0]}"/><stop offset="58%" stop-color="${skyCols[1]}"/><stop offset="100%" stop-color="${skyCols[2]}"/></linearGradient>
+          <linearGradient id="st_gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${pal.top}"/><stop offset="100%" stop-color="${pal.bot}"/></linearGradient>
+        </defs>
+        <rect width="900" height="500" fill="url(#st_sky)"/>
+        ${sunEl}${rainbowEl}${cloudsEl}
+        <path d="M0,255 Q210,188 440,235 Q690,175 900,235 L900,320 L0,320 Z" fill="${tod==='night'?'#284632':'#82AE6F'}" opacity=".75"/>
+        <path d="M0,280 Q280,225 560,265 Q760,230 900,265 L900,340 L0,340 Z" fill="${tod==='night'?'#1F3A26':'#6A9954'}"/>
+        <rect y="280" width="900" height="220" fill="url(#st_gnd)"/>
+        <path d="M360,500 Q430,395 455,330 Q470,295 495,280 L535,280 Q512,300 505,336 Q495,405 555,500 Z" fill="#C9C0B1" opacity=".68"/>
+        <g opacity=".22" stroke="#1E3A1E" stroke-width="2">${[90,210,330,610,740,830].map(x=>`<path d="M${x},350 Q${x-4},340 ${x-8},346 M${x},350 Q${x+5},338 ${x+8},345"/>`).join('')}</g>
+        <rect y="274" width="900" height="12" fill="rgba(255,255,255,.12)"/>
+      </svg>`;
+    }
+    if(roomId === 'akuarium'){
+      return `<svg viewBox="0 0 900 500" preserveAspectRatio="none" class="studio-backdrop-svg">
+        <defs>
+          <linearGradient id="aq_bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${tod==='night'?'#0D2A42':pal.top}"/><stop offset="76%" stop-color="${tod==='night'?'#071829':pal.bot}"/><stop offset="100%" stop-color="#0A2B3F"/></linearGradient>
+          <linearGradient id="aq_sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${pal.sand}"/><stop offset="100%" stop-color="#9A8362"/></linearGradient>
+        </defs>
+        <rect width="900" height="500" fill="url(#aq_bg)"/>
+        <g opacity="${tod==='night'?.08:.18}" fill="#E0F2FE"><polygon points="140,0 240,0 130,430 40,430"/><polygon points="390,0 510,0 410,430 310,430"/><polygon points="650,0 750,0 680,430 580,430"/></g>
+        <path d="M0,405 Q220,378 460,402 Q700,375 900,398 L900,500 L0,500 Z" fill="url(#aq_sd)"/>
+        <g fill="#5B7065" opacity=".75"><ellipse cx="120" cy="410" rx="68" ry="26"/><ellipse cx="770" cy="415" rx="84" ry="30"/><ellipse cx="450" cy="422" rx="48" ry="18"/></g>
+        <g fill="none" stroke="#2D7A5E" stroke-width="11" stroke-linecap="round" opacity=".82"><path d="M75,430 Q55,340 85,260"/><path d="M108,430 Q130,350 105,285"/><path d="M790,430 Q770,340 805,250"/><path d="M825,430 Q850,355 820,290"/></g>
+      </svg>`;
+    }
+    // Interior Architectural Rooms: tamu, bilik, dapur
+    const winX = roomId === 'dapur' ? 355 : 445, winW = roomId === 'dapur' ? 190 : 210, winY = 62, winH = 148;
+    const isKitchen = roomId === 'dapur';
+    const isBed = roomId === 'bilik';
+    const floorPlanks = isKitchen
+      ? [120,240,360,480,600,720,840].map(x=>`<line x1="${x}" y1="322" x2="${x+(x-450)*0.32}" y2="500" stroke="rgba(100,90,80,.2)" stroke-width="2"/>`).join('')
+        + [358,402,452].map(y=>`<line x1="0" y1="${y}" x2="900" y2="${y}" stroke="rgba(100,90,80,.18)" stroke-width="2"/>`).join('')
+      : [80,180,290,400,510,620,730,830].map(x=>`<line x1="${x}" y1="322" x2="${x+(x-450)*0.42}" y2="500" stroke="rgba(75,45,20,.16)" stroke-width="2"/>`).join('')
+        + [362,414,468].map(y=>`<line x1="0" y1="${y}" x2="900" y2="${y}" stroke="rgba(75,45,20,.1)" stroke-width="1.5"/>`).join('');
+    const backsplash = isKitchen
+      ? `<rect x="0" y="214" width="900" height="106" fill="rgba(255,255,255,.35)"/>${[238,262,286,310].map(y=>`<line x1="0" y1="${y}" x2="900" y2="${y}" stroke="rgba(148,163,184,.28)" stroke-width="1.2"/>`).join('')}`
+      : isBed
+      ? `<rect x="0" y="230" width="900" height="90" fill="rgba(255,255,255,.3)"/><line x1="0" y1="230" x2="900" y2="230" stroke="rgba(148,163,184,.4)" stroke-width="3"/>`
+      : '';
+    const ceilLamp = (isBed || roomId === 'tamu')
+      ? `<line x1="450" y1="0" x2="450" y2="38" stroke="#78716C" stroke-width="3"/><path d="M416,58 Q450,32 484,58 Z" fill="#E7D8C3" stroke="#C2AE93" stroke-width="2"/>${tod!=='day'?`<ellipse cx="450" cy="115" rx="180" ry="95" fill="#FEF08A" opacity=".2"/>`:''}`
+      : '';
+    const sunBeam = tod === 'day' && weather !== 'rain'
+      ? `<polygon points="${winX},${winY+winH} ${winX+winW},${winY+winH} ${winX+winW-90},500 ${winX-130},500" fill="#FFFBEB" opacity=".16"/>` : '';
+    return `<svg viewBox="0 0 900 500" preserveAspectRatio="none" class="studio-backdrop-svg">
+      <defs>
+        <linearGradient id="in_wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${pal.w1}"/><stop offset="100%" stop-color="${pal.w2}"/></linearGradient>
+        <linearGradient id="in_fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${pal.f1}"/><stop offset="100%" stop-color="${pal.f2}"/></linearGradient>
+        <linearGradient id="win_sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${skyCols[0]}"/><stop offset="100%" stop-color="${skyCols[2]}"/></linearGradient>
+      </defs>
+      <rect width="900" height="322" fill="url(#in_wl)"/>
+      <rect width="900" height="16" fill="rgba(15,23,42,.06)"/>
+      ${backsplash}
+      <rect x="0" y="312" width="900" height="12" fill="#FFFFFF" opacity=".78"/>
+      <rect x="0" y="322" width="900" height="178" fill="url(#in_fl)"/>
+      ${floorPlanks}
+      <rect x="0" y="322" width="900" height="18" fill="rgba(15,23,42,.1)"/>
+      <!-- Architectural Window showing live outdoor sky -->
+      <rect x="${winX}" y="${winY}" width="${winW}" height="${winH}" rx="4" fill="url(#win_sk)" stroke="#E7E0D3" stroke-width="10"/>
+      <path d="M${winX+5},${winY+winH-12} Q${winX+winW*0.35},${winY+winH-46} ${winX+winW*0.7},${winY+winH-24} Q${winX+winW*0.88},${winY+winH-34} ${winX+winW-5},${winY+winH-18} L${winX+winW-5},${winY+winH-5} L${winX+5},${winY+winH-5} Z" fill="${tod==='night'?'#233E2C':'#7AA66B'}"/>
+      ${tod==='night'?`<circle cx="${winX+winW-36}" cy="${winY+36}" r="12" fill="#FEF9C3"/>`:`<circle cx="${winX+winW-40}" cy="${winY+36}" r="15" fill="#FFF7D6" opacity=".88"/>`}
+      <line x1="${winX+winW/2}" y1="${winY}" x2="${winX+winW/2}" y2="${winY+winH}" stroke="#F5F0E6" stroke-width="6"/>
+      <line x1="${winX}" y1="${winY+winH/2}" x2="${winX+winW}" y2="${winY+winH/2}" stroke="#F5F0E6" stroke-width="6"/>
+      <rect x="${winX-10}" y="${winY+winH+2}" width="${winW+20}" height="10" rx="3" fill="#D9CFC1"/>
+      ${!isKitchen?`<path d="M${winX-12},${winY-6} L${winX+26},${winY-6} Q${winX+12},${winY+winH*0.55} ${winX+24},${winY+winH+12} L${winX-14},${winY+winH+12} Z" fill="#E8DFD1" opacity=".9"/><path d="M${winX+winW-26},${winY-6} L${winX+winW+12},${winY-6} L${winX+winW+14},${winY+winH+12} L${winX+winW-24},${winY+winH+12} Q${winX+winW-12},${winY+winH*0.55} ${winX+winW-26},${winY-6} Z" fill="#E8DFD1" opacity=".9"/>`:''}
+      ${ceilLamp}
+      ${sunBeam}
+    </svg>`;
+  }
+
+  function findStudioMeta(itemId){
+    if(itemId && itemId.startsWith('cus_av_')){
+      const av = getProfileAvatars().find(a => a.id === itemId);
+      if(av) return { id: av.id, cat:'watak', bm: av.name || 'Watak Saya', en: av.name || 'My Character', w: 72, layer:'obj', customAv: av };
+    }
+    return STUDIO_CATALOG.find(c => c.id === itemId) || STUDIO_CATALOG[0];
+  }
+
+  function renderStudioPropVisual(meta, inst){
+    if(meta.customAv) return renderAvatarSvg(meta.customAv, inst.uid);
+    if(meta.isPresetAv) return renderAvatarSvg(STUDIO_PRESET_AVATARS[meta.id], inst.uid);
+    const svg = getStudioPropSvg(meta.id, { lit: inst.lit, uid: inst.uid });
+    if(svg) return svg;
+    return `<span class="studio-prop-em" style="font-size:${Math.round((meta.w || 54) * 0.84)}px">${meta.ico || '🌿'}</span>`;
+  }
+
+  function renderStudioStage(){
+    const stage = $('studio-stage');
+    if(!stage) return;
+    const room = getActiveRoomState();
+    const tod = room.tod || 'day', weather = room.weather || 'clear', wall = room.wall || 0;
+    stage.classList.toggle('water-cursor', studioWaterMode);
+
+    // Update top controls text & wall color dots
+    if($('btn-st-time')) $('btn-st-time').textContent = tod === 'night' ? '🌙 Malam' : tod === 'dusk' ? '🌅 Senja' : '☀️ Pagi';
+    if($('btn-st-weather')) $('btn-st-weather').textContent = weather === 'rain' ? '🌧️ Hujan' : weather === 'rainbow' ? '🌈 Pelangi' : '🌤️ Cerah';
+    if($('btn-st-water')) $('btn-st-water').classList.toggle('water-on', studioWaterMode);
+    const wDots = $('studio-wall-dots');
+    if(wDots){
+      const palList = STUDIO_WALL_PALETTES[studioRoom] || STUDIO_WALL_PALETTES.taman;
+      wDots.innerHTML = '';
+      palList.forEach((p, idx) => {
+        const d = document.createElement('button');
+        d.type = 'button'; d.className = 'studio-wdot' + (idx === (wall % palList.length) ? ' active' : '');
+        d.style.background = p.w1 || p.top;
+        d.title = p.n;
+        d.addEventListener('click', () => { playPop(); room.wall = idx; saveExtraData(); renderStudioStage(); });
+        wDots.appendChild(d);
+      });
+    }
+
+    // Build stage layers
+    stage.innerHTML = renderStudioBackdropSvg(studioRoom, tod, weather, wall);
+
+    // Night / dusk subtle atmospheric tint
+    const tint = document.createElement('div');
+    tint.className = 'studio-night-tint';
+    if(tod === 'night') tint.style.background = 'rgba(15, 23, 48, 0.28)';
+    else if(tod === 'dusk') tint.style.background = 'rgba(234, 140, 85, 0.12)';
+    stage.appendChild(tint);
+
+    // Live weather / bubble particles
+    const wLayer = document.createElement('div');
+    wLayer.className = 'studio-weather-layer';
+    if(weather === 'rain' && studioRoom !== 'akuarium'){
+      for(let i = 0; i < 24; i++){
+        const dr = document.createElement('span');
+        dr.className = 'studio-rain-drop';
+        dr.style.left = (i * 4.3 + (i % 3) * 1.4) + '%';
+        dr.style.animationDuration = (0.75 + (i % 5) * 0.14) + 's';
+        dr.style.animationDelay = (-i * 0.11) + 's';
+        wLayer.appendChild(dr);
+      }
+    } else if(tod === 'night' && studioRoom === 'taman'){
+      for(let i = 0; i < 12; i++){
+        const m = document.createElement('span');
+        m.className = 'studio-mote';
+        m.style.left = (8 + i * 7.8) + '%';
+        m.style.top = (28 + (i % 4) * 15) + '%';
+        m.style.animationDuration = (2.1 + (i % 3) * 0.7) + 's';
+        wLayer.appendChild(m);
+      }
+    } else if(studioRoom === 'akuarium'){
+      for(let i = 0; i < 12; i++){
+        const b = document.createElement('span');
+        b.className = 'studio-bubble';
+        const sz = 7 + (i % 4) * 4;
+        b.style.width = sz + 'px'; b.style.height = sz + 'px';
+        b.style.left = (8 + i * 7.8) + '%'; b.style.bottom = '10px';
+        b.style.animationDuration = (3.4 + (i % 4) * 0.9) + 's';
+        b.style.animationDelay = (-i * 0.5) + 's';
+        wLayer.appendChild(b);
+      }
+    }
+    stage.appendChild(wLayer);
+
+    // Render placed props sorted by layer + Y depth
+    (room.items || []).forEach(inst => {
+      const meta = findStudioMeta(inst.id);
+      const el = document.createElement('div');
+      el.className = 'studio-prop' + (meta.layer === 'floor' ? ' layer-floor' : meta.layer === 'sky' ? ' layer-sky' : '') + (studioSelUid === inst.uid ? ' selected' : '');
+      el.style.left = inst.x + '%';
+      el.style.top = inst.y + '%';
+      el.style.zIndex = meta.layer === 'floor' ? 2 : meta.layer === 'sky' ? 5 : (10 + Math.round(inst.y));
+      const baseW = Math.round((meta.w || 64) * (inst.s || 1));
+      el.innerHTML = `<div class="studio-prop-inner" style="width:${baseW}px;transform:scaleX(${inst.f || 1})"><span class="studio-shadow"></span>${renderStudioPropVisual(meta, inst)}</div>`;
+
+      // Smooth pointer drag + tap-to-select / water / interact
+      let pDown = false, moved = false, startX = 0, startY = 0, origX = inst.x, origY = inst.y;
+      el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        pDown = true; moved = false;
+        startX = e.clientX; startY = e.clientY;
+        origX = inst.x; origY = inst.y;
+        try{ el.setPointerCapture(e.pointerId); }catch(err){}
+      });
+      el.addEventListener('pointermove', (e) => {
+        if(!pDown) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        if(!moved && Math.hypot(dx, dy) > 6){
+          moved = true;
+          pushStudioUndo();
+          el.classList.add('dragging');
+          studioSelUid = inst.uid;
+        }
+        if(moved){
+          const rect = stage.getBoundingClientRect();
+          inst.x = Math.max(4, Math.min(96, origX + (dx / rect.width) * 100));
+          inst.y = Math.max(12, Math.min(98, origY + (dy / rect.height) * 100));
+          el.style.left = inst.x + '%';
+          el.style.top = inst.y + '%';
+          if(meta.layer === 'obj') el.style.zIndex = 10 + Math.round(inst.y);
+        }
+      });
+      const endDrag = () => {
+        if(!pDown) return;
+        pDown = false;
+        el.classList.remove('dragging');
+        if(moved){
+          saveExtraData();
+          updateStudioSelBar();
+          renderStudioStage();
+        } else {
+          // Pure tap!
+          if(studioWaterMode && meta.plant){
+            pushStudioUndo();
+            inst.s = Math.min(1.65, Number(((inst.s || 1) + 0.14).toFixed(2)));
+            saveExtraData();
+            triggerHaptic(18);
+            playRealAnimalAudio('nat_stream', '');
+            const fx = document.createElement('span');
+            fx.className = 'studio-water-fx'; fx.textContent = '💧✨';
+            el.appendChild(fx);
+            setTimeout(() => renderStudioStage(), 460);
+            showToast('🚿', `${meta.bm} disiram & membesar subur!`);
+            return;
+          }
+          studioSelUid = inst.uid;
+          triggerStudioItemAction(meta, inst, el);
+          updateStudioSelBar();
+          stage.querySelectorAll('.studio-prop.selected').forEach(x => x.classList.remove('selected'));
+          el.classList.add('selected');
+        }
+      };
+      el.addEventListener('pointerup', endDrag);
+      el.addEventListener('pointercancel', endDrag);
+      stage.appendChild(el);
     });
-    shop.innerHTML = '';
-    GARDEN_CATALOG.forEach(item => {
-      const ok = stars >= item.req;
+
+    // Clicking empty stage deselects
+    stage.onclick = (e) => {
+      if(e.target === stage){
+        studioSelUid = null;
+        updateStudioSelBar();
+        stage.querySelectorAll('.studio-prop.selected').forEach(x => x.classList.remove('selected'));
+      }
+    };
+    updateStudioSelBar();
+  }
+
+  function triggerStudioItemAction(meta, inst, el){
+    if(el){ el.classList.add('hop'); setTimeout(() => el.classList.remove('hop'), 260); }
+    triggerHaptic(15);
+    if(meta.toggleLit){
+      inst.lit = !inst.lit;
+      saveExtraData();
+      playTone(inst.lit ? 660 : 420, 0.1, 'sine', 0.12);
+      renderStudioStage();
+      return;
+    }
+    if(meta.snd){
+      playRealAnimalAudio(meta.snd, state.lang === 'en' ? meta.en : meta.bm);
+    } else if(meta.plant){
+      playTone(587, 0.12, 'triangle', 0.12);
+    } else {
+      playPop();
+    }
+  }
+
+  function updateStudioSelBar(){
+    const bar = $('studio-sel-bar'), nm = $('studio-sel-name'), actBtn = $('btn-st-act');
+    if(!bar) return;
+    const room = getActiveRoomState();
+    const inst = (room.items || []).find(i => i.uid === studioSelUid);
+    if(!inst){ bar.style.display = 'none'; return; }
+    const meta = findStudioMeta(inst.id);
+    bar.style.display = 'flex';
+    if(nm) nm.textContent = state.lang === 'en' ? meta.en : meta.bm;
+    if(actBtn){
+      actBtn.textContent = meta.toggleLit ? (inst.lit ? '💡 Padam' : '💡 Nyala') : meta.plant ? '🚿 Siram' : meta.snd ? '🔊 Bunyi' : '✨ Main';
+    }
+  }
+
+  function renderStudioPalette(){
+    const pal = $('studio-palette'); if(!pal) return;
+    pal.innerHTML = '';
+    document.querySelectorAll('[data-stcat]').forEach(b => b.classList.toggle('active', b.dataset.stcat === studioCat));
+    const list = [];
+    if(studioCat === 'watak'){
+      getProfileAvatars().forEach(av => {
+        list.push({ id: av.id, cat:'watak', bm: av.name || 'Watak Saya', en: av.name || 'My Character', w: 72, layer:'obj', customAv: av });
+      });
+    }
+    STUDIO_CATALOG.filter(c => c.cat === studioCat).forEach(c => list.push(c));
+    list.forEach(item => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'garden-shop-btn ' + (ok ? 'unlocked' : 'locked');
-      b.innerHTML = `<span class="gi-e">${item.ico}</span><span>${state.lang === 'en' ? item.en : item.bm}</span><span style="color:${ok?'#16A34A':'#64748B'}">${ok ? '➕ Tambah' : '🔒 '+item.req+'⭐'}</span>`;
+      b.className = 'studio-item-btn' + (item.customAv ? ' custom-av' : '');
+      const prevHtml = item.customAv
+        ? renderAvatarSvg(item.customAv, 'pv_' + item.id)
+        : item.isPresetAv
+        ? renderAvatarSvg(STUDIO_PRESET_AVATARS[item.id], 'pv_' + item.id)
+        : (getStudioPropSvg(item.id, { lit: true, uid: 'pv_' + item.id }) || item.ico || '🌿');
+      b.innerHTML = `<span class="sib-prev">${prevHtml}</span><span>${state.lang === 'en' ? item.en : item.bm}</span>`;
       b.addEventListener('click', () => {
-        if(!ok){ playTone(230, 0.1); showToast('⭐', `Kumpul ${item.req} bintang untuk buka ${item.bm}!`); return; }
-        const arr = getProfileGarden();
-        if(arr.length >= 24) arr.shift();
-        const isSky = ['sun','rainbow','bird','butter'].includes(item.id);
-        arr.push({ id: item.id, x: 14 + Math.random() * 72, y: isSky ? (16 + Math.random() * 26) : (52 + Math.random() * 36) });
+        const room = getActiveRoomState();
+        pushStudioUndo();
+        if(room.items.length >= 34) room.items.shift();
+        const uid = 'i_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+        const yPos = item.layer === 'sky' ? (24 + Math.random() * 24) : item.layer === 'floor' ? (86 + Math.random() * 8) : (72 + Math.random() * 20);
+        const newInst = { uid, id: item.id, x: 22 + Math.random() * 56, y: Math.round(yPos), s: 1, f: 1, lit: !!item.toggleLit };
+        room.items.push(newInst);
+        studioSelUid = uid;
         saveExtraData();
-        playSuccess();
-        initTaman();
+        playPop();
+        if(item.snd) playRealAnimalAudio(item.snd, '');
+        renderStudioStage();
       });
-      shop.appendChild(b);
+      pal.appendChild(b);
     });
   }
+
+  function switchStudioMainTab(mode){
+    studioMainTab = mode;
+    document.querySelectorAll('[data-stmode]').forEach(b => b.classList.toggle('active', b.dataset.stmode === mode));
+    ['room','cake','avatar','collage'].forEach(m => {
+      const p = $('studio-pane-' + m);
+      if(p) p.style.display = m === mode ? 'flex' : 'none';
+    });
+    if(mode === 'room'){ renderStudioStage(); renderStudioPalette(); }
+    else if(mode === 'cake' && typeof window.__initCakeStudio === 'function') window.__initCakeStudio();
+    else if(mode === 'avatar' && typeof window.__initAvatarStudio === 'function') window.__initAvatarStudio();
+    else if(mode === 'collage' && typeof window.__initCollageStudio === 'function') window.__initCollageStudio();
+  }
+
+  function initTaman(){
+    document.querySelectorAll('[data-stroom]').forEach(b => b.classList.toggle('active', b.dataset.stroom === studioRoom));
+    switchStudioMainTab(studioMainTab);
+  }
   window.__initTaman = initTaman;
-  if($('btn-taman-theme')) $('btn-taman-theme').addEventListener('click', () => {
-    playPop(); gardenTheme = gardenTheme === 'garden' ? 'aqua' : 'garden'; initTaman();
-  });
-  if($('btn-taman-clear')) $('btn-taman-clear').addEventListener('click', () => {
-    playPop();
-    const pid = (getActiveProfile() || {id:'p1'}).id;
-    extraData.garden[pid] = [];
+  window.__openStudioRoom = (r) => { studioRoom = r; studioMainTab = 'room'; initTaman(); };
+
+  // Bind Studio Room & Control Events
+  document.querySelectorAll('[data-stmode]').forEach(b => b.addEventListener('click', () => { playPop(); switchStudioMainTab(b.dataset.stmode); }));
+  document.querySelectorAll('[data-stroom]').forEach(b => b.addEventListener('click', () => {
+    playPop(); studioRoom = b.dataset.stroom; studioSelUid = null; studioWaterMode = false; studioUndoStack = [];
+    document.querySelectorAll('[data-stroom]').forEach(x => x.classList.toggle('active', x.dataset.stroom === studioRoom));
+    // Auto-select matching helpful category tab for the chosen room
+    studioCat = studioRoom === 'taman' ? 'taman' : studioRoom === 'dapur' ? 'dapur' : studioRoom === 'akuarium' ? 'haiwan' : 'perabot';
+    renderStudioStage(); renderStudioPalette();
+  }));
+  document.querySelectorAll('[data-stcat]').forEach(b => b.addEventListener('click', () => { playPop(); studioCat = b.dataset.stcat; renderStudioPalette(); }));
+  if($('btn-st-time')) $('btn-st-time').addEventListener('click', () => {
+    playPop(); const r = getActiveRoomState();
+    r.tod = r.tod === 'day' ? 'dusk' : r.tod === 'dusk' ? 'night' : 'day';
     saveExtraData();
-    initTaman();
+    if(r.tod === 'night' && studioRoom === 'taman') playRealAnimalAudio('nat_cricket', '');
+    renderStudioStage();
+  });
+  if($('btn-st-weather')) $('btn-st-weather').addEventListener('click', () => {
+    playPop(); const r = getActiveRoomState();
+    r.weather = r.weather === 'clear' ? 'rain' : r.weather === 'rain' ? 'rainbow' : 'clear';
+    saveExtraData();
+    if(r.weather === 'rain') playRealAnimalAudio('nat_rain', '');
+    else if(r.weather === 'rainbow') playRealAnimalAudio('ins_chime', '');
+    renderStudioStage();
+  });
+  if($('btn-st-water')) $('btn-st-water').addEventListener('click', () => {
+    playPop(); studioWaterMode = !studioWaterMode;
+    if(studioWaterMode) showToast('🚿', 'Ketik mana-mana pokok atau bunga untuk menyiram!');
+    renderStudioStage();
+  });
+  if($('btn-st-preset')) $('btn-st-preset').addEventListener('click', () => {
+    playSuccess(); pushStudioUndo();
+    const st = getProfileStudio();
+    st.rooms[studioRoom] = JSON.parse(JSON.stringify(STUDIO_ROOM_PRESETS[studioRoom] || STUDIO_ROOM_PRESETS.taman));
+    studioSelUid = null; saveExtraData(); renderStudioStage();
+    showToast('✨', 'Contoh susunan dimuatkan — seret & ubah ikut kreativiti!');
+  });
+  if($('btn-st-undo')) $('btn-st-undo').addEventListener('click', () => {
+    if(!studioUndoStack.length){ showToast('↩️', 'Tiada langkah untuk dibatalkan'); return; }
+    playPop(); const st = getProfileStudio();
+    st.rooms[studioRoom] = JSON.parse(studioUndoStack.pop());
+    studioSelUid = null; saveExtraData(); renderStudioStage();
+  });
+  if($('btn-st-clear')) $('btn-st-clear').addEventListener('click', () => {
+    playPop(); pushStudioUndo();
+    const r = getActiveRoomState(); r.items = []; studioSelUid = null;
+    saveExtraData(); renderStudioStage();
+  });
+  if($('btn-st-smaller')) $('btn-st-smaller').addEventListener('click', () => {
+    const r = getActiveRoomState(), it = r.items.find(x => x.uid === studioSelUid); if(!it) return;
+    pushStudioUndo(); it.s = Math.max(0.6, Number(((it.s || 1) - 0.14).toFixed(2)));
+    playPop(); saveExtraData(); renderStudioStage();
+  });
+  if($('btn-st-bigger')) $('btn-st-bigger').addEventListener('click', () => {
+    const r = getActiveRoomState(), it = r.items.find(x => x.uid === studioSelUid); if(!it) return;
+    pushStudioUndo(); it.s = Math.min(1.75, Number(((it.s || 1) + 0.14).toFixed(2)));
+    playPop(); saveExtraData(); renderStudioStage();
+  });
+  if($('btn-st-flip')) $('btn-st-flip').addEventListener('click', () => {
+    const r = getActiveRoomState(), it = r.items.find(x => x.uid === studioSelUid); if(!it) return;
+    pushStudioUndo(); it.f = (it.f || 1) * -1;
+    playPop(); saveExtraData(); renderStudioStage();
+  });
+  if($('btn-st-act')) $('btn-st-act').addEventListener('click', () => {
+    const r = getActiveRoomState(), it = r.items.find(x => x.uid === studioSelUid); if(!it) return;
+    const meta = findStudioMeta(it.id);
+    if(meta.plant){
+      pushStudioUndo(); it.s = Math.min(1.65, Number(((it.s || 1) + 0.14).toFixed(2)));
+      saveExtraData(); playRealAnimalAudio('nat_stream', ''); renderStudioStage();
+      showToast('🚿', `${meta.bm} disiram & membesar!`);
+    } else {
+      triggerStudioItemAction(meta, it, null);
+    }
+  });
+  if($('btn-st-dup')) $('btn-st-dup').addEventListener('click', () => {
+    const r = getActiveRoomState(), it = r.items.find(x => x.uid === studioSelUid); if(!it || r.items.length >= 34) return;
+    pushStudioUndo();
+    const copy = Object.assign({}, it, { uid: 'c_' + Date.now(), x: Math.min(92, it.x + 8), y: Math.min(95, it.y + 4) });
+    r.items.push(copy); studioSelUid = copy.uid;
+    playPop(); saveExtraData(); renderStudioStage();
+  });
+  if($('btn-st-del')) $('btn-st-del').addEventListener('click', () => {
+    const r = getActiveRoomState(); pushStudioUndo();
+    r.items = r.items.filter(x => x.uid !== studioSelUid);
+    studioSelUid = null; playPop(); saveExtraData(); renderStudioStage();
+  });
+  // --- C2. SUB-STUDIO 2: DAPUR KEK & AISKRIM REALISTIK ---
+  const CAKE_FLAVORS = [
+    {id:'vanila', bm:'Vanila',   c1:'#FBF3DF', c2:'#E8D5B0', edge:'#D4BC90'},
+    {id:'coklat', bm:'Coklat',   c1:'#7A5238', c2:'#523421', edge:'#3F2617'},
+    {id:'strawb', bm:'Strawberi',c1:'#F5C6CE', c2:'#DF98A5', edge:'#C97B89'},
+    {id:'matcha', bm:'Matcha',   c1:'#B9CFA1', c2:'#8BA86E', edge:'#6E8C52'},
+    {id:'mangga', bm:'Mangga',   c1:'#FAD78C', c2:'#E8B454', edge:'#CF9838'},
+    {id:'beri',   bm:'Beri Biru',c1:'#C4C9E8', c2:'#969EC9', edge:'#757EA8'}
+  ];
+  const CAKE_GLAZES = [
+    {id:'coklat', bm:'Ganache Coklat', col:'#4E2F1E', hi:'#70462E'},
+    {id:'krim',   bm:'Krim Putar',     col:'#FFFDF7', hi:'#FFFFFF'},
+    {id:'beri',   bm:'Sos Beri',       col:'#B84A62', hi:'#D96B82'},
+    {id:'karamel',bm:'Karamel',        col:'#C6833E', hi:'#E2A15A'},
+    {id:'tiada',  bm:'Tanpa Sos',      col:'',        hi:''}
+  ];
+  const CAKE_TOPPINGS = [
+    {id:'straw',  bm:'Strawberi', svg:`<svg width="32" height="32" viewBox="0 0 40 40"><path d="M20,10 C29,10 33,19 29,28 C25,35 20,37 20,37 C20,37 15,35 11,28 C7,19 11,10 20,10 Z" fill="#C93B47"/><ellipse cx="16" cy="18" rx="2.5" ry="5" fill="#E86A74" opacity=".45"/><g fill="#FDE68A"><circle cx="15" cy="21" r="1"/><circle cx="24" cy="20" r="1"/><circle cx="20" cy="26" r="1"/><circle cx="17" cy="29" r="1"/><circle cx="23" cy="28" r="1"/></g><path d="M13,11 Q20,15 27,11 Q20,6 13,11 Z" fill="#4D8A41"/></svg>`},
+    {id:'berry',  bm:'Beri Biru', svg:`<svg width="26" height="26" viewBox="0 0 36 36"><circle cx="18" cy="19" r="12" fill="#3B4D7A"/><circle cx="14" cy="15" r="4" fill="#6B82B8" opacity=".55"/><path d="M14,9 L18,12 L22,9" fill="none" stroke="#24304E" stroke-width="2"/></svg>`},
+    {id:'mint',   bm:'Daun Pudina',svg:`<svg width="30" height="26" viewBox="0 0 40 34"><ellipse cx="15" cy="19" rx="11" ry="7" transform="rotate(-24 15 19)" fill="#4D8A41"/><ellipse cx="26" cy="17" rx="11" ry="7" transform="rotate(24 26 17)" fill="#3F7635"/><path d="M10,22 Q18,17 28,15" stroke="#8CC065" stroke-width="1.5" fill="none"/></svg>`},
+    {id:'macaron',bm:'Makaron',   svg:`<svg width="34" height="26" viewBox="0 0 44 32"><ellipse cx="22" cy="10" rx="17" ry="7" fill="#E5A9B4"/><rect x="6" y="12" width="32" height="6" rx="3" fill="#FAF3E8"/><ellipse cx="22" cy="22" rx="17" ry="7" fill="#D995A2"/></svg>`},
+    {id:'rosette',bm:'Krim Ros',  svg:`<svg width="28" height="28" viewBox="0 0 36 36"><circle cx="18" cy="21" r="11" fill="#F7EFE2"/><circle cx="18" cy="16" r="8" fill="#FFFDF9"/><circle cx="18" cy="12" r="4.5" fill="#FFFFFF"/></svg>`},
+    {id:'choco',  bm:'Coklat Gulung',svg:`<svg width="32" height="24" viewBox="0 0 42 30"><rect x="6" y="9" width="30" height="12" rx="6" transform="rotate(-14 21 15)" fill="#523421"/><line x1="12" y1="13" x2="32" y2="9" stroke="#8C6248" stroke-width="2" opacity=".6"/></svg>`},
+    {id:'cherry', bm:'Ceri',      svg:`<svg width="28" height="32" viewBox="0 0 36 42"><path d="M18,22 Q22,8 28,4" fill="none" stroke="#4D8038" stroke-width="2.2"/><circle cx="18" cy="27" r="10" fill="#B91C2E"/><circle cx="14" cy="23" r="3.2" fill="#F87171" opacity=".6"/></svg>`},
+    {id:'candle', bm:'Lilin',     isCandle:true, svg:`<svg width="24" height="48" viewBox="0 0 28 58"><rect x="9" y="20" width="10" height="34" rx="2" fill="#F8E7D2"/><path d="M9,28 L19,24 M9,38 L19,34 M9,48 L19,44" stroke="#D9777F" stroke-width="2.5"/><line x1="14" y1="16" x2="14" y2="20" stroke="#475569" stroke-width="1.8"/><path class="cake-flame" d="M14,3 C19,10 18,17 14,17 C10,17 9,10 14,3 Z" fill="#F59E0B"/><path class="cake-flame" d="M14,7 C16.5,11 16,15.5 14,15.5 C12,15.5 11.5,11 14,7 Z" fill="#FEF08A"/></svg>`}
+  ];
+  let cakeState = { type:'cake', layers:2, flavor:'vanila', glaze:'coklat', tool:'straw', toppings:[], candlesLit:true };
+
+  function renderCakeStage(){
+    const st = $('cake-stage'); if(!st) return;
+    if($('btn-cake-type-cake')) $('btn-cake-type-cake').classList.toggle('active', cakeState.type === 'cake');
+    if($('btn-cake-type-ice')) $('btn-cake-type-ice').classList.toggle('active', cakeState.type === 'ice');
+    if($('btn-cake-layers')) $('btn-cake-layers').textContent = cakeState.type === 'cake' ? `📚 ${cakeState.layers} Tingkat` : `🍨 ${cakeState.layers} Skop`;
+
+    const fl = CAKE_FLAVORS.find(f => f.id === cakeState.flavor) || CAKE_FLAVORS[0];
+    const gl = CAKE_GLAZES.find(g => g.id === cakeState.glaze) || CAKE_GLAZES[0];
+    let bodySvg = '';
+    if(cakeState.type === 'cake'){
+      // Porcelain pedestal + 1..3 realistic shaded tiers + glossy ganache drip
+      const tiers = [];
+      const specs = [
+        {w:250, h:68, y:248},
+        {w:194, h:62, y:186},
+        {w:142, h:54, y:132}
+      ];
+      for(let i = 0; i < cakeState.layers; i++){
+        const sp = specs[i], x = 250 - sp.w / 2;
+        const drips = gl.col
+          ? `<path d="M${x},${sp.y+10} L${x},${sp.y+26} Q${x+18},${sp.y+36} ${x+32},${sp.y+22} Q${x+48},${sp.y+42} ${x+66},${sp.y+24} Q${x+86},${sp.y+34} ${x+104},${sp.y+22} Q${x+sp.w*0.64},${sp.y+44} ${x+sp.w*0.76},${sp.y+24} Q${x+sp.w-16},${sp.y+34} ${x+sp.w},${sp.y+22} L${x+sp.w},${sp.y+10} Z" fill="${gl.col}"/><ellipse cx="250" cy="${sp.y+10}" rx="${sp.w/2}" ry="14" fill="${gl.hi}"/><ellipse cx="${250-sp.w*0.18}" cy="${sp.y+8}" rx="${sp.w*0.2}" ry="4" fill="#FFF" opacity=".28"/>`
+          : `<ellipse cx="250" cy="${sp.y+10}" rx="${sp.w/2}" ry="13" fill="${fl.c1}"/>`;
+        tiers.push(`
+          <rect x="${x}" y="${sp.y+10}" width="${sp.w}" height="${sp.h}" rx="8" fill="url(#ck_fl)"/>
+          <ellipse cx="250" cy="${sp.y+10+sp.h}" rx="${sp.w/2}" ry="12" fill="${fl.edge}"/>
+          ${drips}
+        `);
+      }
+      bodySvg = `<svg viewBox="0 0 500 370" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+        <defs><linearGradient id="ck_fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="${fl.edge}"/><stop offset="30%" stop-color="${fl.c1}"/><stop offset="75%" stop-color="${fl.c2}"/><stop offset="100%" stop-color="${fl.edge}"/></linearGradient></defs>
+        <ellipse cx="250" cy="346" rx="115" ry="14" fill="rgba(15,23,42,.14)"/>
+        <rect x="226" y="316" width="48" height="28" rx="6" fill="#E5E0D8"/>
+        <ellipse cx="250" cy="344" rx="76" ry="11" fill="#F5F2EB" stroke="#D6CFC3" stroke-width="2"/>
+        <ellipse cx="250" cy="320" rx="164" ry="20" fill="#FAF8F4" stroke="#DDD6C9" stroke-width="2.5"/>
+        ${tiers.join('')}
+      </svg>`;
+    } else {
+      // Realistic waffle cone + 1..3 shaded gelato scoops
+      const scoopCols = [fl, CAKE_FLAVORS[(CAKE_FLAVORS.indexOf(fl)+2)%CAKE_FLAVORS.length], CAKE_FLAVORS[(CAKE_FLAVORS.indexOf(fl)+4)%CAKE_FLAVORS.length]];
+      let scoops = '';
+      const ys = [204, 146, 94];
+      for(let i = 0; i < cakeState.layers; i++){
+        const sc = scoopCols[i], r = 58 - i * 6, cy = ys[i];
+        scoops += `<circle cx="250" cy="${cy}" r="${r}" fill="${sc.c2}"/><circle cx="244" cy="${cy-6}" r="${r*0.84}" fill="${sc.c1}"/><ellipse cx="230" cy="${cy-20}" rx="${r*0.32}" ry="${r*0.18}" transform="rotate(-24 230 ${cy-20})" fill="#FFF" opacity=".35"/>`;
+        if(i === cakeState.layers - 1 && gl.col){
+          scoops += `<path d="M${250-r+8},${cy-10} Q250,${cy-r-6} ${250+r-8},${cy-10} Q${250+r*0.5},${cy+10} ${250+16},${cy-6} Q250,${cy+14} ${250-16},${cy-4} Q${250-r*0.5},${cy+10} ${250-r+8},${cy-10} Z" fill="${gl.col}" opacity=".9"/>`;
+        }
+      }
+      bodySvg = `<svg viewBox="0 0 500 370" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+        <ellipse cx="250" cy="348" rx="74" ry="12" fill="rgba(15,23,42,.15)"/>
+        <polygon points="196,216 304,216 250,350" fill="#CFA068"/>
+        <polygon points="196,216 250,216 250,350" fill="#DDA96F"/>
+        <g stroke="#A6743E" stroke-width="1.8" opacity=".45"><line x1="212" y1="216" x2="262" y2="320"/><line x1="234" y1="216" x2="274" y2="294"/><line x1="258" y1="216" x2="286" y2="266"/><line x1="288" y1="216" x2="238" y2="320"/><line x1="266" y1="216" x2="226" y2="294"/><line x1="242" y1="216" x2="214" y2="266"/></g>
+        ${scoops}
+      </svg>`;
+    }
+    st.innerHTML = bodySvg;
+
+    // Render placed toppings
+    cakeState.toppings.forEach((tp, idx) => {
+      const meta = CAKE_TOPPINGS.find(t => t.id === tp.id) || CAKE_TOPPINGS[0];
+      const d = document.createElement('div');
+      d.className = 'cake-topping';
+      d.style.left = tp.x + '%'; d.style.top = tp.y + '%';
+      let svgHtml = meta.svg;
+      if(meta.isCandle && !cakeState.candlesLit){
+        svgHtml = svgHtml.replace(/<path class="cake-flame"[^>]*\/>/g, '');
+      }
+      d.innerHTML = svgHtml;
+      d.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if(meta.isCandle && cakeState.candlesLit){
+          blowCakeCandles();
+          return;
+        }
+        cakeState.toppings.splice(idx, 1);
+        playPop(); renderCakeStage();
+      });
+      st.appendChild(d);
+    });
+  }
+
+  function blowCakeCandles(){
+    const hasC = cakeState.toppings.some(t => t.id === 'candle');
+    if(!hasC){ showToast('🕯️', 'Letakkan lilin di atas kek dahulu ya!'); return; }
+    if(!cakeState.candlesLit){ cakeState.candlesLit = true; playPop(); renderCakeStage(); showToast('🕯️', 'Lilin dinyalakan semula!'); return; }
+    cakeState.candlesLit = false;
+    renderCakeStage();
+    const st = $('cake-stage');
+    if(st){
+      cakeState.toppings.filter(t => t.id === 'candle').forEach(t => {
+        const sm = document.createElement('span');
+        sm.className = 'cake-smoke';
+        sm.style.left = t.x + '%'; sm.style.top = (t.y - 6) + '%';
+        st.appendChild(sm);
+        setTimeout(() => sm.remove(), 1100);
+      });
+    }
+    playRealAnimalAudio('ins_clap', '');
+    showToast('🎉', 'Fuhhh! Selamat Hari Jadi! Kreatif sekali!');
+  }
+
+  function initCakeStudio(){
+    const flBox = $('cake-flavors'), glBox = $('cake-glazes'), tpBox = $('cake-toppings');
+    if(flBox){
+      flBox.innerHTML = '';
+      CAKE_FLAVORS.forEach(f => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + (cakeState.flavor === f.id ? ' active' : '');
+        b.innerHTML = `<span style="width:12px;height:12px;border-radius:50%;background:${f.c2};display:inline-block;border:1px solid rgba(0,0,0,.2)"></span>${f.bm}`;
+        b.addEventListener('click', () => { playPop(); cakeState.flavor = f.id; initCakeStudio(); });
+        flBox.appendChild(b);
+      });
+    }
+    if(glBox){
+      glBox.innerHTML = '';
+      CAKE_GLAZES.forEach(g => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + (cakeState.glaze === g.id ? ' active' : '');
+        b.textContent = g.bm;
+        b.addEventListener('click', () => { playPop(); cakeState.glaze = g.id; initCakeStudio(); });
+        glBox.appendChild(b);
+      });
+    }
+    if(tpBox){
+      tpBox.innerHTML = '';
+      CAKE_TOPPINGS.forEach(t => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + (cakeState.tool === t.id ? ' active' : '');
+        b.textContent = t.bm;
+        b.addEventListener('click', () => { playPop(); cakeState.tool = t.id; initCakeStudio(); });
+        tpBox.appendChild(b);
+      });
+    }
+    renderCakeStage();
+  }
+  window.__initCakeStudio = initCakeStudio;
+
+  if($('cake-stage')) $('cake-stage').addEventListener('click', (e) => {
+    const rect = $('cake-stage').getBoundingClientRect();
+    const x = Math.max(12, Math.min(88, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(10, Math.min(88, ((e.clientY - rect.top) / rect.height) * 100));
+    if(cakeState.toppings.length >= 28) cakeState.toppings.shift();
+    if(cakeState.tool === 'candle') cakeState.candlesLit = true;
+    cakeState.toppings.push({ id: cakeState.tool, x, y });
+    playPop(); triggerHaptic(14); renderCakeStage();
+  });
+  if($('btn-cake-type-cake')) $('btn-cake-type-cake').addEventListener('click', () => { playPop(); cakeState.type = 'cake'; cakeState.toppings = []; initCakeStudio(); });
+  if($('btn-cake-type-ice')) $('btn-cake-type-ice').addEventListener('click', () => { playPop(); cakeState.type = 'ice'; cakeState.toppings = []; initCakeStudio(); });
+  if($('btn-cake-layers')) $('btn-cake-layers').addEventListener('click', () => { playPop(); cakeState.layers = (cakeState.layers % 3) + 1; initCakeStudio(); });
+  if($('btn-cake-blow')) $('btn-cake-blow').addEventListener('click', blowCakeCandles);
+  if($('btn-cake-clear')) $('btn-cake-clear').addEventListener('click', () => { playPop(); cakeState.toppings = []; cakeState.candlesLit = true; renderCakeStage(); });
+
+  // --- C3. SUB-STUDIO 3: REKA WATAK SENDIRI (AVATAR CILIK REALISTIK) ---
+  let avDraft = { id:'', name:'Aisyah', skin:'#E7B892', hair:'hijab', hairCol:'#C08497', outfit:'kurung', outfitCol:'#6B9080', expr:'smile', acc:'none' };
+  const AV_SKINS = ['#F6D4B8','#F0C4A0','#E5B28A','#D49B72','#B97E56','#8E5B3C'];
+  const AV_HAIRS = [{k:'short',n:'Pendek'},{k:'long',n:'Panjang'},{k:'pigtails',n:'Tocang'},{k:'curly',n:'Kerinting'},{k:'hijab',n:'Bertudung'}];
+  const AV_HCOLS = ['#241C17','#4A3525','#7C5A43','#C08497','#7F6A93','#6B9080','#B89B7A'];
+  const AV_OUTFITS = [{k:'casual',n:'Kasual'},{k:'kurung',n:'Baju Kurung'},{k:'melayu',n:'Baju Melayu'},{k:'overall',n:'Overall Kebun'},{k:'jacket',n:'Jaket'}];
+  const AV_OCOLS = ['#52796F','#3B6E8C','#B56576','#C97B63','#84A59D','#D4A373','#6D6875'];
+  const AV_EXPRS = [{k:'smile',n:'Senyum'},{k:'happy',n:'Ceria'},{k:'calm',n:'Tenang'},{k:'shy',n:'Malu'}];
+  const AV_ACCS = [{k:'none',n:'Tiada'},{k:'glasses',n:'Cermin Mata'},{k:'hat',n:'Topi Taman'},{k:'songkok',n:'Songkok'},{k:'apron',n:'Celemek'},{k:'ribbon',n:'Reben'}];
+
+  function renderAvatarCreator(){
+    const prev = $('avatar-preview-svg'), opts = $('avatar-opts-sec'), saved = $('avatar-saved-row'), inp = $('avatar-name-input');
+    if(prev) prev.innerHTML = renderAvatarSvg(avDraft, 'av_live');
+    if(inp && document.activeElement !== inp) inp.value = avDraft.name || '';
+    if(opts){
+      opts.innerHTML = '';
+      const addSwatches = (lbl, cols, key) => {
+        const w = document.createElement('div');
+        w.innerHTML = `<div style="font-size:.75rem;font-weight:900;color:#475569;margin-bottom:4px">${lbl}</div>`;
+        const row = document.createElement('div'); row.className = 'avatar-opt-row';
+        cols.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'avatar-swatch' + (avDraft[key] === c ? ' active' : '');
+          b.style.background = c;
+          b.addEventListener('click', () => { playPop(); avDraft[key] = c; renderAvatarCreator(); });
+          row.appendChild(b);
+        });
+        w.appendChild(row); opts.appendChild(w);
+      };
+      const addChips = (lbl, list, key) => {
+        const w = document.createElement('div');
+        w.innerHTML = `<div style="font-size:.75rem;font-weight:900;color:#475569;margin-bottom:4px">${lbl}</div>`;
+        const row = document.createElement('div'); row.className = 'avatar-opt-row';
+        list.forEach(it => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'studio-chip' + (avDraft[key] === it.k ? ' active' : '');
+          b.textContent = it.n;
+          b.addEventListener('click', () => { playPop(); avDraft[key] = it.k; renderAvatarCreator(); });
+          row.appendChild(b);
+        });
+        w.appendChild(row); opts.appendChild(w);
+      };
+      addSwatches('Warna Kulit', AV_SKINS, 'skin');
+      addChips('Gaya Rambut / Tudung', AV_HAIRS, 'hair');
+      addSwatches('Warna Rambut / Tudung', AV_HCOLS, 'hairCol');
+      addChips('Pakaian', AV_OUTFITS, 'outfit');
+      addSwatches('Warna Pakaian', AV_OCOLS, 'outfitCol');
+      addChips('Ekspresi Wajah', AV_EXPRS, 'expr');
+      addChips('Aksesori', AV_ACCS, 'acc');
+    }
+    if(saved){
+      saved.innerHTML = '';
+      const arr = getProfileAvatars();
+      if(!arr.length){
+        saved.innerHTML = `<span style="font-size:.76rem;color:var(--muted);font-weight:700">Belum ada watak simpanan — reka watak di atas dan tekan 💾 Simpan!</span>`;
+      } else {
+        arr.forEach((a, idx) => {
+          const card = document.createElement('div');
+          card.className = 'avatar-saved-card' + (avDraft.id === a.id ? ' active' : '');
+          card.innerHTML = `<div style="width:46px;height:66px">${renderAvatarSvg(a, 'sv_' + idx)}</div><span>${a.name}</span><button type="button" class="btn btn-sm btn-red" style="padding:2px 6px;font-size:.66rem">✕</button>`;
+          card.addEventListener('click', (e) => {
+            if(e.target.tagName === 'BUTTON'){
+              arr.splice(idx, 1); saveExtraData(); playPop(); renderAvatarCreator(); return;
+            }
+            playPop(); avDraft = Object.assign({}, a); renderAvatarCreator();
+          });
+          saved.appendChild(card);
+        });
+      }
+    }
+  }
+  function saveCurrentAvatar(){
+    const arr = getProfileAvatars();
+    const nm = ($('avatar-name-input') && $('avatar-name-input').value.trim()) || 'Watak Saya';
+    avDraft.name = nm;
+    let id = avDraft.id;
+    const existIdx = id ? arr.findIndex(x => x.id === id) : -1;
+    if(existIdx >= 0){
+      arr[existIdx] = Object.assign({}, avDraft);
+    } else {
+      id = 'cus_av_' + Date.now();
+      avDraft.id = id;
+      if(arr.length >= 8) arr.shift();
+      arr.push(Object.assign({}, avDraft));
+    }
+    saveExtraData();
+    renderAvatarCreator();
+    return id;
+  }
+  window.__initAvatarStudio = renderAvatarCreator;
+  if($('avatar-name-input')) $('avatar-name-input').addEventListener('input', (e) => { avDraft.name = e.target.value; });
+  if($('btn-av-save')) $('btn-av-save').addEventListener('click', () => {
+    saveCurrentAvatar(); playSuccess();
+    showToast('🎭', `Watak "${avDraft.name}" disimpan & sedia dalam Rumah/Taman!`);
+  });
+  if($('btn-av-place')) $('btn-av-place').addEventListener('click', () => {
+    const id = saveCurrentAvatar();
+    const room = getActiveRoomState();
+    pushStudioUndo();
+    const uid = 'avp_' + Date.now();
+    room.items.push({ uid, id, x: 50, y: 90, s: 1, f: 1 });
+    studioSelUid = uid; studioCat = 'watak';
+    saveExtraData(); playSuccess();
+    switchStudioMainTab('room');
+    showToast('🏡', `"${avDraft.name}" kini berada di ruang anda — seret untuk susun!`);
+  });
+
+  // --- C4. SUB-STUDIO 4: STUDIO KOLAJ & LUKISAN ALAM REALISTIK ---
+  const COL_COLORS = ['#3F6F39','#6EA652','#C47451','#B56576','#3B6E8C','#D4A373','#7F6A93','#6F4E37','#334155','#FAF6EE'];
+  const COL_STAMPS = [
+    {id:'leaf_m', n:'🌿 Daun Monstera'}, {id:'fern', n:'🌾 Daun Paku'}, {id:'sunf', n:'🌻 Bunga Matahari'},
+    {id:'rose',   n:'🌹 Bunga Mawar'},   {id:'stone',n:'🪨 Batu Sungai'}, {id:'butt', n:'🦋 Rama-rama'},
+    {id:'bird',   n:'🐦 Burung'},        {id:'cloud',n:'☁️ Awan Lembut'}
+  ];
+  let colTool = 'brush', colColor = '#3F6F39', colStamp = 'leaf_m', colSizeIdx = 1;
+  let colInited = false, colUndoStack = [], colDrawing = false, colLastPt = null;
+  const COL_SIZES = [{n:'Kecil', r:10, s:0.7},{n:'Sederhana', r:20, s:1.0},{n:'Besar', r:34, s:1.45}];
+
+  function paintCollagePaper(ctx, w, h){
+    ctx.fillStyle = '#FAF6EE'; ctx.fillRect(0, 0, w, h);
+    // Subtle watercolor paper grain
+    ctx.fillStyle = 'rgba(180,165,140,0.06)';
+    for(let i = 0; i < 420; i++){
+      const rx = (i * 97) % w, ry = (i * 53) % h;
+      ctx.fillRect(rx, ry, 2, 2);
+    }
+  }
+  function pushCollageUndo(){
+    const cv = $('collage-canvas'); if(!cv) return;
+    try{
+      colUndoStack.push(cv.toDataURL('image/png'));
+      if(colUndoStack.length > 10) colUndoStack.shift();
+    }catch(e){}
+  }
+  function drawCollageStamp(ctx, id, x, y, sc, col){
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+    ctx.shadowColor = 'rgba(15,23,42,0.18)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+    if(id === 'leaf_m'){
+      ctx.fillStyle = col === '#FAF6EE' ? '#4D8A41' : col;
+      ctx.beginPath(); ctx.ellipse(0, 0, 24, 30, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(0, -24); ctx.stroke();
+      ctx.fillStyle = '#FAF6EE'; ctx.shadowColor = 'transparent';
+      ctx.beginPath(); ctx.ellipse(-15, -4, 7, 2.5, -0.3, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(15, 4, 7, 2.5, 0.3, 0, Math.PI*2); ctx.fill();
+    } else if(id === 'fern'){
+      ctx.strokeStyle = col === '#FAF6EE' ? '#3F6F39' : col; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(0, 32); ctx.quadraticCurveTo(-4, 0, 6, -32); ctx.stroke();
+      ctx.fillStyle = col === '#FAF6EE' ? '#5A9C4D' : col;
+      for(let i = -22; i <= 22; i += 9){
+        ctx.beginPath(); ctx.ellipse(-10, i, 9, 3.2, -0.4, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(11, i - 2, 9, 3.2, 0.4, 0, Math.PI*2); ctx.fill();
+      }
+    } else if(id === 'sunf'){
+      ctx.fillStyle = '#EAB308';
+      for(let a = 0; a < 12; a++){
+        ctx.save(); ctx.rotate((a * Math.PI) / 6);
+        ctx.beginPath(); ctx.ellipse(0, -18, 5, 11, 0, 0, Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#5C3A21'; ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI*2); ctx.fill();
+    } else if(id === 'rose'){
+      ctx.fillStyle = '#C94A5A'; ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#E57380'; ctx.beginPath(); ctx.arc(-3, -2, 13, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#F4A2B5'; ctx.beginPath(); ctx.arc(2, 1, 7, 0, Math.PI*2); ctx.fill();
+    } else if(id === 'stone'){
+      const g = ctx.createRadialGradient(-6, -6, 3, 0, 0, 26);
+      g.addColorStop(0, '#E7E5E4'); g.addColorStop(1, '#78716C');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, 26, 17, -0.15, 0, Math.PI*2); ctx.fill();
+    } else if(id === 'butt'){
+      ctx.fillStyle = col === '#FAF6EE' ? '#D97757' : col;
+      ctx.beginPath(); ctx.ellipse(-14, -6, 15, 11, -0.4, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(14, -6, 15, 11, 0.4, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-10, 10, 10, 8, 0.4, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(10, 10, 10, 8, -0.4, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.ellipse(0, 2, 3, 14, 0, 0, Math.PI*2); ctx.fill();
+    } else if(id === 'bird'){
+      ctx.fillStyle = col === '#FAF6EE' ? '#3B6E8C' : col;
+      ctx.beginPath(); ctx.ellipse(0, 4, 20, 13, -0.15, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(16, -8, 10, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#E09F3E'; ctx.beginPath(); ctx.moveTo(25, -9); ctx.lineTo(34, -6); ctx.lineTo(25, -3); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.arc(19, -10, 2.2, 0, Math.PI*2); ctx.fill();
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.beginPath(); ctx.arc(-14, 4, 15, 0, Math.PI*2); ctx.arc(0, -4, 19, 0, Math.PI*2); ctx.arc(18, 4, 14, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function initCollageStudio(){
+    const cv = $('collage-canvas'), cBox = $('collage-colors'), sBox = $('collage-stamps');
+    if(!cv) return;
+    document.querySelectorAll('[data-coltool]').forEach(b => b.classList.toggle('active', b.dataset.coltool === colTool));
+    if($('btn-col-size')) $('btn-col-size').textContent = '● Saiz: ' + COL_SIZES[colSizeIdx].n;
+    if(sBox) sBox.style.display = colTool === 'stamp' ? 'flex' : 'none';
+    if(!colInited){
+      const r = cv.parentElement.getBoundingClientRect();
+      cv.width = Math.max(480, Math.floor((r.width || 500) * 1.5));
+      cv.height = Math.max(320, Math.floor((r.height || 340) * 1.5));
+      paintCollagePaper(cv.getContext('2d'), cv.width, cv.height);
+      colInited = true;
+      const getPt = (e) => {
+        const b = cv.getBoundingClientRect();
+        return { x: (e.clientX - b.left) * (cv.width / Math.max(1, b.width)), y: (e.clientY - b.top) * (cv.height / Math.max(1, b.height)) };
+      };
+      cv.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const pt = getPt(e), ctx = cv.getContext('2d'), sz = COL_SIZES[colSizeIdx];
+        pushCollageUndo();
+        if(colTool === 'stamp'){
+          drawCollageStamp(ctx, colStamp, pt.x, pt.y, sz.s * 1.35, colColor);
+          playPop(); triggerHaptic(14);
+          return;
+        }
+        colDrawing = true; colLastPt = pt;
+        ctx.save();
+        if(colTool === 'eraser'){
+          ctx.fillStyle = '#FAF6EE'; ctx.beginPath(); ctx.arc(pt.x, pt.y, sz.r * 1.3, 0, Math.PI*2); ctx.fill();
+        } else if(colTool === 'brush'){
+          ctx.globalAlpha = 0.22; ctx.fillStyle = colColor;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, sz.r, 0, Math.PI*2); ctx.fill();
+        } else {
+          ctx.globalAlpha = 0.72; ctx.fillStyle = colColor;
+          for(let k = 0; k < 14; k++) ctx.fillRect(pt.x + (Math.random()-0.5)*sz.r, pt.y + (Math.random()-0.5)*sz.r, 3, 3);
+        }
+        ctx.restore();
+      });
+      cv.addEventListener('pointermove', (e) => {
+        if(!colDrawing) return; e.preventDefault();
+        const pt = getPt(e), ctx = cv.getContext('2d'), sz = COL_SIZES[colSizeIdx];
+        ctx.save();
+        if(colTool === 'eraser'){
+          ctx.strokeStyle = '#FAF6EE'; ctx.lineWidth = sz.r * 2.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(colLastPt.x, colLastPt.y); ctx.lineTo(pt.x, pt.y); ctx.stroke();
+        } else if(colTool === 'brush'){
+          ctx.globalAlpha = 0.16; ctx.strokeStyle = colColor; ctx.lineWidth = sz.r * 1.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.moveTo(colLastPt.x, colLastPt.y); ctx.lineTo(pt.x, pt.y); ctx.stroke();
+        } else {
+          ctx.globalAlpha = 0.65; ctx.fillStyle = colColor;
+          const dist = Math.max(1, Math.hypot(pt.x - colLastPt.x, pt.y - colLastPt.y));
+          for(let t = 0; t <= dist; t += 4){
+            const mx = colLastPt.x + (pt.x - colLastPt.x) * (t / dist);
+            const my = colLastPt.y + (pt.y - colLastPt.y) * (t / dist);
+            for(let k = 0; k < 8; k++) ctx.fillRect(mx + (Math.random()-0.5)*sz.r*1.2, my + (Math.random()-0.5)*sz.r*1.2, 2.8, 2.8);
+          }
+        }
+        ctx.restore();
+        colLastPt = pt;
+      });
+      const endC = () => { colDrawing = false; };
+      cv.addEventListener('pointerup', endC); cv.addEventListener('pointercancel', endC);
+    }
+    if(cBox){
+      cBox.innerHTML = '';
+      COL_COLORS.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'avatar-swatch' + (colColor === c ? ' active' : '');
+        b.style.background = c;
+        b.addEventListener('click', () => { playPop(); colColor = c; initCollageStudio(); });
+        cBox.appendChild(b);
+      });
+    }
+    if(sBox){
+      sBox.innerHTML = '';
+      COL_STAMPS.forEach(st => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'studio-chip' + (colStamp === st.id ? ' active' : '');
+        b.textContent = st.n;
+        b.addEventListener('click', () => { playPop(); colStamp = st.id; initCollageStudio(); });
+        sBox.appendChild(b);
+      });
+    }
+  }
+  window.__initCollageStudio = initCollageStudio;
+  document.querySelectorAll('[data-coltool]').forEach(b => b.addEventListener('click', () => { playPop(); colTool = b.dataset.coltool; initCollageStudio(); }));
+  if($('btn-col-size')) $('btn-col-size').addEventListener('click', () => { playPop(); colSizeIdx = (colSizeIdx + 1) % COL_SIZES.length; initCollageStudio(); });
+  if($('btn-col-undo')) $('btn-col-undo').addEventListener('click', () => {
+    const cv = $('collage-canvas');
+    if(!cv || !colUndoStack.length){ showToast('↩️', 'Tiada langkah untuk dibatalkan'); return; }
+    playPop(); const img = new Image();
+    img.onload = () => { const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height); };
+    img.src = colUndoStack.pop();
+  });
+  if($('btn-col-clear')) $('btn-col-clear').addEventListener('click', () => {
+    const cv = $('collage-canvas'); if(!cv) return;
+    playPop(); pushCollageUndo(); paintCollagePaper(cv.getContext('2d'), cv.width, cv.height);
+  });
+
+  // --- C5. UNIFIED PNG ARTWORK EXPORT (📸 Simpan Karya) ---
+  function triggerPngDownload(dataUrl, filename){
+    try{
+      const a = document.createElement('a');
+      a.href = dataUrl; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+    }catch(e){}
+    playSuccess();
+    showToast('📸', 'Karya seni berjaya disimpan!');
+  }
+  if($('btn-studio-savepng')) $('btn-studio-savepng').addEventListener('click', () => {
+    if(studioMainTab === 'collage'){
+      const cv = $('collage-canvas');
+      if(cv) triggerPngDownload(cv.toDataURL('image/png'), 'TunasCilik_Kolaj.png');
+      return;
+    }
+    if(studioMainTab === 'avatar'){
+      const svgStr = renderAvatarSvg(avDraft, 'exp_av').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="620" ');
+      const img = new Image();
+      img.onload = () => {
+        const cv = document.createElement('canvas'); cv.width = 480; cv.height = 660;
+        const ctx = cv.getContext('2d'); ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, 480, 660);
+        ctx.drawImage(img, 40, 20, 400, 620);
+        triggerPngDownload(cv.toDataURL('image/png'), `TunasCilik_Watak_${avDraft.name || 'Saya'}.png`);
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+      return;
+    }
+    if(studioMainTab === 'cake'){
+      const st = $('cake-stage'); if(!st) return;
+      const bgSvg = st.querySelector('svg');
+      if(!bgSvg){ showToast('📸', 'Karya kek disimpan!'); return; }
+      const cv = document.createElement('canvas'); cv.width = 900; cv.height = 660;
+      const ctx = cv.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 660);
+      g.addColorStop(0, '#FFFBEB'); g.addColorStop(0.62, '#FEF3C7'); g.addColorStop(0.63, '#E7D8C9'); g.addColorStop(1, '#D6C3B3');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 660);
+      const sXml = new XMLSerializer().serializeToString(bgSvg).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, 900, 660);
+        triggerPngDownload(cv.toDataURL('image/png'), 'TunasCilik_Kek.png');
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sXml);
+      return;
+    }
+    // Room Studio PNG snapshot: render backdrop + all props sorted by depth
+    const room = getActiveRoomState();
+    const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 670;
+    const ctx = cv.getContext('2d');
+    const bgStr = renderStudioBackdropSvg(studioRoom, room.tod || 'day', room.weather || 'clear', room.wall || 0).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+    const bgImg = new Image();
+    bgImg.onload = () => {
+      ctx.drawImage(bgImg, 0, 0, 1200, 670);
+      const items = [...(room.items || [])].sort((a, b) => {
+        const ma = findStudioMeta(a.id), mb = findStudioMeta(b.id);
+        const za = ma.layer === 'floor' ? 2 : ma.layer === 'sky' ? 5 : (10 + a.y);
+        const zb = mb.layer === 'floor' ? 2 : mb.layer === 'sky' ? 5 : (10 + b.y);
+        return za - zb;
+      });
+      let idx = 0;
+      const drawNext = () => {
+        if(idx >= items.length){
+          if(room.tod === 'night'){ ctx.fillStyle = 'rgba(15,23,48,0.24)'; ctx.fillRect(0, 0, 1200, 670); }
+          else if(room.tod === 'dusk'){ ctx.fillStyle = 'rgba(234,140,85,0.1)'; ctx.fillRect(0, 0, 1200, 670); }
+          triggerPngDownload(cv.toDataURL('image/png'), `TunasCilik_${studioRoom}.png`);
+          return;
+        }
+        const it = items[idx++], meta = findStudioMeta(it.id);
+        const px = (it.x / 100) * 1200, py = (it.y / 100) * 670;
+        const w = (meta.w || 64) * (it.s || 1) * 1.65;
+        const rawSvg = meta.customAv ? renderAvatarSvg(meta.customAv, 'ex_' + idx)
+                     : meta.isPresetAv ? renderAvatarSvg(STUDIO_PRESET_AVATARS[meta.id], 'ex_' + idx)
+                     : getStudioPropSvg(meta.id, { lit: it.lit, uid: 'ex_' + idx });
+        if(rawSvg){
+          const im = new Image();
+          im.onload = () => {
+            const h = w * ((im.naturalHeight || 100) / Math.max(1, im.naturalWidth || 100));
+            ctx.save();
+            ctx.translate(px, meta.layer === 'sky' ? py : py - h / 2);
+            if((it.f || 1) < 0) ctx.scale(-1, 1);
+            if(meta.layer === 'obj'){
+              ctx.fillStyle = 'rgba(15,23,42,0.22)';
+              ctx.beginPath(); ctx.ellipse(0, h / 2 - 4, w * 0.36, 9, 0, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.drawImage(im, -w / 2, -h / 2, w, h);
+            ctx.restore();
+            drawNext();
+          };
+          im.onerror = drawNext;
+          im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(rawSvg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+        } else {
+          ctx.save();
+          ctx.translate(px, meta.layer === 'sky' ? py : py - w * 0.4);
+          if((it.f || 1) < 0) ctx.scale(-1, 1);
+          ctx.font = `${Math.round(w * 0.78)}px sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(meta.ico || '🌿', 0, 0);
+          ctx.restore();
+          drawNext();
+        }
+      };
+      drawNext();
+    };
+    bgImg.onerror = () => showToast('📸', 'Karya disimpan dalam profil!');
+    bgImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(bgStr);
   });
 
   // --- D. STICKER BOOK (BUKU PELEKAT — 24 PELEKAT) ---
@@ -19080,7 +20610,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if($('home-kd-ttl')) $('home-kd-ttl').textContent = en ? 'Discovery Book (1–3 Years)' : 'Buku Kenal Dunia (1–3 Tahun)';
     if($('home-kd-sub')) $('home-kd-sub').textContent = en ? 'Not a game! 14 topics • 175 big picture & real sound cards' : 'Bukan permainan! 14 topik • 175 kad gambar besar & bunyi sebenar';
     if($('daily-title')) $('daily-title').textContent = en ? '🎯 10-Min Daily Mission' : '🎯 Misi Harian 10 Minit';
-    if($('sp-ttl-taman')) $('sp-ttl-taman').textContent = en ? 'Star Garden' : 'Taman Bintang';
+    if($('sp-ttl-taman')) $('sp-ttl-taman').textContent = en ? 'Creative Studio' : 'Studio Kreatif';
     if($('sp-ttl-pelekat')) $('sp-ttl-pelekat').textContent = en ? 'Sticker Book' : 'Buku Pelekat';
     if($('sp-ttl-ft')) $('sp-ttl-ft').textContent = en ? 'First → Then' : 'Mula → Kemudian';
     if($('sp-ttl-speech')) $('sp-ttl-speech').textContent = en ? 'Speech Therapy' : 'Terapi Pertuturan';

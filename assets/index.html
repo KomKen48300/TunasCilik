@@ -1183,6 +1183,55 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
   #view-kereta .kereta-btn .ki{font-size:5.1rem}
   #view-animal .animal-btn span:first-child{font-size:4.8rem}
 }
+/* v1.4.0 Buku Kenal Dunia (1-3 Tahun — Montessori Discovery Flashcards) */
+.kd-home-banner{width:100%;display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:20px;border:2.5px solid #FDBA74;background:linear-gradient(135deg,#FFFBEB,#FFEDD5);box-shadow:0 4px 0 #FDBA74;cursor:pointer;text-align:left;transition:transform .14s ease}
+.kd-home-banner:active{transform:scale(.97)}
+.kd-home-banner .kdh-ico{font-size:2.4rem;line-height:1;flex-shrink:0}
+.kd-home-banner .kdh-body{flex:1;min-width:0}
+.kd-home-banner .kdh-ttl{font-size:1rem;font-weight:900;color:#9A3412;line-height:1.2}
+.kd-home-banner .kdh-sub{font-size:.78rem;font-weight:700;color:#B45309;line-height:1.25;margin-top:2px}
+.kd-home-banner .kdh-arr{font-size:1.35rem;font-weight:900;color:#EA580C;flex-shrink:0}
+.kd-topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.kd-topic-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.kd-topic-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:14px 8px;min-height:118px;border-radius:22px;border:2.5px solid var(--border);background:#FFFFFF;cursor:pointer;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.08);transition:transform .14s ease}
+.kd-topic-card:active{transform:scale(.95)}
+.kd-topic-card .kt-ico{font-size:3rem;line-height:1}
+.kd-topic-card .kt-ttl{font-size:.92rem;font-weight:900;color:#0F172A;line-height:1.15}
+.kd-topic-card .kt-meta{font-size:.72rem;font-weight:800;color:#475569;background:rgba(255,255,255,.78);padding:2px 8px;border-radius:999px}
+.kd-topic-pills{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.kd-topic-pills .chip{flex:0 0 auto;font-size:.82rem;padding:6px 11px}
+.kd-single-stage{display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;justify-content:center;width:100%}
+.kd-big-card{width:100%;max-width:460px;min-height:280px;border-radius:30px;border:4px solid #FDBA74;background:linear-gradient(180deg,#FFFBEB,#FEF3C7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 14px;cursor:pointer;box-shadow:0 8px 0 rgba(234,88,12,.18);user-select:none;touch-action:pan-y;transition:transform .18s cubic-bezier(.22,1.35,.5,1)}
+.kd-big-card.pop{transform:scale(1.04)}
+.kd-big-visual{font-size:7.6rem;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:132px}
+.kd-big-name{font-size:2rem;font-weight:900;color:#0F172A;line-height:1.1;text-align:center}
+.kd-big-sub{font-size:1rem;font-weight:800;color:#475569;background:rgba(255,255,255,.72);padding:3px 12px;border-radius:999px}
+.kd-color-swatch{width:146px;height:146px;border-radius:50%;border:5px solid #FFFFFF;box-shadow:0 8px 20px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:3.6rem}
+.kd-num-hero{font-size:6.2rem;font-weight:900;color:#1E3A8A;line-height:1}
+.kd-num-dots{font-size:2rem;line-height:1.25;max-width:290px;text-align:center;letter-spacing:2px}
+.kd-alpha-hero{display:flex;align-items:center;justify-content:center;gap:16px}
+.kd-alpha-let{font-size:5.6rem;font-weight:900;color:#9A3412;line-height:1}
+.kd-alpha-ico{font-size:5.4rem;line-height:1}
+.kd-audio-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
+.kd-audio-row .btn{min-height:48px;font-size:.96rem;padding:10px 18px;border-radius:16px}
+.kd-nav-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;max-width:460px}
+.kd-nav-btn{min-width:86px;min-height:62px;border-radius:20px;border:3px solid #93C5FD;background:linear-gradient(180deg,#FFFFFF,#EFF6FF);font-size:2rem;cursor:pointer;box-shadow:0 5px 0 #93C5FD;display:flex;align-items:center;justify-content:center;transition:transform .12s ease}
+.kd-nav-btn:active{transform:scale(.93)}
+.kd-counter{font-size:1.05rem;font-weight:900;color:#1E3A8A;background:#EFF6FF;border:2px solid #BFDBFE;padding:8px 18px;border-radius:999px}
+.kd-all-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;width:100%}
+.kd-grid-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:124px;padding:10px 6px;border-radius:22px;border:2.5px solid #CBD5E1;background:#FFFFFF;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.08);text-align:center;transition:transform .14s ease}
+.kd-grid-tile:active{transform:scale(.94)}
+.kd-grid-tile .kgt-vis{font-size:3.8rem;line-height:1;display:flex;align-items:center;justify-content:center;min-height:64px}
+.kd-grid-tile .kgt-nm{font-size:.9rem;font-weight:900;color:#0F172A;line-height:1.15}
+.kd-grid-tile .kgt-zoom{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:999px;border:1.5px solid #CBD5E1;background:rgba(255,255,255,.92);font-size:.82rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+body.in-game .kd-big-card{max-width:min(94vw,540px);min-height:clamp(280px,48dvh,450px)}
+@media(min-width:720px){
+  .kd-big-visual{font-size:9.4rem;min-height:165px}
+  .kd-big-name{font-size:2.4rem}
+  .kd-all-grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+  .kd-grid-tile{min-height:142px}
+  .kd-grid-tile .kgt-vis{font-size:4.5rem}
+}
 </style>
 </head>
 <body>
@@ -1226,6 +1275,16 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         </div>
         <div class="daily-list" id="daily-list"></div>
       </div>
+
+      <!-- BUKU KENAL DUNIA (1-3 TAHUN — BUKAN PERMAINAN) -->
+      <button type="button" class="kd-home-banner" data-go="kenaldunia" id="home-kd-banner">
+        <span class="kdh-ico">📖</span>
+        <div class="kdh-body">
+          <div class="kdh-ttl" id="home-kd-ttl">Buku Kenal Dunia (1–3 Tahun)</div>
+          <div class="kdh-sub" id="home-kd-sub">Bukan permainan! 14 topik • 175 kad gambar besar &amp; bunyi sebenar</div>
+        </div>
+        <span class="kdh-arr">→</span>
+      </button>
 
       <!-- RUANG ISTIMEWA (6 MODUL TAMBAHAN v1.3.0) -->
       <div class="special-grid" id="home-special-grid">
@@ -1374,6 +1433,14 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
             <span>👶 Umur 1–3 Tahun (20 Permainan)</span>
             <span class="age-sec-sub">100% tanpa membaca — sensori, bunyi sebenar, warna &amp; sebab-akibat</span>
           </div>
+          <button type="button" class="kd-home-banner" data-go="kenaldunia" style="margin-bottom:10px">
+            <span class="kdh-ico">📖</span>
+            <div class="kdh-body">
+              <div class="kdh-ttl">Buku Kenal Dunia (14 Topik • 175 Kad)</div>
+              <div class="kdh-sub">Bukan permainan — ketik gambar besar untuk kenal haiwan, kenderaan, buah, warna &amp; banyak lagi!</div>
+            </div>
+            <span class="kdh-arr">→</span>
+          </button>
           <div class="games-grid">
             <button type="button" class="game-tile" data-go="cilukba" data-gcat="sensori" data-age="1-3" data-starter="1"><span class="gi">🙈</span><span class="gt">Cilukba Haiwan!</span><span class="gs">Ketik semak, haiwan muncul &amp; berbunyi</span></button>
             <button type="button" class="game-tile" data-go="belon" data-gcat="sensori" data-age="1-3" data-starter="1"><span class="gi">🎈</span><span class="gt">Pecah Belon Warna</span><span class="gs">Pecahkan belon gergasi ceria</span></button>
@@ -3778,6 +3845,56 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
         </div>
       </div>
     </section>
+
+    <!-- SPECIAL 7: BUKU KENAL DUNIA (1-3 TAHUN — BUKAN PERMAINAN, 14 TOPIK, 175 KAD) -->
+    <section id="view-kenaldunia" class="view">
+      <div class="mod-bar">
+        <button type="button" class="btn btn-sm" id="btn-kd-back">← Utama</button>
+        <span class="mod-title" id="kd-mod-title">📖 Buku Kenal Dunia</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap" id="kd-reader-actions" hidden>
+          <button type="button" class="btn btn-blue btn-sm" id="btn-kd-viewmode">📱 Semua</button>
+          <button type="button" class="btn btn-green btn-sm" id="btn-kd-auto">▶️ Auto</button>
+        </div>
+      </div>
+
+      <!-- LANGKAH 1: PILIH 1 DARIPADA 14 TOPIK -->
+      <div id="kd-topic-hub" class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <div style="font-weight:900;font-size:1.12rem;color:#9A3412" id="kd-hub-ttl">📖 Pilih Topik Untuk Dikenali</div>
+            <div style="font-size:.82rem;font-weight:700;color:var(--muted)" id="kd-hub-sub">Bukan permainan &amp; tiada soalan — ketik, lihat dan dengar dengan gembira!</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-blue" id="btn-kd-lang">🇲🇾 BM</button>
+        </div>
+        <div id="kd-topic-grid" class="kd-topic-grid"></div>
+      </div>
+
+      <!-- LANGKAH 2: PAPARAN BUKU IMBAS (MOD KAD BESAR / MOD GRID) -->
+      <div id="kd-reader-wrap" class="card" style="display:none;flex-direction:column;gap:10px">
+        <div id="kd-topic-pills" class="kd-topic-pills"></div>
+
+        <!-- MOD A: KAD BESAR PENUH SKRIN (LERET / KETIK) -->
+        <div id="kd-single-stage" class="kd-single-stage">
+          <div id="kd-big-card" class="kd-big-card" role="button" tabindex="0" aria-label="Kad Kenal Dunia">
+            <div id="kd-big-visual" class="kd-big-visual">🐱</div>
+            <div id="kd-big-name" class="kd-big-name">Kucing</div>
+            <div id="kd-big-sub" class="kd-big-sub">Cat</div>
+          </div>
+          <div class="kd-audio-row">
+            <button type="button" class="btn btn-green" id="btn-kd-say">🗣️ Sebut Nama</button>
+            <button type="button" class="btn btn-orange" id="btn-kd-realsnd" style="display:none">🔊 Bunyi Sebenar</button>
+          </div>
+          <div class="kd-nav-row">
+            <button type="button" class="kd-nav-btn" id="btn-kdbook-prev" aria-label="Kad Sebelum">◀️</button>
+            <div id="kd-counter" class="kd-counter">1 / 16</div>
+            <button type="button" class="kd-nav-btn" id="btn-kdbook-next" aria-label="Kad Seterusnya">▶️</button>
+          </div>
+        </div>
+
+        <!-- MOD B: PAPAN GRID BESAR (SEMUA GAMBAR TOPIK) -->
+        <div id="kd-all-grid" class="kd-all-grid" style="display:none"></div>
+      </div>
+    </section>
   </main>
 
   <!-- BOTTOM NAV (4 WIDE TABS) -->
@@ -3896,7 +4013,7 @@ body.in-game .sticker-album{height:clamp(230px,38dvh,380px)}
     </div>
     <div class="setting-row" id="ota-setting-row" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.3.4)</small></span>
+        <span>🔄 Kemaskini Automatik <small id="ota-ver-label" style="color:var(--muted);font-weight:700">(v1.4.0)</small></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm btn-blue" id="btn-ota-check">Semak</button>
           <button type="button" class="btn btn-sm btn-green" id="btn-ota-apply" style="display:none">Muat Semula</button>
@@ -4547,7 +4664,7 @@ function showView(v){
   if(isInGame){ requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); }
   const navMap = {
     home:'home',match:'home',emotion:'home',rutin:'home',
-    taman:'home',pelekat:'home',firstthen:'home',speech:'home',islamik:'home',bedtime:'calm',
+    taman:'home',pelekat:'home',firstthen:'home',speech:'home',islamik:'home',bedtime:'calm',kenaldunia:'home',
     games:'games',puzzle:'games',memory:'games',animal:'games',sort:'games',count:'games',draw:'games',write:'games',body:'games',suai:'games',
     suku:'games',awal:'games',corak:'games',math:'games',saiz:'games',beza:'games',sosial:'games',jam:'games',kedai:'games',muzik:'games',laluan:'games',buih:'games',
     lawan:'games',ayat:'games',banding:'games',hilang:'games',simon:'games',kitar:'games',sihat:'games',arah:'games',warna:'games',
@@ -4576,6 +4693,7 @@ function showView(v){
   else if(v === 'speech' && typeof window.__initSpeech === 'function') window.__initSpeech();
   else if(v === 'islamik' && typeof window.__initIslamik === 'function') window.__initIslamik();
   else if(v === 'bedtime' && typeof window.__initBedtime === 'function') window.__initBedtime();
+  else if(v === 'kenaldunia' && typeof window.__initKenalDunia === 'function') window.__initKenalDunia();
   else if(v === 'match') initMatch();
   else if(v === 'emotion') initEmotion();
   else if(v === 'rutin') initRoutine();
@@ -16905,7 +17023,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sensori: new Set(['buih','muzik','rentak','sentuh','nafas','lampu','gosok','popit','botol','tekstur','calm','cilukba','belon','ketuk','basuh','bintangtidur']),
     visual: new Set(['match','puzzle','memory','sort','beza','hilang','simon','warna','ispy','tangram','cermin','spot','bayang','padangambar','asingwarna','lubangbentuk','bayangasd','gear','ulat','intip']),
     komunikasi: new Set(['emotion','rutin','sosial','wajah','mahu','tunjuk','pasangan','aac','karakter','kerjaya','selamat','sihat']),
-    bahasa: new Set(['suku','awal','lawan','ayat','dengar','hurufbk','eja','kamus','cerita','suai','animal','kenalhaiwan','buahsayur','kenderaan','makanhaiwan','deria','body','makanbayi','kereta']),
+    bahasa: new Set(['suku','awal','lawan','ayat','dengar','hurufbk','eja','kamus','cerita','suai','animal','kenalhaiwan','buahsayur','kenderaan','makanhaiwan','deria','body','makanbayi','kereta','kenaldunia']),
     nombor: new Set(['count','corak','math','saiz','jam','kedai','banding','kitar','arah','kategori','timbang','pecahan','cuaca','hari','campur','sudoku','kitaran','habitat','malaysia','planet','biak','aiskrim','harta','darab'])
   };
   const DOMAIN_LABELS = [
@@ -18391,11 +18509,522 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // --- L. BUKU KENAL DUNIA (1-3 TAHUN — BUKAN PERMAINAN, 14 TOPIK, 175 KAD) ---
+  const KENAL_DUNIA_TOPICS = [
+    {
+      id:'haiwan', ico:'🐾', bm:'Haiwan Comel', en:'Cute Animals', bg:'#FEF3C7', bd:'#F59E0B', hasSnd:true,
+      items:[
+        {e:'🐱', bm:'Kucing', en:'Cat', snd:'cat'},
+        {e:'🐶', bm:'Anjing', en:'Dog', snd:'dog'},
+        {e:'🐮', bm:'Lembu', en:'Cow', snd:'cow'},
+        {e:'🐔', bm:'Ayam', en:'Chicken', snd:'chicken'},
+        {e:'🦆', bm:'Itik', en:'Duck', snd:'duck'},
+        {e:'🐐', bm:'Kambing', en:'Goat', snd:'goat'},
+        {e:'🐸', bm:'Katak', en:'Frog', snd:'frog'},
+        {e:'🦁', bm:'Singa', en:'Lion', snd:'lion'},
+        {e:'🐘', bm:'Gajah', en:'Elephant', snd:'elephant'},
+        {e:'🐯', bm:'Harimau', en:'Tiger', snd:'tiger'},
+        {e:'🐵', bm:'Monyet', en:'Monkey', snd:'monkey'},
+        {e:'🐦', bm:'Burung', en:'Bird', snd:'bird'},
+        {e:'🦉', bm:'Burung Hantu', en:'Owl', snd:'owl'},
+        {e:'🐝', bm:'Lebah', en:'Bee', snd:'bee'},
+        {e:'🐍', bm:'Ular', en:'Snake', snd:'snake'},
+        {e:'🐬', bm:'Lumba-lumba', en:'Dolphin', snd:'dolphin'}
+      ]
+    },
+    {
+      id:'kenderaan', ico:'🚗', bm:'Kenderaan', en:'Vehicles', bg:'#DBEAFE', bd:'#3B82F6', hasSnd:true,
+      items:[
+        {e:'🚗', bm:'Kereta', en:'Car', snd:'veh_car'},
+        {e:'🚑', bm:'Ambulans', en:'Ambulance', snd:'veh_ambulance'},
+        {e:'🚒', bm:'Trak Bomba', en:'Fire Truck', snd:'veh_fire'},
+        {e:'🚓', bm:'Kereta Polis', en:'Police Car', snd:'veh_police'},
+        {e:'🚌', bm:'Bas', en:'Bus', snd:'veh_bus'},
+        {e:'🚚', bm:'Lori', en:'Truck', snd:'veh_truck'},
+        {e:'🏍️', bm:'Motosikal', en:'Motorcycle', snd:'veh_moto'},
+        {e:'🚲', bm:'Basikal', en:'Bicycle', snd:'veh_bike'},
+        {e:'🚜', bm:'Traktor', en:'Tractor', snd:'veh_tractor'},
+        {e:'🚂', bm:'Kereta Api', en:'Train', snd:'veh_train'},
+        {e:'✈️', bm:'Kapal Terbang', en:'Airplane', snd:'veh_plane'},
+        {e:'🚁', bm:'Helikopter', en:'Helicopter', snd:'veh_heli'},
+        {e:'🚢', bm:'Kapal Besar', en:'Ship', snd:'veh_ship'},
+        {e:'🚤', bm:'Bot Laju', en:'Speedboat', snd:'veh_boat'},
+        {e:'🚀', bm:'Roket', en:'Rocket', snd:'veh_rocket'}
+      ]
+    },
+    {
+      id:'buah', ico:'🍉', bm:'Buah-Buahan', en:'Fruits', bg:'#FFE4E6', bd:'#F43F5E',
+      items:[
+        {e:'🍎', bm:'Epal', en:'Apple'},
+        {e:'🍌', bm:'Pisang', en:'Banana'},
+        {e:'🍉', bm:'Tembikai', en:'Watermelon'},
+        {e:'🍇', bm:'Anggur', en:'Grapes'},
+        {e:'🍓', bm:'Strawberi', en:'Strawberry'},
+        {e:'🍊', bm:'Oren', en:'Orange'},
+        {e:'🥭', bm:'Mangga', en:'Mango'},
+        {e:'🍍', bm:'Nanas', en:'Pineapple'},
+        {e:'🍈', bm:'Betik', en:'Papaya'},
+        {e:'🥥', bm:'Kelapa', en:'Coconut'},
+        {e:'🥝', bm:'Kiwi', en:'Kiwi'},
+        {e:'🍐', bm:'Pir', en:'Pear'},
+        {e:'🍒', bm:'Ceri', en:'Cherry'},
+        {e:'🍑', bm:'Pic', en:'Peach'}
+      ]
+    },
+    {
+      id:'makanan', ico:'🥦', bm:'Sayur & Makanan', en:'Food & Veggies', bg:'#DCFCE7', bd:'#22C55E',
+      items:[
+        {e:'🍚', bm:'Nasi', en:'Rice'},
+        {e:'🍞', bm:'Roti', en:'Bread'},
+        {e:'🥛', bm:'Susu', en:'Milk'},
+        {e:'💧', bm:'Air Kosong', en:'Water'},
+        {e:'🥚', bm:'Telur', en:'Egg'},
+        {e:'🐟', bm:'Ikan', en:'Fish'},
+        {e:'🍗', bm:'Ayam Goreng', en:'Fried Chicken'},
+        {e:'🥣', bm:'Sup', en:'Soup'},
+        {e:'🥕', bm:'Lobak Merah', en:'Carrot'},
+        {e:'🥦', bm:'Brokoli', en:'Broccoli'},
+        {e:'🌽', bm:'Jagung', en:'Corn'},
+        {e:'🍅', bm:'Tomato', en:'Tomato'},
+        {e:'🥒', bm:'Timun', en:'Cucumber'},
+        {e:'🥔', bm:'Kentang', en:'Potato'}
+      ]
+    },
+    {
+      id:'warna', ico:'🎨', bm:'Warna-Warni', en:'Colors', bg:'#F3E8FF', bd:'#A855F7', kind:'color',
+      items:[
+        {hex:'#EF4444', e:'🍎', bm:'Merah', en:'Red'},
+        {hex:'#3B82F6', e:'🐳', bm:'Biru', en:'Blue'},
+        {hex:'#FACC15', e:'☀️', bm:'Kuning', en:'Yellow'},
+        {hex:'#22C55E', e:'🐸', bm:'Hijau', en:'Green'},
+        {hex:'#F97316', e:'🍊', bm:'Oren', en:'Orange'},
+        {hex:'#A855F7', e:'🍇', bm:'Ungu', en:'Purple'},
+        {hex:'#EC4899', e:'🌸', bm:'Merah Jambu', en:'Pink'},
+        {hex:'#92400E', e:'🐻', bm:'Coklat', en:'Brown'},
+        {hex:'#1E293B', e:'🐈‍⬛', bm:'Hitam', en:'Black'},
+        {hex:'#F8FAFC', e:'☁️', bm:'Putih', en:'White'}
+      ]
+    },
+    {
+      id:'bentuk', ico:'🔷', bm:'Bentuk Asas', en:'Basic Shapes', bg:'#E0F2FE', bd:'#0284C7', kind:'shape',
+      items:[
+        {sh:'circle',   col:'#EF4444', bm:'Bulat', en:'Circle'},
+        {sh:'square',   col:'#3B82F6', bm:'Segi Empat Sama', en:'Square'},
+        {sh:'triangle', col:'#22C55E', bm:'Segi Tiga', en:'Triangle'},
+        {sh:'rect',     col:'#F97316', bm:'Segi Empat Tepat', en:'Rectangle'},
+        {sh:'star',     col:'#EAB308', bm:'Bintang', en:'Star'},
+        {sh:'heart',    col:'#EC4899', bm:'Hati', en:'Heart'},
+        {sh:'oval',     col:'#A855F7', bm:'Bujur', en:'Oval'},
+        {sh:'diamond',  col:'#06B6D4', bm:'Berlian', en:'Diamond'}
+      ]
+    },
+    {
+      id:'nombor', ico:'🔢', bm:'Nombor 1–10', en:'Numbers 1–10', bg:'#FEF9C3', bd:'#EAB308', kind:'num',
+      items:[
+        {n:1,  e:'🍎', bm:'Satu', en:'One'},
+        {n:2,  e:'🍌', bm:'Dua', en:'Two'},
+        {n:3,  e:'🍓', bm:'Tiga', en:'Three'},
+        {n:4,  e:'🍊', bm:'Empat', en:'Four'},
+        {n:5,  e:'⭐', bm:'Lima', en:'Five'},
+        {n:6,  e:'🎈', bm:'Enam', en:'Six'},
+        {n:7,  e:'🌸', bm:'Tujuh', en:'Seven'},
+        {n:8,  e:'🦋', bm:'Lapan', en:'Eight'},
+        {n:9,  e:'🐟', bm:'Sembilan', en:'Nine'},
+        {n:10, e:'🍪', bm:'Sepuluh', en:'Ten'}
+      ]
+    },
+    {
+      id:'huruf', ico:'🔤', bm:'Huruf A–Z', en:'ABC Letters', bg:'#FFEDD5', bd:'#EA580C', kind:'alpha',
+      items:[
+        {ch:'A', e:'🐔', bm:'A — Ayam', en:'A — Apple'},
+        {ch:'B', e:'⚽', bm:'B — Bola', en:'B — Ball'},
+        {ch:'C', e:'🥣', bm:'C — Cawan', en:'C — Cat'},
+        {ch:'D', e:'🍃', bm:'D — Daun', en:'D — Duck'},
+        {ch:'E', e:'🍎', bm:'E — Epal', en:'E — Elephant'},
+        {ch:'F', e:'📷', bm:'F — Foto', en:'F — Fish'},
+        {ch:'G', e:'🐘', bm:'G — Gajah', en:'G — Grapes'},
+        {ch:'H', e:'🐯', bm:'H — Harimau', en:'H — Hat'},
+        {ch:'I', e:'🐟', bm:'I — Ikan', en:'I — Ice Cream'},
+        {ch:'J', e:'⏰', bm:'J — Jam', en:'J — Juice'},
+        {ch:'K', e:'🐱', bm:'K — Kucing', en:'K — Kite'},
+        {ch:'L', e:'🐮', bm:'L — Lembu', en:'L — Lion'},
+        {ch:'M', e:'🐵', bm:'M — Monyet', en:'M — Monkey'},
+        {ch:'N', e:'🍍', bm:'N — Nanas', en:'N — Nest'},
+        {ch:'O', e:'🍊', bm:'O — Oren', en:'O — Orange'},
+        {ch:'P', e:'🍌', bm:'P — Pisang', en:'P — Panda'},
+        {ch:'Q', e:'👑', bm:'Q — Ratu', en:'Q — Queen'},
+        {ch:'R', e:'🏠', bm:'R — Rumah', en:'R — Rabbit'},
+        {ch:'S', e:'🦁', bm:'S — Singa', en:'S — Sun'},
+        {ch:'T', e:'🎩', bm:'T — Topi', en:'T — Tiger'},
+        {ch:'U', e:'🐍', bm:'U — Ular', en:'U — Umbrella'},
+        {ch:'V', e:'🚐', bm:'V — Van', en:'V — Van'},
+        {ch:'W', e:'🍉', bm:'W — Tembikai', en:'W — Watermelon'},
+        {ch:'X', e:'🎹', bm:'X — Xilofon', en:'X — Xylophone'},
+        {ch:'Y', e:'🪀', bm:'Y — Yoyo', en:'Y — Yo-yo'},
+        {ch:'Z', e:'🦓', bm:'Z — Zirafah', en:'Z — Zebra'}
+      ]
+    },
+    {
+      id:'badan', ico:'🧍', bm:'Anggota Badan', en:'Body Parts', bg:'#FCE7F3', bd:'#EC4899',
+      items:[
+        {e:'👀', bm:'Mata', en:'Eyes'},
+        {e:'👃', bm:'Hidung', en:'Nose'},
+        {e:'👄', bm:'Mulut', en:'Mouth'},
+        {e:'👂', bm:'Telinga', en:'Ear'},
+        {e:'✋', bm:'Tangan', en:'Hand'},
+        {e:'🦶', bm:'Kaki', en:'Foot'},
+        {e:'🙂', bm:'Kepala', en:'Head'},
+        {e:'💇', bm:'Rambut', en:'Hair'},
+        {e:'🦷', bm:'Gigi', en:'Teeth'},
+        {e:'👅', bm:'Lidah', en:'Tongue'},
+        {e:'🤰', bm:'Perut', en:'Tummy'},
+        {e:'☝️', bm:'Jari', en:'Finger'}
+      ]
+    },
+    {
+      id:'rumah', ico:'🏠', bm:'Barang Di Rumah', en:'Things at Home', bg:'#E0E7FF', bd:'#6366F1',
+      items:[
+        {e:'🛏️', bm:'Katil', en:'Bed'},
+        {e:'🪑', bm:'Kerusi', en:'Chair'},
+        {e:'🍽️', bm:'Pinggan', en:'Plate'},
+        {e:'🥤', bm:'Cawan', en:'Cup'},
+        {e:'🥄', bm:'Sudu', en:'Spoon'},
+        {e:'💡', bm:'Lampu', en:'Lamp'},
+        {e:'⏰', bm:'Jam', en:'Clock'},
+        {e:'📖', bm:'Buku', en:'Book'},
+        {e:'⚽', bm:'Bola', en:'Ball'},
+        {e:'🪥', bm:'Berus Gigi', en:'Toothbrush'},
+        {e:'🧼', bm:'Sabun', en:'Soap'},
+        {e:'🧸', bm:'Patung Beruang', en:'Teddy Bear'}
+      ]
+    },
+    {
+      id:'pakaian', ico:'👕', bm:'Pakaian Harian', en:'Clothes', bg:'#CCFBF1', bd:'#14B8A6',
+      items:[
+        {e:'👕', bm:'Baju', en:'Shirt'},
+        {e:'👖', bm:'Seluar', en:'Pants'},
+        {e:'👟', bm:'Kasut', en:'Shoes'},
+        {e:'🧦', bm:'Stoking', en:'Socks'},
+        {e:'🧢', bm:'Topi', en:'Cap'},
+        {e:'🧥', bm:'Jaket', en:'Jacket'},
+        {e:'👗', bm:'Gaun', en:'Dress'},
+        {e:'🎒', bm:'Beg', en:'Bag'},
+        {e:'🕶️', bm:'Cermin Mata', en:'Glasses'},
+        {e:'☂️', bm:'Payung', en:'Umbrella'}
+      ]
+    },
+    {
+      id:'keluarga', ico:'👨‍👩‍👧', bm:'Keluarga & Emosi', en:'Family & Feelings', bg:'#FEE2E2', bd:'#EF4444',
+      items:[
+        {e:'👩', bm:'Ibu', en:'Mommy'},
+        {e:'👨', bm:'Ayah', en:'Daddy'},
+        {e:'👶', bm:'Bayi', en:'Baby'},
+        {e:'👦', bm:'Abang', en:'Brother'},
+        {e:'👧', bm:'Kakak', en:'Sister'},
+        {e:'👴', bm:'Datuk', en:'Grandpa'},
+        {e:'👵', bm:'Nenek', en:'Grandma'},
+        {e:'😊', bm:'Gembira', en:'Happy'},
+        {e:'😢', bm:'Sedih', en:'Sad'},
+        {e:'😴', bm:'Mengantuk', en:'Sleepy'}
+      ]
+    },
+    {
+      id:'alam', ico:'🌦️', bm:'Alam & Cuaca', en:'Nature & Weather', bg:'#D1FAE5', bd:'#10B981', hasSnd:true,
+      items:[
+        {e:'☀️', bm:'Matahari', en:'Sun'},
+        {e:'🌙', bm:'Bulan', en:'Moon'},
+        {e:'⭐', bm:'Bintang', en:'Star'},
+        {e:'☁️', bm:'Awan', en:'Cloud'},
+        {e:'🌧️', bm:'Hujan', en:'Rain', snd:'nat_rain'},
+        {e:'🌊', bm:'Ombak', en:'Ocean Waves', snd:'nat_waves'},
+        {e:'🍃', bm:'Angin', en:'Wind', snd:'nat_wind'},
+        {e:'⛈️', bm:'Guruh', en:'Thunder', snd:'nat_thunder'},
+        {e:'🏞️', bm:'Sungai', en:'Stream', snd:'nat_stream'},
+        {e:'🌈', bm:'Pelangi', en:'Rainbow', snd:'ins_chime'}
+      ]
+    },
+    {
+      id:'muzik', ico:'🎵', bm:'Alat Muzik & Bunyi', en:'Music & Sounds', bg:'#EDE9FE', bd:'#8B5CF6', hasSnd:true,
+      items:[
+        {e:'🎹', bm:'Piano', en:'Piano', snd:'ins_piano'},
+        {e:'🎸', bm:'Gitar', en:'Guitar', snd:'ins_guitar'},
+        {e:'🥁', bm:'Gendang', en:'Drum', snd:'ins_drum'},
+        {e:'🔔', bm:'Loceng', en:'Bell', snd:'ins_bell'},
+        {e:'🎐', bm:'Loceng Angin', en:'Wind Chimes', snd:'ins_chime'},
+        {e:'👏', bm:'Tepuk Tangan', en:'Clapping', snd:'ins_clap'},
+        {e:'🦗', bm:'Cengkerik', en:'Cricket', snd:'nat_cricket'},
+        {e:'🎺', bm:'Trompet', en:'Trumpet'}
+      ]
+    }
+  ];
+  window.__KENAL_DUNIA_TOPICS = KENAL_DUNIA_TOPICS;
+
+  let kdBookTopic = null, kdBookIdx = 0, kdBookViewMode = 'single', kdAutoTimer = null, kdAudioSeqTimer = null;
+
+  function renderShapeSvg(sh, col, sz){
+    const s = sz || 140;
+    let inner = '';
+    if(sh === 'circle') inner = `<circle cx="60" cy="60" r="48" fill="${col}" stroke="#fff" stroke-width="5"/>`;
+    else if(sh === 'square') inner = `<rect x="14" y="14" width="92" height="92" rx="12" fill="${col}" stroke="#fff" stroke-width="5"/>`;
+    else if(sh === 'triangle') inner = `<polygon points="60,12 108,104 12,104" fill="${col}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
+    else if(sh === 'rect') inner = `<rect x="8" y="26" width="104" height="68" rx="10" fill="${col}" stroke="#fff" stroke-width="5"/>`;
+    else if(sh === 'star') inner = `<polygon points="60,8 75,42 112,45 84,70 92,106 60,87 28,106 36,70 8,45 45,42" fill="${col}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
+    else if(sh === 'heart') inner = `<path d="M60 104 C20 76 10 52 14 34 C18 18 38 14 52 26 L60 35 L68 26 C82 14 102 18 106 34 C110 52 100 76 60 104 Z" fill="${col}" stroke="#fff" stroke-width="4"/>`;
+    else if(sh === 'oval') inner = `<ellipse cx="60" cy="60" rx="50" ry="34" fill="${col}" stroke="#fff" stroke-width="5"/>`;
+    else inner = `<polygon points="60,10 106,60 60,110 14,60" fill="${col}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
+    return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true" style="filter:drop-shadow(0 6px 10px rgba(0,0,0,.14))">${inner}</svg>`;
+  }
+
+  function renderKenalVisualHtml(topic, item, isSmall){
+    if(topic.kind === 'color'){
+      const sz = isSmall ? '58px' : '148px';
+      const fs = isSmall ? '1.8rem' : '3.8rem';
+      const bd = item.hex === '#F8FAFC' ? 'border:4px solid #CBD5E1;' : '';
+      return `<div class="kd-color-swatch" style="width:${sz};height:${sz};font-size:${fs};background:${item.hex};${bd}">${item.e}</div>`;
+    }
+    if(topic.kind === 'shape'){
+      return renderShapeSvg(item.sh, item.col, isSmall ? 62 : 148);
+    }
+    if(topic.kind === 'num'){
+      if(isSmall) return `<div style="font-size:2.4rem;font-weight:900;color:#1E3A8A;line-height:1">${item.n}</div><div style="font-size:1.15rem">${item.e}</div>`;
+      return `<div class="kd-num-hero">${item.n}</div><div class="kd-num-dots">${item.e.repeat(item.n)}</div>`;
+    }
+    if(topic.kind === 'alpha'){
+      if(isSmall) return `<div style="display:flex;align-items:center;gap:6px"><span style="font-size:2.3rem;font-weight:900;color:#9A3412">${item.ch}</span><span style="font-size:2.2rem">${item.e}</span></div>`;
+      return `<div class="kd-alpha-hero"><span class="kd-alpha-let">${item.ch}</span><span class="kd-alpha-ico">${item.e}</span></div>`;
+    }
+    return item.e;
+  }
+
+  function stopKenalAuto(){
+    clearInterval(kdAutoTimer); kdAutoTimer = null;
+    clearTimeout(kdAudioSeqTimer); kdAudioSeqTimer = null;
+    const btn = $('btn-kd-auto');
+    if(btn){
+      btn.textContent = '▶️ Auto';
+      btn.className = 'btn btn-green btn-sm';
+    }
+  }
+
+  function playKenalCardAudio(item, playRealAfter){
+    clearTimeout(kdAudioSeqTimer);
+    stopAnimalAudio();
+    const en = state.lang === 'en';
+    const spoken = en ? item.en : item.bm;
+    triggerHaptic(16);
+    if(item.snd && playRealAfter !== false){
+      // Speak name clearly first, then play the real sound smoothly!
+      speakText(spoken, 0.84);
+      kdAudioSeqTimer = setTimeout(() => {
+        if(currentView === 'kenaldunia') playRealAnimalAudio(item.snd, spoken);
+      }, 950);
+    } else {
+      playPop();
+      speakText(spoken, 0.84);
+    }
+  }
+
+  function renderKenalTopicHub(){
+    stopKenalAuto();
+    kdBookTopic = null;
+    const hub = $('kd-topic-hub'), wrap = $('kd-reader-wrap'), acts = $('kd-reader-actions');
+    if(hub) hub.style.display = 'flex';
+    if(wrap) wrap.style.display = 'none';
+    if(acts) acts.hidden = true;
+    const en = state.lang === 'en';
+    if($('btn-kd-back')) $('btn-kd-back').textContent = en ? '← Home' : '← Utama';
+    if($('kd-mod-title')) $('kd-mod-title').textContent = en ? '📖 Discovery Book (1–3 Yrs)' : '📖 Buku Kenal Dunia';
+    if($('kd-hub-ttl')) $('kd-hub-ttl').textContent = en ? '📖 Pick a Topic to Explore' : '📖 Pilih Topik Untuk Dikenali';
+    if($('kd-hub-sub')) $('kd-hub-sub').textContent = en ? 'No quizzes, no scores — just tap, look & listen together!' : 'Bukan permainan & tiada soalan — ketik, lihat dan dengar dengan gembira!';
+    if($('btn-kd-lang')) $('btn-kd-lang').textContent = en ? '🇬🇧 EN' : '🇲🇾 BM';
+    const grid = $('kd-topic-grid'); if(!grid) return;
+    grid.innerHTML = '';
+    KENAL_DUNIA_TOPICS.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kd-topic-card';
+      b.style.background = `linear-gradient(180deg,#FFFFFF,${t.bg})`;
+      b.style.borderColor = t.bd;
+      const meta = `${t.items.length} ${en ? 'cards' : 'kad'}${t.hasSnd ? ' • 🔊' : ''}`;
+      b.innerHTML = `<span class="kt-ico">${t.ico}</span><span class="kt-ttl">${en ? t.en : t.bm}</span><span class="kt-meta">${meta}</span>`;
+      b.addEventListener('click', () => { playPop(); openKenalTopic(t.id, 0); });
+      grid.appendChild(b);
+    });
+  }
+
+  function openKenalTopic(topicId, startIdx){
+    const t = KENAL_DUNIA_TOPICS.find(x => x.id === topicId) || KENAL_DUNIA_TOPICS[0];
+    kdBookTopic = t;
+    kdBookIdx = Math.max(0, Math.min(t.items.length - 1, startIdx || 0));
+    const hub = $('kd-topic-hub'), wrap = $('kd-reader-wrap'), acts = $('kd-reader-actions');
+    if(hub) hub.style.display = 'none';
+    if(wrap) wrap.style.display = 'flex';
+    if(acts) acts.hidden = false;
+    const en = state.lang === 'en';
+    if($('btn-kd-back')) $('btn-kd-back').textContent = en ? '← Topics' : '← Topik';
+    if($('kd-mod-title')) $('kd-mod-title').textContent = `${t.ico} ${en ? t.en : t.bm}`;
+    // Render quick horizontal topic pills
+    const pills = $('kd-topic-pills');
+    if(pills){
+      pills.innerHTML = '';
+      KENAL_DUNIA_TOPICS.forEach(tp => {
+        const p = document.createElement('button');
+        p.type = 'button';
+        p.className = 'chip' + (tp.id === t.id ? ' active' : '');
+        p.textContent = `${tp.ico} ${en ? tp.en : tp.bm}`;
+        p.addEventListener('click', () => { stopKenalAuto(); playPop(); openKenalTopic(tp.id, 0); });
+        pills.appendChild(p);
+      });
+      const act = pills.querySelector('.chip.active');
+      if(act && act.scrollIntoView) act.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+    }
+    renderKenalReader();
+    if(kdBookViewMode === 'single'){
+      playKenalCardAudio(t.items[kdBookIdx], true);
+    }
+  }
+
+  function renderKenalReader(){
+    if(!kdBookTopic) return;
+    const single = $('kd-single-stage'), allGrid = $('kd-all-grid'), vmBtn = $('btn-kd-viewmode');
+    const en = state.lang === 'en';
+    if(vmBtn) vmBtn.textContent = kdBookViewMode === 'single' ? (en ? '📱 All' : '📱 Semua') : (en ? '🃏 Big Card' : '🃏 Kad Besar');
+    if(kdBookViewMode === 'single'){
+      if(single) single.style.display = 'flex';
+      if(allGrid) allGrid.style.display = 'none';
+      const item = kdBookTopic.items[kdBookIdx % kdBookTopic.items.length];
+      const card = $('kd-big-card'), vis = $('kd-big-visual'), nm = $('kd-big-name'), sub = $('kd-big-sub'), cnt = $('kd-counter'), sndBtn = $('btn-kd-realsnd'), sayBtn = $('btn-kd-say');
+      if(card){
+        card.style.background = `linear-gradient(180deg,#FFFFFF,${kdBookTopic.bg})`;
+        card.style.borderColor = kdBookTopic.bd;
+      }
+      if(vis) vis.innerHTML = renderKenalVisualHtml(kdBookTopic, item, false);
+      if(nm) nm.textContent = en ? item.en : item.bm;
+      if(sub) sub.textContent = en ? item.bm : item.en;
+      if(cnt) cnt.textContent = `${kdBookIdx + 1} / ${kdBookTopic.items.length}`;
+      if(sayBtn) sayBtn.textContent = en ? '🗣️ Say Name' : '🗣️ Sebut Nama';
+      if(sndBtn){
+        sndBtn.style.display = item.snd ? 'inline-flex' : 'none';
+        sndBtn.textContent = en ? '🔊 Real Sound' : '🔊 Bunyi Sebenar';
+      }
+    } else {
+      if(single) single.style.display = 'none';
+      if(allGrid){
+        allGrid.style.display = 'grid';
+        allGrid.innerHTML = '';
+        kdBookTopic.items.forEach((item, idx) => {
+          const tile = document.createElement('div');
+          tile.className = 'kd-grid-tile';
+          tile.setAttribute('role', 'button');
+          tile.tabIndex = 0;
+          tile.style.background = `linear-gradient(180deg,#FFFFFF,${kdBookTopic.bg})`;
+          tile.style.borderColor = kdBookTopic.bd;
+          tile.innerHTML = `
+            <button type="button" class="kgt-zoom" aria-label="Buka kad besar">🔍</button>
+            <div class="kgt-vis">${renderKenalVisualHtml(kdBookTopic, item, true)}</div>
+            <div class="kgt-nm">${en ? item.en : item.bm}</div>`;
+          tile.querySelector('.kgt-zoom').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            stopKenalAuto();
+            kdBookViewMode = 'single';
+            kdBookIdx = idx;
+            renderKenalReader();
+            playKenalCardAudio(item, true);
+          });
+          tile.addEventListener('click', () => {
+            tile.style.transform = 'scale(1.06)';
+            setTimeout(() => { tile.style.transform = ''; }, 180);
+            playKenalCardAudio(item, true);
+          });
+          allGrid.appendChild(tile);
+        });
+      }
+    }
+  }
+
+  function stepKenalCard(delta){
+    if(!kdBookTopic) return;
+    const len = kdBookTopic.items.length;
+    kdBookIdx = (kdBookIdx + delta + len) % len;
+    renderKenalReader();
+    playKenalCardAudio(kdBookTopic.items[kdBookIdx], true);
+  }
+
+  function initKenalDunia(){
+    stopKenalAuto();
+    kdBookViewMode = 'single';
+    renderKenalTopicHub();
+  }
+  window.__initKenalDunia = initKenalDunia;
+
+  // Bind Buku Kenal Dunia controls & finger swipe navigation
+  if($('btn-kd-back')) $('btn-kd-back').addEventListener('click', () => {
+    playPop();
+    stopKenalAuto();
+    stopAnimalAudio();
+    stopSpeech();
+    if(kdBookTopic) renderKenalTopicHub();
+    else showView('home');
+  });
+  if($('btn-kd-lang')) $('btn-kd-lang').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'ms' : 'en';
+    saveState(); syncSettingsUI(); applyBilingualUI(); playPop();
+  });
+  if($('btn-kd-viewmode')) $('btn-kd-viewmode').addEventListener('click', () => {
+    playPop(); stopKenalAuto();
+    kdBookViewMode = kdBookViewMode === 'single' ? 'grid' : 'single';
+    renderKenalReader();
+  });
+  if($('btn-kd-auto')) $('btn-kd-auto').addEventListener('click', () => {
+    playPop();
+    if(kdAutoTimer){ stopKenalAuto(); return; }
+    if(kdBookViewMode !== 'single'){ kdBookViewMode = 'single'; renderKenalReader(); }
+    $('btn-kd-auto').textContent = '⏸️ Henti';
+    $('btn-kd-auto').className = 'btn btn-orange btn-sm';
+    if(kdBookTopic) playKenalCardAudio(kdBookTopic.items[kdBookIdx], true);
+    kdAutoTimer = setInterval(() => {
+      if(currentView !== 'kenaldunia' || !kdBookTopic){ stopKenalAuto(); return; }
+      stepKenalCard(1);
+    }, 4500);
+  });
+  if($('btn-kdbook-prev')) $('btn-kdbook-prev').addEventListener('click', () => { stopKenalAuto(); stepKenalCard(-1); });
+  if($('btn-kdbook-next')) $('btn-kdbook-next').addEventListener('click', () => { stopKenalAuto(); stepKenalCard(1); });
+  if($('btn-kd-say')) $('btn-kd-say').addEventListener('click', () => {
+    if(!kdBookTopic) return;
+    const item = kdBookTopic.items[kdBookIdx];
+    playKenalCardAudio(item, false);
+  });
+  if($('btn-kd-realsnd')) $('btn-kd-realsnd').addEventListener('click', () => {
+    if(!kdBookTopic) return;
+    const item = kdBookTopic.items[kdBookIdx];
+    if(item && item.snd){ triggerHaptic(18); playRealAnimalAudio(item.snd, state.lang === 'en' ? item.en : item.bm); }
+  });
+  // Tap + Horizontal Swipe on Big Card
+  if($('kd-big-card')){
+    let swipeStartX = 0, swipeStartY = 0;
+    const bc = $('kd-big-card');
+    bc.addEventListener('pointerdown', (e) => { swipeStartX = e.clientX; swipeStartY = e.clientY; });
+    bc.addEventListener('pointerup', (e) => {
+      if(!kdBookTopic) return;
+      const dx = e.clientX - swipeStartX, dy = e.clientY - swipeStartY;
+      if(Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy)){
+        stopKenalAuto();
+        stepKenalCard(dx < 0 ? 1 : -1);
+      } else {
+        bc.classList.add('pop');
+        setTimeout(() => bc.classList.remove('pop'), 200);
+        playKenalCardAudio(kdBookTopic.items[kdBookIdx], true);
+      }
+    });
+  }
+
   // --- K. ISLAMIC TOGGLE & BILINGUAL BM/EN UI SYNC ---
   function applyBilingualUI(){
     const en = state.lang === 'en';
     if($('btn-home-lang')) $('btn-home-lang').textContent = en ? '🇬🇧 EN' : '🇲🇾 BM';
     if($('home-cta-main')) $('home-cta-main').textContent = en ? '🎮 Start Playing (102 Games)' : '🎮 Mula Bermain (102 Permainan)';
+    if($('home-kd-ttl')) $('home-kd-ttl').textContent = en ? 'Discovery Book (1–3 Years)' : 'Buku Kenal Dunia (1–3 Tahun)';
+    if($('home-kd-sub')) $('home-kd-sub').textContent = en ? 'Not a game! 14 topics • 175 big picture & real sound cards' : 'Bukan permainan! 14 topik • 175 kad gambar besar & bunyi sebenar';
     if($('daily-title')) $('daily-title').textContent = en ? '🎯 10-Min Daily Mission' : '🎯 Misi Harian 10 Minit';
     if($('sp-ttl-taman')) $('sp-ttl-taman').textContent = en ? 'Star Garden' : 'Taman Bintang';
     if($('sp-ttl-pelekat')) $('sp-ttl-pelekat').textContent = en ? 'Sticker Book' : 'Buku Pelekat';
@@ -18412,6 +19041,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if(currentView === 'taman') initTaman();
     if(currentView === 'firstthen') initFirstThen();
     if(currentView === 'speech') initSpeech();
+    if(currentView === 'kenaldunia'){
+      if(kdBookTopic) openKenalTopic(kdBookTopic.id, kdBookIdx);
+      else renderKenalTopicHub();
+    }
   }
   window.__applyBilingualUI = applyBilingualUI;
 
@@ -18438,10 +19071,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initDengar();
   }));
 
-  // Cleanup all v1.3.0 timers when leaving views or locking screen
+  // Cleanup all v1.3.0+ timers when leaving views or locking screen
   window.__stopV130Timers = () => {
     stopFtTimer();
     stopNatureLoop();
+    stopKenalAuto();
     document.body.classList.remove('bedtime-dim');
   };
 
